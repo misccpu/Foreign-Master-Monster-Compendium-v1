@@ -115,5 +115,27 @@ class TestIterativeTiering(unittest.TestCase):
         self.assertTrue((output / "tiering_report_dwm1.json").exists())
 
 
+class TestCurrentRepositoryDatasets(unittest.TestCase):
+    def test_both_game_datasets_are_analyzable(self):
+        from pathlib import Path
+
+        data_dir = Path(__file__).resolve().parents[1] / "data"
+        dwm1 = analyze_game("dwm1", data_dir)
+        dwm2 = analyze_game("dwm2", data_dir)
+
+        self.assertEqual(dwm1["report"]["monster_count"], 215)
+        self.assertEqual(dwm2["report"]["monster_count"], 312)
+        self.assertEqual(dwm1["report"]["recipe_count"], 1022)
+        self.assertEqual(dwm2["report"]["recipe_count"], 1270)
+        self.assertIn(
+            {"name": "Darck", "monster_id": "372"},
+            dwm2["report"]["no_breeding_pairs"],
+        )
+        self.assertIn(
+            {"name": "Watabou", "monster_id": "109"},
+            dwm1["report"]["special_cases"],
+        )
+
+
 if __name__ == "__main__":
     unittest.main()
