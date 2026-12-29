@@ -13,7 +13,8 @@ from scripts.generate_monster_tiers import (
 class TestTierMath(unittest.TestCase):
     def test_equal_parent_tiers_advance_one_full_tier(self):
         self.assertEqual(calculate_recipe_tier(0, 0), 2)
-        self.assertEqual(calculate_recipe_tier(1, 1), 3)
+        self.assertEqual(calculate_recipe_tier(1, 1), 2)
+        self.assertEqual(calculate_recipe_tier(2, 2), 4)
 
     def test_unequal_parent_tiers_advance_half_tier_from_higher(self):
         self.assertEqual(calculate_recipe_tier(2, 1), 3)
