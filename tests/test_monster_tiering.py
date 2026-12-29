@@ -127,7 +127,7 @@ class TestCurrentRepositoryDatasets(unittest.TestCase):
         self.assertEqual(dwm1["report"]["monster_count"], 215)
         self.assertEqual(dwm2["report"]["monster_count"], 312)
         self.assertEqual(dwm1["report"]["recipe_count"], 1022)
-        self.assertEqual(dwm2["report"]["recipe_count"], 1270)
+        self.assertEqual(dwm2["report"]["recipe_count"], 1273)
         self.assertIn(
             {"name": "Darck", "monster_id": "372"},
             dwm2["report"]["no_breeding_pairs"],
