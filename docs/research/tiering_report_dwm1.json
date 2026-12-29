@@ -1,0 +1,524 @@
+{
+  "game": "DWM1",
+  "monster_count": 215,
+  "recipe_count": 1022,
+  "tiered_monster_count": 215,
+  "unassigned_monster_count": 0,
+  "pass_count": 14,
+  "family_x_family_recipe_count": 72,
+  "no_parent_recipe": [
+    {
+      "name": "Anteater",
+      "monster_id": "53"
+    },
+    {
+      "name": "ArmyAnt",
+      "monster_id": "118"
+    },
+    {
+      "name": "CactiBall",
+      "monster_id": "94"
+    },
+    {
+      "name": "Chamelgon",
+      "monster_id": "32"
+    },
+    {
+      "name": "ChopClown",
+      "monster_id": "146"
+    },
+    {
+      "name": "CurseLamp",
+      "monster_id": "188"
+    },
+    {
+      "name": "Darkdrium",
+      "monster_id": "214"
+    },
+    {
+      "name": "Dracky",
+      "monster_id": "78"
+    },
+    {
+      "name": "EvilPot",
+      "monster_id": "190"
+    },
+    {
+      "name": "FairyDrak",
+      "monster_id": "24"
+    },
+    {
+      "name": "Florajay",
+      "monster_id": "73"
+    },
+    {
+      "name": "Healer",
+      "monster_id": "9"
+    },
+    {
+      "name": "KingCobra",
+      "monster_id": "35"
+    },
+    {
+      "name": "MadGopher",
+      "monster_id": "60"
+    },
+    {
+      "name": "MadHornet",
+      "monster_id": "126"
+    },
+    {
+      "name": "MiniDrak",
+      "monster_id": "29"
+    },
+    {
+      "name": "Mommonja",
+      "monster_id": "56"
+    },
+    {
+      "name": "Oniono",
+      "monster_id": "99"
+    },
+    {
+      "name": "Putrepup",
+      "monster_id": "157"
+    },
+    {
+      "name": "Reaper",
+      "monster_id": "168"
+    },
+    {
+      "name": "Shadow",
+      "monster_id": "162"
+    },
+    {
+      "name": "Slabbit",
+      "monster_id": "13"
+    },
+    {
+      "name": "Snapper",
+      "monster_id": "107"
+    },
+    {
+      "name": "StubBird",
+      "monster_id": "80"
+    },
+    {
+      "name": "Toadstool",
+      "monster_id": "96"
+    },
+    {
+      "name": "TreeBoy",
+      "monster_id": "101"
+    },
+    {
+      "name": "WindMerge",
+      "monster_id": "167"
+    }
+  ],
+  "no_offspring_recipe": [
+    {
+      "name": "BigRoost",
+      "monster_id": "79"
+    },
+    {
+      "name": "Copycat",
+      "monster_id": "174"
+    },
+    {
+      "name": "GoHopper",
+      "monster_id": "119"
+    },
+    {
+      "name": "Slime",
+      "monster_id": "8"
+    },
+    {
+      "name": "Watabou",
+      "monster_id": "109"
+    }
+  ],
+  "no_breeding_pairs": [],
+  "unassigned_monsters": [],
+  "special_cases": [
+    {
+      "name": "Watabou",
+      "monster_id": "109",
+      "tier": "5",
+      "status": "manual_high_tier_seed",
+      "notes": "never_produced_as_offspring"
+    }
+  ],
+  "seeded_tier_zero": [
+    {
+      "name": "BigRoost",
+      "monster_id": "79"
+    },
+    {
+      "name": "Copycat",
+      "monster_id": "174"
+    },
+    {
+      "name": "GoHopper",
+      "monster_id": "119"
+    },
+    {
+      "name": "Slime",
+      "monster_id": "8"
+    }
+  ],
+  "manually_seeded_high_tier": [
+    {
+      "name": "Watabou",
+      "monster_id": "109",
+      "tier": "5"
+    }
+  ],
+  "question_family_baseline": 1.5,
+  "unusual_recipe_tier_spreads": [
+    {
+      "name": "Akubar",
+      "monster_id": "148",
+      "lowest_recipe_tier": "1",
+      "highest_recipe_tier": "2",
+      "recipe_tier_spread": "1",
+      "qualifying_recipe_count": 2
+    },
+    {
+      "name": "Andreal",
+      "monster_id": "34",
+      "lowest_recipe_tier": "0.5",
+      "highest_recipe_tier": "2.5",
+      "recipe_tier_spread": "2",
+      "qualifying_recipe_count": 49
+    },
+    {
+      "name": "ArcDemon",
+      "monster_id": "131",
+      "lowest_recipe_tier": "1",
+      "highest_recipe_tier": "2.5",
+      "recipe_tier_spread": "1.5",
+      "qualifying_recipe_count": 39
+    },
+    {
+      "name": "Babble",
+      "monster_id": "6",
+      "lowest_recipe_tier": "0",
+      "highest_recipe_tier": "1",
+      "recipe_tier_spread": "1",
+      "qualifying_recipe_count": 3
+    },
+    {
+      "name": "Blizzardy",
+      "monster_id": "84",
+      "lowest_recipe_tier": "1",
+      "highest_recipe_tier": "2.5",
+      "recipe_tier_spread": "1.5",
+      "qualifying_recipe_count": 12
+    },
+    {
+      "name": "Coatol",
+      "monster_id": "40",
+      "lowest_recipe_tier": "1",
+      "highest_recipe_tier": "3",
+      "recipe_tier_spread": "2",
+      "qualifying_recipe_count": 21
+    },
+    {
+      "name": "DeadNoble",
+      "monster_id": "169",
+      "lowest_recipe_tier": "1",
+      "highest_recipe_tier": "2",
+      "recipe_tier_spread": "1",
+      "qualifying_recipe_count": 26
+    },
+    {
+      "name": "EvilPot",
+      "monster_id": "190",
+      "lowest_recipe_tier": "0.5",
+      "highest_recipe_tier": "1.5",
+      "recipe_tier_spread": "1",
+      "qualifying_recipe_count": 2
+    },
+    {
+      "name": "FangSlime",
+      "monster_id": "10",
+      "lowest_recipe_tier": "0.5",
+      "highest_recipe_tier": "3",
+      "recipe_tier_spread": "2.5",
+      "qualifying_recipe_count": 6
+    },
+    {
+      "name": "GateGuard",
+      "monster_id": "145",
+      "lowest_recipe_tier": "1",
+      "highest_recipe_tier": "3",
+      "recipe_tier_spread": "2",
+      "qualifying_recipe_count": 32
+    },
+    {
+      "name": "GoatHorn",
+      "monster_id": "142",
+      "lowest_recipe_tier": "1.5",
+      "highest_recipe_tier": "3",
+      "recipe_tier_spread": "1.5",
+      "qualifying_recipe_count": 2
+    },
+    {
+      "name": "GreatDrak",
+      "monster_id": "37",
+      "lowest_recipe_tier": "1",
+      "highest_recipe_tier": "2.5",
+      "recipe_tier_spread": "1.5",
+      "qualifying_recipe_count": 11
+    },
+    {
+      "name": "Grizzly",
+      "monster_id": "58",
+      "lowest_recipe_tier": "0",
+      "highest_recipe_tier": "2.5",
+      "recipe_tier_spread": "2.5",
+      "qualifying_recipe_count": 7
+    },
+    {
+      "name": "GulpBeast",
+      "monster_id": "50",
+      "lowest_recipe_tier": "0.5",
+      "highest_recipe_tier": "3",
+      "recipe_tier_spread": "2.5",
+      "qualifying_recipe_count": 71
+    },
+    {
+      "name": "Healer",
+      "monster_id": "9",
+      "lowest_recipe_tier": "0.5",
+      "highest_recipe_tier": "1.5",
+      "recipe_tier_spread": "1",
+      "qualifying_recipe_count": 4
+    },
+    {
+      "name": "KingLeo",
+      "monster_id": "66",
+      "lowest_recipe_tier": "1",
+      "highest_recipe_tier": "3",
+      "recipe_tier_spread": "2",
+      "qualifying_recipe_count": 10
+    },
+    {
+      "name": "KingSlime",
+      "monster_id": "15",
+      "lowest_recipe_tier": "1",
+      "highest_recipe_tier": "2.5",
+      "recipe_tier_spread": "1.5",
+      "qualifying_recipe_count": 15
+    },
+    {
+      "name": "Lionex",
+      "monster_id": "141",
+      "lowest_recipe_tier": "0.5",
+      "highest_recipe_tier": "1.5",
+      "recipe_tier_spread": "1",
+      "qualifying_recipe_count": 2
+    },
+    {
+      "name": "MadSpirit",
+      "monster_id": "166",
+      "lowest_recipe_tier": "0",
+      "highest_recipe_tier": "1.5",
+      "recipe_tier_spread": "1.5",
+      "qualifying_recipe_count": 7
+    },
+    {
+      "name": "MedusaEye",
+      "monster_id": "140",
+      "lowest_recipe_tier": "0",
+      "highest_recipe_tier": "1",
+      "recipe_tier_spread": "1",
+      "qualifying_recipe_count": 4
+    },
+    {
+      "name": "MetalDrak",
+      "monster_id": "185",
+      "lowest_recipe_tier": "1",
+      "highest_recipe_tier": "3",
+      "recipe_tier_spread": "2",
+      "qualifying_recipe_count": 24
+    },
+    {
+      "name": "MetalKing",
+      "monster_id": "18",
+      "lowest_recipe_tier": "2",
+      "highest_recipe_tier": "3",
+      "recipe_tier_spread": "1",
+      "qualifying_recipe_count": 3
+    },
+    {
+      "name": "Mudron",
+      "monster_id": "164",
+      "lowest_recipe_tier": "0.5",
+      "highest_recipe_tier": "1.5",
+      "recipe_tier_spread": "1",
+      "qualifying_recipe_count": 10
+    },
+    {
+      "name": "Ogre",
+      "monster_id": "144",
+      "lowest_recipe_tier": "1",
+      "highest_recipe_tier": "3",
+      "recipe_tier_spread": "2",
+      "qualifying_recipe_count": 14
+    },
+    {
+      "name": "Orochi",
+      "monster_id": "41",
+      "lowest_recipe_tier": "1",
+      "highest_recipe_tier": "2.5",
+      "recipe_tier_spread": "1.5",
+      "qualifying_recipe_count": 4
+    },
+    {
+      "name": "Phoenix",
+      "monster_id": "85",
+      "lowest_recipe_tier": "0.5",
+      "highest_recipe_tier": "2.5",
+      "recipe_tier_spread": "2",
+      "qualifying_recipe_count": 8
+    },
+    {
+      "name": "Rayburn",
+      "monster_id": "31",
+      "lowest_recipe_tier": "1",
+      "highest_recipe_tier": "2",
+      "recipe_tier_spread": "1",
+      "qualifying_recipe_count": 9
+    },
+    {
+      "name": "Roboster",
+      "monster_id": "189",
+      "lowest_recipe_tier": "0.5",
+      "highest_recipe_tier": "1.5",
+      "recipe_tier_spread": "1",
+      "qualifying_recipe_count": 13
+    },
+    {
+      "name": "RockSlime",
+      "monster_id": "11",
+      "lowest_recipe_tier": "0.5",
+      "highest_recipe_tier": "3",
+      "recipe_tier_spread": "2.5",
+      "qualifying_recipe_count": 5
+    },
+    {
+      "name": "SabreMan",
+      "monster_id": "187",
+      "lowest_recipe_tier": "0.5",
+      "highest_recipe_tier": "2.5",
+      "recipe_tier_spread": "2",
+      "qualifying_recipe_count": 17
+    },
+    {
+      "name": "Skeletor",
+      "monster_id": "172",
+      "lowest_recipe_tier": "0.5",
+      "highest_recipe_tier": "2.5",
+      "recipe_tier_spread": "2",
+      "qualifying_recipe_count": 38
+    },
+    {
+      "name": "Skullgon",
+      "monster_id": "156",
+      "lowest_recipe_tier": "0.5",
+      "highest_recipe_tier": "2.5",
+      "recipe_tier_spread": "2",
+      "qualifying_recipe_count": 18
+    },
+    {
+      "name": "SlimeBorg",
+      "monster_id": "12",
+      "lowest_recipe_tier": "1",
+      "highest_recipe_tier": "2.5",
+      "recipe_tier_spread": "1.5",
+      "qualifying_recipe_count": 21
+    },
+    {
+      "name": "Spikerous",
+      "monster_id": "36",
+      "lowest_recipe_tier": "1",
+      "highest_recipe_tier": "3",
+      "recipe_tier_spread": "2",
+      "qualifying_recipe_count": 2
+    },
+    {
+      "name": "SpotKing",
+      "monster_id": "14",
+      "lowest_recipe_tier": "1",
+      "highest_recipe_tier": "3",
+      "recipe_tier_spread": "2",
+      "qualifying_recipe_count": 25
+    },
+    {
+      "name": "StoneMan",
+      "monster_id": "197",
+      "lowest_recipe_tier": "1.5",
+      "highest_recipe_tier": "3",
+      "recipe_tier_spread": "1.5",
+      "qualifying_recipe_count": 3
+    },
+    {
+      "name": "Trumpeter",
+      "monster_id": "65",
+      "lowest_recipe_tier": "1",
+      "highest_recipe_tier": "2.5",
+      "recipe_tier_spread": "1.5",
+      "qualifying_recipe_count": 25
+    },
+    {
+      "name": "Unicorn",
+      "monster_id": "62",
+      "lowest_recipe_tier": "0.5",
+      "highest_recipe_tier": "1.5",
+      "recipe_tier_spread": "1",
+      "qualifying_recipe_count": 8
+    },
+    {
+      "name": "Voodoll",
+      "monster_id": "184",
+      "lowest_recipe_tier": "0.5",
+      "highest_recipe_tier": "2.5",
+      "recipe_tier_spread": "2",
+      "qualifying_recipe_count": 9
+    },
+    {
+      "name": "WhipBird",
+      "monster_id": "87",
+      "lowest_recipe_tier": "1",
+      "highest_recipe_tier": "3",
+      "recipe_tier_spread": "2",
+      "qualifying_recipe_count": 31
+    },
+    {
+      "name": "WhiteKing",
+      "monster_id": "170",
+      "lowest_recipe_tier": "1",
+      "highest_recipe_tier": "3",
+      "recipe_tier_spread": "2",
+      "qualifying_recipe_count": 41
+    },
+    {
+      "name": "Yeti",
+      "monster_id": "59",
+      "lowest_recipe_tier": "1",
+      "highest_recipe_tier": "2",
+      "recipe_tier_spread": "1",
+      "qualifying_recipe_count": 25
+    },
+    {
+      "name": "ZapBird",
+      "monster_id": "86",
+      "lowest_recipe_tier": "1.5",
+      "highest_recipe_tier": "2.5",
+      "recipe_tier_spread": "1",
+      "qualifying_recipe_count": 4
+    }
+  ]
+}
