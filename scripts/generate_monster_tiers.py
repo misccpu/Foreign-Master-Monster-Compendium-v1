@@ -61,8 +61,25 @@ def is_family_selector(parent: dict[str, str]) -> bool:
     return not parent["id"] and parent["name"].lower().endswith("family")
 
 
-def calculate_recipe_tier(pedigree_tier: int, mate_tier: int) -> int:
-    """Return tier in half-tier units: equal +1, unequal +0.5."""
+def calculate_recipe_tier(
+    pedigree_tier: int,
+    mate_tier: int,
+    *,
+    pedigree_is_family: bool = False,
+    mate_is_family: bool = False,
+) -> int:
+    """Return a recipe tier in half-tier units.
+
+    Two generic family selectors are tier 0. A generic family plus a
+    specific tier-0 monster is tier 0.5. Other equal tiers advance by 1;
+    unequal tiers advance by 0.5 from the higher parent tier.
+    """
+    if pedigree_is_family and mate_is_family:
+        return 0
+    if pedigree_is_family != mate_is_family:
+        specific_tier = mate_tier if pedigree_is_family else pedigree_tier
+        if specific_tier == 0:
+            return 1
     if pedigree_tier == mate_tier:
         return pedigree_tier + 2
     return max(pedigree_tier, mate_tier) + 1
@@ -146,7 +163,12 @@ def analyze_game(game: str, data_dir: Path) -> dict[str, Any]:
             if pedigree_kind == "family" and mate_kind == "family":
                 recipe_tier = 0
             else:
-                recipe_tier = calculate_recipe_tier(pedigree_tier, mate_tier)
+                recipe_tier = calculate_recipe_tier(
+                    pedigree_tier,
+                    mate_tier,
+                    pedigree_is_family=pedigree_kind == "family",
+                    mate_is_family=mate_kind == "family",
+                )
 
             offspring_id = recipe["offspring_id"]
             if offspring_id not in monster_by_id:
@@ -204,7 +226,12 @@ def analyze_game(game: str, data_dir: Path) -> dict[str, Any]:
         if p_tier is not None and m_tier is not None:
             final_tier = (
                 0 if p_kind == "family" and m_kind == "family"
-                else calculate_recipe_tier(p_tier, m_tier)
+                else calculate_recipe_tier(
+                    p_tier,
+                    m_tier,
+                    pedigree_is_family=p_kind == "family",
+                    mate_is_family=m_kind == "family",
+                )
             )
 
         offspring_id = recipe["offspring_id"]
