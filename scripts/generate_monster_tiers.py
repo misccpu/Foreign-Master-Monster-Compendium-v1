@@ -51,6 +51,14 @@ def tier_text(half_tiers: int | None) -> str:
     return f"{whole}.5" if remainder else str(whole)
 
 
+def tier_letter(half_tiers: int | None) -> str:
+    """Map each 1.0-wide numerical band to the requested presentation rank."""
+    if half_tiers is None:
+        return ""
+    tier = half_tiers // 2
+    return ("F", "D", "C", "B", "A", "S", "X")[min(tier, 6)]
+
+
 def parent_descriptor(row: dict[str, str], side: str) -> dict[str, str]:
     if side == "pedigree":
         name = first_value(row, "pedigree", "parent1")
@@ -305,6 +313,7 @@ def analyze_game(game: str, data_dir: Path) -> dict[str, Any]:
             "offspring": recipe["offspring"],
             "offspring_id": offspring_id,
             "recipe_tier": tier_text(final_tier),
+            "tier_letter": tier_letter(final_tier),
             "status": (
                 "tiered" if final_tier is not None and offspring_id in monster_by_id
                 else "unknown_offspring_id" if offspring_id not in monster_by_id
@@ -371,6 +380,7 @@ def analyze_game(game: str, data_dir: Path) -> dict[str, Any]:
                 "name": name,
                 "monster_id": monster_id,
                 "tier": tier_text(best),
+            "tier_letter": tier_letter(best),
                 "status": status,
                 "notes": ";".join(notes) or "special_case_review",
             })
@@ -397,6 +407,15 @@ def analyze_game(game: str, data_dir: Path) -> dict[str, Any]:
             "notes": ";".join(notes),
         })
 
+    # Stable, numeric tier ordering; unresolved recipes remain at the bottom.
+    recipe_rows.sort(key=lambda row: (
+        row["recipe_tier"] == "",
+        float(row["recipe_tier"]) if row["recipe_tier"] else float("inf"),
+        row["offspring"].casefold(),
+        row["pedigree"].casefold(),
+        row["mate"].casefold(),
+        int(row["recipe_index"]),
+    ))
     # Stable, numeric ordering for easier inspection.
     monster_rows.sort(key=lambda row: int(row["monster_id"]))
     report = {
@@ -437,12 +456,12 @@ def write_outputs(game: str, result: dict[str, Any], output_dir: Path) -> None:
     recipe_fields = [
         "recipe_index", "pedigree", "pedigree_id", "pedigree_tier",
         "mate", "mate_id", "mate_tier", "offspring", "offspring_id",
-        "recipe_tier", "status", "first_eligible_pass", "last_improved_pass",
+        "recipe_tier", "tier_letter", "status", "first_eligible_pass", "last_improved_pass",
         "rule_type", "requirement", "minimum_level", "unknown", "source",
         "source_line",
     ]
     monster_fields = [
-        "monster_id", "name", "family", "tier", "status", "recipe_count",
+        "monster_id", "name", "family", "tier", "tier_letter", "status", "recipe_count",
         "qualifying_recipe_count", "used_as_parent", "produced_as_offspring",
         "notes",
     ]
