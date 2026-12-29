@@ -16,7 +16,10 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_DATA_DIR = ROOT / "data"
 DEFAULT_OUTPUT_DIR = ROOT / "out" / "monster_tiering"
-SPECIAL_REVIEW_NAMES = {"watabou", "wonderegg"}
+SPECIAL_REVIEW_NAMES = {"watabou", "warubou", "wonderegg"}
+SPECIAL_HIGH_TIER = {"dwm1": {"watabou": 5}, "dwm2": {"watabou": 5, "warubou": 5, "wonderegg": 5}}
+BOSS_FAMILY_TIER_HALF_UNITS = 4
+QUESTION_FAMILY_NAMES = {"???family", "questionfamily", "unknownfamily"}
 
 
 def read_csv(path: Path) -> list[dict[str, str]]:
@@ -57,8 +60,21 @@ def parent_descriptor(row: dict[str, str], side: str) -> dict[str, str]:
     return {"name": name, "id": monster_id}
 
 
+def family_selector_kind(parent: dict[str, str]) -> str | None:
+    if parent["id"]:
+        return None
+    name = parent["name"].strip().lower()
+    if name == "bossfamily":
+        return "boss"
+    if name in QUESTION_FAMILY_NAMES:
+        return "question"
+    if name.endswith("family"):
+        return "ordinary"
+    return None
+
+
 def is_family_selector(parent: dict[str, str]) -> bool:
-    return not parent["id"] and parent["name"].lower().endswith("family")
+    return family_selector_kind(parent) is not None
 
 
 def calculate_recipe_tier(
@@ -127,6 +143,17 @@ def analyze_game(game: str, data_dir: Path) -> dict[str, Any]:
         })
 
     tiers: dict[str, int | None] = {monster_id: None for monster_id in monster_by_id}
+    locked_seeds: set[str] = set()
+    incoming_ids = {recipe["offspring_id"] for recipe in recipes}
+    special_by_name = SPECIAL_HIGH_TIER.get(game, {})
+    for monster_id, monster in monster_by_id.items():
+        name = monster.get("name", "").strip().lower()
+        if name in special_by_name:
+            tiers[monster_id] = int(special_by_name[name] * 2)
+            locked_seeds.add(monster_id)
+        elif monster_id not in incoming_ids and name != "darck":
+            tiers[monster_id] = 0
+
     pass_number = 0
     max_passes = len(monsters) + 2
 
@@ -139,8 +166,14 @@ def analyze_game(game: str, data_dir: Path) -> dict[str, Any]:
             mate = {"name": recipe["mate"], "id": recipe["mate_id"]}
 
             def resolve(parent: dict[str, str]) -> tuple[str, int | None]:
-                if is_family_selector(parent):
+                selector_kind = family_selector_kind(parent)
+                if selector_kind == "ordinary":
                     return "family", 0
+                if selector_kind == "boss":
+                    return "boss_family", BOSS_FAMILY_TIER_HALF_UNITS
+                if selector_kind == "question":
+                    question_tiers = [previous[mid] for mid, monster in monster_by_id.items() if monster.get("family", "").strip() == "???" and monster.get("name", "").strip().lower() != "darck" and previous[mid] is not None]
+                    return ("question_family", min(question_tiers)) if question_tiers else ("question_family_unresolved", None)
                 if not parent["id"]:
                     return "unknown_selector", None
                 if parent["id"] not in monster_by_id:
@@ -190,7 +223,7 @@ def analyze_game(game: str, data_dir: Path) -> dict[str, Any]:
         changed = False
         for offspring_id, candidate in proposed.items():
             current = tiers[offspring_id]
-            if current is None or candidate < current:
+            if offspring_id not in locked_seeds and (current is None or candidate < current):
                 tiers[offspring_id] = candidate
                 changed = True
         if not changed:
@@ -213,8 +246,14 @@ def analyze_game(game: str, data_dir: Path) -> dict[str, Any]:
         mate = {"name": recipe["mate"], "id": recipe["mate_id"]}
 
         def final_parent_tier(parent: dict[str, str]) -> tuple[str, int | None]:
-            if is_family_selector(parent):
+            selector_kind = family_selector_kind(parent)
+            if selector_kind == "ordinary":
                 return "family", 0
+            if selector_kind == "boss":
+                return "boss_family", BOSS_FAMILY_TIER_HALF_UNITS
+            if selector_kind == "question":
+                question_tiers = [tiers[mid] for mid, monster in monster_by_id.items() if monster.get("family", "").strip() == "???" and monster.get("name", "").strip().lower() != "darck" and tiers[mid] is not None]
+                return ("question_family", min(question_tiers)) if question_tiers else ("question_family_unresolved", None)
             if not parent["id"]:
                 return "unknown_selector", None
             if parent["id"] not in monster_by_id:
@@ -293,6 +332,18 @@ def analyze_game(game: str, data_dir: Path) -> dict[str, Any]:
         best = min(recipe_tiers) if recipe_tiers else None
         status = "tiered" if best is not None else "unassigned"
         notes: list[str] = []
+        if monster_id in locked_seeds:
+            best = tiers[monster_id]
+            status = "manual_high_tier_seed"
+        elif name.strip().lower() == "darck":
+            question_tiers = [tiers[mid] for mid, other in monster_by_id.items() if other.get("family", "").strip() == "???" and other.get("name", "").strip().lower() != "darck" and tiers[mid] is not None]
+            if question_tiers:
+                best = min(question_tiers)
+                tiers[monster_id] = best
+                status = "derived_question_family_baseline"
+        elif best is None and tiers[monster_id] is not None:
+            best = tiers[monster_id]
+            status = "starting_stock_tier_zero"
         if not is_parent:
             no_parent_recipe.append({"name": name, "monster_id": monster_id})
             notes.append("never_used_as_parent")
