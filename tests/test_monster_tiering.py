@@ -169,10 +169,15 @@ class TestCurrentRepositoryDatasets(unittest.TestCase):
             row["name"] == "BigRoost" and row["tier"] == "0"
             for row in dwm1["monster_rows"]
         ))
-        self.assertTrue(any(
-            row["name"] == "Darck" and row["tier"] != ""
-            for row in dwm2["monster_rows"]
-        ))
+        darck = next(row for row in dwm2["monster_rows"] if row["name"] == "Darck")
+        self.assertEqual(darck["tier"], "3")
+        self.assertEqual(darck["status"], "derived_question_family_baseline")
+        link_recipes = [
+            row for row in dwm2["recipe_rows"]
+            if row["requirement"].strip().lower() == "link"
+        ]
+        self.assertTrue(link_recipes)
+        self.assertTrue(all(row["recipe_tier"] == "5" for row in link_recipes))
 
 
 if __name__ == "__main__":
