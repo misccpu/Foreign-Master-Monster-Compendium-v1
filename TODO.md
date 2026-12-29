@@ -37,6 +37,7 @@ These items are outside the immediate public-release work unless explicitly brou
 - [ ] **DWM2 Foreign Master records:** A separate, substantial research task that may be revisited in the future.
 - [ ] **Special and otherwise unavailable monsters:** Consolidated research covering summoned monsters/helpers (including those associated with TatsuCall, DiagoCall, SamsiCall, and BazooCall), boss monsters (such as TERRY? and Butch), and event-only/promotional monsters (including Dimensaur, Kagebou, and Lamia). Investigate identities, availability, and recoverable data such as stats, skills, and resistances.
 - [ ] **Bard boundary neighborhood diagnostic:** If useful, conduct a bounded exhaustive neighborhood diagnostic around selected successful six-stat profiles to test coordinated stat changes. Keep separate from the validated production calculator; this is not a release requirement.
+- [ ] **DWM2 breeding tier list:** Create a visual monster tier list using the DWM2 minimum breeding tiers, with monster sprites and the X/S/A/B/C/D/F letter scale.
 
 ## Completed
 
