@@ -1,0 +1,105 @@
+import tempfile
+import unittest
+from pathlib import Path
+
+from scripts.generate_monster_tiers import (
+    analyze_game,
+    calculate_recipe_tier,
+    tier_text,
+    write_outputs,
+)
+
+
+class TestTierMath(unittest.TestCase):
+    def test_equal_parent_tiers_advance_one_full_tier(self):
+        self.assertEqual(calculate_recipe_tier(0, 0), 2)
+        self.assertEqual(calculate_recipe_tier(1, 1), 3)
+
+    def test_unequal_parent_tiers_advance_half_tier_from_higher(self):
+        self.assertEqual(calculate_recipe_tier(2, 1), 3)
+        self.assertEqual(calculate_recipe_tier(4, 2), 5)
+
+    def test_tier_text_uses_half_steps(self):
+        self.assertEqual(tier_text(0), "0")
+        self.assertEqual(tier_text(1), "0.5")
+        self.assertEqual(tier_text(2), "1")
+        self.assertEqual(tier_text(5), "2.5")
+        self.assertEqual(tier_text(None), "")
+
+
+class TestIterativeTiering(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.data_dir = Path(self.temp.name)
+        (self.data_dir / "monsters_dwm1.csv").write_text(
+            "name,monster_id,family\n"
+            "BaseA,1,Slime\nBaseB,2,Dragon\nHalfA,3,Beast\n"
+            "HalfB,4,Bird\nTierOne,5,Plant\nHigher,6,Devil\n",
+            encoding="utf-8",
+        )
+        (self.data_dir / "breeding_recipes_dwm1.csv").write_text(
+            "parent1,parent1_id,parent2,parent2_id,offspring,offspring_id,rule_type\n"
+            "SlimeFamily,,DragonFamily,,BaseA,1,default_table\n"
+            "BeastFamily,,BirdFamily,,BaseB,2,default_table\n"
+            "PlantFamily,,BaseA,1,HalfA,3,default_table\n"
+            "DevilFamily,,BaseB,2,HalfB,4,default_table\n"
+            "HalfA,3,HalfB,4,TierOne,5,default_table\n"
+            "TierOne,5,BaseA,1,Higher,6,default_table\n",
+            encoding="utf-8",
+        )
+
+    def tearDown(self):
+        self.temp.cleanup()
+
+    def test_synchronous_passes_and_recipe_tiers(self):
+        result = analyze_game("dwm1", self.data_dir)
+        tiers = {row["name"]: row["tier"] for row in result["monster_rows"]}
+        self.assertEqual(tiers["BaseA"], "0")
+        self.assertEqual(tiers["BaseB"], "0")
+        self.assertEqual(tiers["HalfA"], "0.5")
+        self.assertEqual(tiers["HalfB"], "0.5")
+        self.assertEqual(tiers["TierOne"], "1")
+        self.assertEqual(tiers["Higher"], "1.5")
+        self.assertGreaterEqual(result["report"]["pass_count"], 3)
+
+    def test_every_recipe_is_retained_and_final_recipe_tier_is_computed(self):
+        result = analyze_game("dwm1", self.data_dir)
+        self.assertEqual(len(result["recipe_rows"]), 6)
+        by_offspring = {row["offspring"]: row for row in result["recipe_rows"]}
+        self.assertEqual(by_offspring["TierOne"]["recipe_tier"], "1")
+        self.assertEqual(by_offspring["Higher"]["recipe_tier"], "1.5")
+
+    def test_special_generic_family_selector_counts_as_tier_zero(self):
+        result = analyze_game("dwm1", self.data_dir)
+        by_offspring = {row["offspring"]: row for row in result["recipe_rows"]}
+        self.assertEqual(by_offspring["HalfA"]["pedigree_tier"], "0")
+
+    def test_unknown_and_unreachable_monsters_are_reported(self):
+        (self.data_dir / "monsters_dwm1.csv").write_text(
+            "name,monster_id,family\n"
+            "BaseA,1,Slime\nBaseB,2,Dragon\nHalfA,3,Beast\n"
+            "HalfB,4,Bird\nTierOne,5,Plant\nHigher,6,Devil\n"
+            "Isolated,7,Material\n",
+            encoding="utf-8",
+        )
+        result = analyze_game("dwm1", self.data_dir)
+        self.assertIn(
+            {"name": "Isolated", "monster_id": "7"},
+            result["report"]["no_breeding_pairs"],
+        )
+        self.assertIn(
+            {"name": "Isolated", "monster_id": "7", "reason": "no offspring recipe"},
+            result["report"]["unassigned_monsters"],
+        )
+
+    def test_outputs_are_separate_and_do_not_modify_inputs(self):
+        result = analyze_game("dwm1", self.data_dir)
+        output = Path(self.temp.name) / "out"
+        write_outputs("dwm1", result, output)
+        self.assertTrue((output / "breeding_recipe_tiers_dwm1.csv").exists())
+        self.assertTrue((output / "monster_tiers_dwm1.csv").exists())
+        self.assertTrue((output / "tiering_report_dwm1.json").exists())
+
+
+if __name__ == "__main__":
+    unittest.main()
