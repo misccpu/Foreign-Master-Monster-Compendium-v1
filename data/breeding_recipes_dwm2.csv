@@ -593,6 +593,7 @@ DWM2,BigRoost,117,BeastFamily,,CragDevil,132,family_or_special,,,,mitchhymel/dwm
 DWM2,MadGoose,120,BeastFamily,,CragDevil,132,family_or_special,,,,mitchhymel/dwm2l:databaseprep/recipes.txt (community guide compilation),594
 DWM2,Emyu,122,BeastFamily,,CragDevil,132,family_or_special,,,,mitchhymel/dwm2l:databaseprep/recipes.txt (community guide compilation),595
 DWM2,PlantFamily,,SlimeFamily,,FireWeed,142,family_or_special,,,,mitchhymel/dwm2l:databaseprep/recipes.txt (community guide compilation),597
+DWM2,PlantFamily,,SlimeFamily,,MadPlant,141,family_or_special,,,,user-confirmed (user correction),
 DWM2,PlantFamily,,BeastFamily,,FloraMan,143,family_or_special,,,,mitchhymel/dwm2l:databaseprep/recipes.txt (community guide compilation),598
 DWM2,PlantFamily,,BirdFamily,,WingTree,144,family_or_special,,,,mitchhymel/dwm2l:databaseprep/recipes.txt (community guide compilation),599
 DWM2,PlantFamily,,BirdFamily,,CactiBall,145,family_or_special,,,,mitchhymel/dwm2l:databaseprep/recipes.txt (community guide compilation),600
@@ -873,6 +874,7 @@ DWM2,BoneSlave,265,DragonFamily,,Skullgon,247,family_or_special,,,,mitchhymel/dw
 DWM2,Skeletor,266,DragonFamily,,Skullgon,247,family_or_special,,,,mitchhymel/dwm2l:databaseprep/recipes.txt (community guide compilation),878
 DWM2,Skulpent,254,DragonFamily,,Skullgon,247,family_or_special,,,,mitchhymel/dwm2l:databaseprep/recipes.txt (community guide compilation),879
 DWM2,ZombieFamily,,Swordgon,43,Skullgon,247,family_or_special,,,,mitchhymel/dwm2l:databaseprep/recipes.txt (community guide compilation),880
+DWM2,ZombieFamily,,SlimeFamily,,Spooky,246,family_or_special,,,,user-confirmed (user correction),
 DWM2,ZombieFamily,,Rayburn,48,Skullgon,247,family_or_special,,,,mitchhymel/dwm2l:databaseprep/recipes.txt (community guide compilation),881
 DWM2,ZombieFamily,,Andreal,51,Skullgon,247,family_or_special,,,,mitchhymel/dwm2l:databaseprep/recipes.txt (community guide compilation),882
 DWM2,ZombieFamily,,GreatDrak,56,Skullgon,247,family_or_special,,,,mitchhymel/dwm2l:databaseprep/recipes.txt (community guide compilation),883
@@ -1168,6 +1170,7 @@ DWM2,Gismo,300,KingSquid,339,CloudKing,312,specific_monster,,,,mitchhymel/dwm2l:
 DWM2,Gismo,300,LampGenie,240,CloudKing,312,specific_monster,,,,mitchhymel/dwm2l:databaseprep/recipes.txt (community guide compilation),1174
 DWM2,Gismo,300,WhiteKing,264,CloudKing,312,specific_monster,,,,mitchhymel/dwm2l:databaseprep/recipes.txt (community guide compilation),1175
 DWM2,WaterFamily,,DragonFamily,,Moray,317,family_or_special,,,,mitchhymel/dwm2l:databaseprep/recipes.txt (community guide compilation),1177
+DWM2,WaterFamily,,SlimeFamily,,Petiteel,316,family_or_special,,,,user-confirmed (user correction),
 DWM2,WaterFamily,,BeastFamily,,WalrusMan,318,family_or_special,,,,mitchhymel/dwm2l:databaseprep/recipes.txt (community guide compilation),1178
 DWM2,WaterFamily,,BirdFamily,,RayGigas,319,family_or_special,,,,mitchhymel/dwm2l:databaseprep/recipes.txt (community guide compilation),1179
 DWM2,WaterFamily,,PlantFamily,,Anemon,320,family_or_special,,,,mitchhymel/dwm2l:databaseprep/recipes.txt (community guide compilation),1180
