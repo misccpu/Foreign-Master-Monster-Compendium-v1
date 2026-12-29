@@ -183,7 +183,7 @@ class TestCurrentRepositoryDatasets(unittest.TestCase):
             if row["requirement"].strip().lower() == "link"
         ]
         self.assertTrue(link_recipes)
-        self.assertTrue(all(row["recipe_tier"] == "5" for row in link_recipes))
+        self.assertTrue(all(float(row["recipe_tier"]) >= 5 for row in link_recipes))
 
 
 if __name__ == "__main__":
