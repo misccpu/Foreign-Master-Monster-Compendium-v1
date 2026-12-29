@@ -1,0 +1,80 @@
+name: Actual-ML Bard analysis
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - "bard_analysis.py"
+      - "monster_block_generator.py"
+      - "scripts/export_actual_ml_bard_analysis.py"
+      - "scripts/export_full_bard_analysis.py"
+      - "scripts/calculate_bard_recruitment_minimums.py"
+      - "scripts/export_bard_block_data.py"
+      - "data/**"
+      - ".github/workflows/actual-ml-bard-analysis.yml"
+
+jobs:
+  analyze:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+
+      - name: Export all actual-ML Bard scenarios
+        run: |
+          python scripts/export_actual_ml_bard_analysis.py \
+            --output out/full_actual_ml_bard_analysis.json
+
+      - name: Calculate actual-ML recruitment boundaries
+        run: |
+          python scripts/calculate_bard_recruitment_minimums.py \
+            out/full_actual_ml_bard_analysis.json \
+            --csv out/actual_ml_bard_recruitment_minimums.csv
+
+      - name: Export compact Bard block data
+        run: |
+          python scripts/export_bard_block_data.py \
+            out/full_actual_ml_bard_analysis.json \
+            out/actual_ml_bard_recruitment_minimums.csv \
+            out/bard_boosts_dwm1.json
+
+      - name: Generate Bard-only monster blocks
+        run: |
+          python monster_block_generator.py --sections bard > out/bard.txt
+
+      - name: Commit Bard-only preview
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add out/bard.txt
+          if git diff --cached --quiet; then
+            echo "Bard-only preview is unchanged."
+          else
+            git commit -m "Generate validated Bard-only preview"
+            git push
+          fi
+
+      - name: Upload actual-ML Bard analysis artifacts
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: dwm1-actual-ml-bard-analysis
+          path: |
+            out/full_actual_ml_bard_analysis.json
+            out/actual_ml_bard_recruitment_minimums.csv
+            out/bard_boosts_dwm1.json
+            out/bard.txt
+          if-no-files-found: error
+          retention-days: 30

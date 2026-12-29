@@ -1,0 +1,674 @@
+==========================================================================================
+DWM1 FOREIGN MASTER MONSTER COMPENDIUM
+==========================================================================================
+
+========================================================================================== 
+
+AgDevil Lv. 5/35 | Pool: 1-18
+EXP Growth: 16 (slow)
+Growth Val: HP 16 | MP 11 | ATK 18 | DEF 12 | AGL 16 | INT 19
+100% Stats: HP 30 | MP 36 | ATK 32 | DEF 23 | AGL 23 | INT 45
+ 80% Stats: HP 24 | MP 28 | ATK 25 | DEF 18 | AGL 23 | INT 36
+
+BARD BOOSTS
+          ML Visits    Prepare Boundary Skills                            Recruitment
+                                                                             HP    MP   ATK   DEF   AGL   INT
+          -2      7         30      MIN Meditate                             28                              
+          -2      7         31      MIN Meditate                             26                              
+          -1      6         32      MIN Meditate                                   29                        
+          +0      5         33     BOTH Meditate                                                             
+          +1      5      33-34     BOTH Meditate                                                             
+          +2      5      33-35     BOTH Meditate                                                             
+
+========================================================================================== 
+
+LizardFly Lv. 6/30 | Pool: 1-18
+EXP Growth: 16 (slow)
+Growth Val: HP 11 | MP 11 | ATK 17 | DEF 17 | AGL 13 | INT  5
+100% Stats: HP 36 | MP 16 | ATK 28 | DEF 16 | AGL 10 | INT 30
+ 80% Stats: HP 28 | MP 12 | ATK 22 | DEF 12 | AGL 10 | INT 24
+
+BARD BOOSTS
+          ML Visits    Prepare Boundary Skills                            Recruitment
+                                                                             HP    MP   ATK   DEF   AGL   INT
+    -2 to -1     73      14-25      MAX Vacuum, Scorching, IceStorm,                                       26
+                                        Firebolt
+    +0 to +2     73  14-25, 27      MAX Vacuum, Firebolt, WhiteFire,                                       26
+                                        WhiteAir
+
+========================================================================================== 
+
+StagBug Lv. 5/45 | Pool: 1-18
+EXP Growth: 3 (fast)
+Growth Val: HP 13 | MP  7 | ATK 16 | DEF 20 | AGL  9 | INT  7
+100% Stats: HP 27 | MP 12 | ATK 26 | DEF 28 | AGL 15 | INT 28
+ 80% Stats: HP 21 | MP  9 | ATK 20 | DEF 22 | AGL 15 | INT 22
+
+BARD BOOSTS
+          ML Visits    Prepare Boundary Skills                            Recruitment
+                                                                             HP    MP   ATK   DEF   AGL   INT
+    -2 to -1      8         40      MIN WhiteFire                            25          21                  
+          -2      8         41     BOTH WhiteFire                                                            
+          -1      8      41-42     BOTH WhiteFire                                                            
+          +0      5         43      MAX WhiteFire                            26                              
+
+========================================================================================== 
+
+ArcDemon Lv. 12/45 | Pool: 19-38
+EXP Growth: 20 (slow)
+Growth Val: HP 14 | MP 13 | ATK 17 | DEF 12 | AGL  7 | INT 21
+100% Stats: HP 48 | MP 46 | ATK 53 | DEF 42 | AGL 18 | INT 88
+ 80% Stats: HP 38 | MP 36 | ATK 42 | DEF 33 | AGL 18 | INT 70
+
+BARD BOOSTS
+          ML Visits    Prepare Boundary Skills                            Recruitment
+                                                                             HP    MP   ATK   DEF   AGL   INT
+    -2 to +0     39         41      MIN GigaSlash                            40          48    40            
+    +1 to +2     32         44      MIN GigaSlash                            45    46                        
+
+========================================================================================== 
+
+ArmyCrab Lv. 12/40 | Pool: 19-38
+EXP Growth: 6 (fast)
+Growth Val: HP 16 | MP  8 | ATK 14 | DEF 19 | AGL  5 | INT  1
+100% Stats: HP 46 | MP 31 | ATK 50 | DEF 36 | AGL 28 | INT 50
+ 80% Stats: HP 36 | MP 24 | ATK 40 | DEF 28 | AGL 28 | INT 40
+
+BARD BOOSTS
+          ML Visits    Prepare Boundary Skills                            Recruitment
+                                                                             HP    MP   ATK   DEF   AGL   INT
+    -2 to -1      1         36      MIN YellHelp                             45                              
+          -1      1         37     BOTH YellHelp                                                             
+
+========================================================================================== 
+
+GiantMoth Lv. 12/30 | Pool: 19-38
+EXP Growth: 2 (fast)
+Growth Val: HP 14 | MP  9 | ATK 16 | DEF 12 | AGL 20 | INT 12
+100% Stats: HP 41 | MP 46 | ATK 40 | DEF 36 | AGL 29 | INT 57
+ 80% Stats: HP 32 | MP 36 | ATK 32 | DEF 28 | AGL 29 | INT 45
+
+BARD BOOSTS
+          ML Visits    Prepare Boundary Skills                            Recruitment
+                                                                             HP    MP   ATK   DEF   AGL   INT
+    -2 to +0     28         24      MIN Vacuum                               37          33    33            
+    -2 to +0     28         25      MIN Vacuum                               41          40    36            
+    +1 to +2     23         29      MIN Vacuum                               37                              
+
+========================================================================================== 
+
+Grizzly Lv. 13/40 | Pool: 19-38
+EXP Growth: 14 (average)
+Growth Val: HP 20 | MP  0 | ATK 27 | DEF  7 | AGL  9 | INT  1
+100% Stats: HP 57 | MP 43 | ATK 62 | DEF 23 | AGL 48 | INT 24
+ 80% Stats: HP 45 | MP 34 | ATK 49 | DEF 18 | AGL 48 | INT 19
+
+BARD BOOSTS
+          ML Visits    Prepare Boundary Skills                            Recruitment
+                                                                             HP    MP   ATK   DEF   AGL   INT
+    -2 to +2     30         34      MAX HealAll                                                            22
+
+========================================================================================== 
+
+IceMan Lv. 12/40 | Pool: 19-38
+EXP Growth: 13 (average)
+Growth Val: HP 16 | MP  6 | ATK 18 | DEF 24 | AGL  4 | INT  7
+100% Stats: HP 38 | MP 41 | ATK 47 | DEF 40 | AGL 21 | INT 51
+ 80% Stats: HP 30 | MP 32 | ATK 37 | DEF 32 | AGL 21 | INT 40
+
+BARD BOOSTS
+          ML Visits    Prepare Boundary Skills                            Recruitment
+                                                                             HP    MP   ATK   DEF   AGL   INT
+    -2 to -1      9         34      MIN WhiteAir                             38          39                44
+    -2 to -1      9         35      MIN WhiteAir                             36                            41
+          -1      9         36     BOTH WhiteAir                                                             
+    +0 to +2      7         37      MIN WhiteAir                             38    35                        
+    +1 to +2      7         38     BOTH WhiteAir                                                             
+
+========================================================================================== 
+
+LizardMan Lv. 13/40 | Pool: 19-38
+EXP Growth: 20 (slow)
+Growth Val: HP 17 | MP 10 | ATK 19 | DEF 13 | AGL  5 | INT 16
+100% Stats: HP 55 | MP 34 | ATK 52 | DEF 34 | AGL 32 | INT 48
+ 80% Stats: HP 44 | MP 27 | ATK 41 | DEF 27 | AGL 32 | INT 38
+
+BARD BOOSTS
+          ML Visits    Prepare Boundary Skills                            Recruitment
+                                                                             HP    MP   ATK   DEF   AGL   INT
+    -2 to +1    137         35      MIN GigaSlash                            50    29    52    33          48
+          +2    133         40      MIN GigaSlash                                                          43
+
+========================================================================================== 
+
+MadHornet Lv. 13/40 | Pool: 19-38
+EXP Growth: 7 (fast)
+Growth Val: HP 20 | MP  5 | ATK 19 | DEF 13 | AGL 20 | INT  4
+100% Stats: HP 60 | MP 37 | ATK 54 | DEF 31 | AGL 54 | INT 55
+ 80% Stats: HP 48 | MP 29 | ATK 43 | DEF 24 | AGL 54 | INT 44
+
+BARD BOOSTS
+          ML Visits    Prepare Boundary Skills                            Recruitment
+                                                                             HP    MP   ATK   DEF   AGL   INT
+          -2      4         33      MIN StormWind                            51                31            
+          -2      4         34      MIN StormWind                                              28            
+          -2      4         35      MIN StormWind                                              26            
+          -2      4         36     BOTH StormWind                                                            
+          -1      2         37      MIN StormWind                                  33          28            
+
+========================================================================================== 
+
+Orc Lv. 13/50 | Pool: 19-38
+EXP Growth: 17 (slow)
+Growth Val: HP 19 | MP  7 | ATK 19 | DEF 13 | AGL 13 | INT 18
+100% Stats: HP 51 | MP 29 | ATK 36 | DEF 25 | AGL 44 | INT 57
+ 80% Stats: HP 40 | MP 23 | ATK 28 | DEF 20 | AGL 44 | INT 45
+
+BARD BOOSTS
+          ML Visits    Prepare Boundary Skills                            Recruitment
+                                                                             HP    MP   ATK   DEF   AGL   INT
+    -2 to +0      2         45      MIN Revive                                     28                        
+          -2      2         46     BOTH Revive                                                               
+          -1      2      46-47     BOTH Revive                                                               
+          +0      2      46-48     BOTH Revive                                                               
+    +1 to +2      1         49      MIN Revive                                     25                        
+          +2      1         50     BOTH Revive                                                               
+
+========================================================================================== 
+
+WindMerge Lv. 12/35 | Pool: 19-38
+EXP Growth: 9 (average)
+Growth Val: HP 16 | MP 19 | ATK 19 | DEF 12 | AGL 13 | INT  6
+100% Stats: HP 44 | MP 45 | ATK 38 | DEF 40 | AGL 40 | INT 51
+ 80% Stats: HP 35 | MP 36 | ATK 30 | DEF 32 | AGL 40 | INT 40
+
+BARD BOOSTS
+          ML Visits    Prepare Boundary Skills                            Recruitment
+                                                                             HP    MP   ATK   DEF   AGL   INT
+    -2 to -1     32         29      MIN StormWind                            38                            51
+    -2 to -1     32         30      MIN StormWind                            43          34    33          46
+    +0 to +2     24         33      MIN StormWind                                  37    37                  
+          +2     24         35      MIN StormWind                            37    42          38            
+
+========================================================================================== 
+
+Dragon Lv. 21/40 | Pool: 39-58
+EXP Growth: 20 (slow)
+Growth Val: HP 17 | MP  1 | ATK 20 | DEF 16 | AGL  7 | INT  4
+100% Stats: HP 105 | MP 36 | ATK 83 | DEF 63 | AGL 48 | INT 64
+ 80% Stats: HP 84 | MP 28 | ATK 66 | DEF 50 | AGL 48 | INT 51
+
+BARD BOOSTS
+          ML Visits    Prepare Boundary Skills                            Recruitment
+                                                                             HP    MP   ATK   DEF   AGL   INT
+          -2     18         35      MIN WhiteFire, HealAll                  103          74    60            
+          -2     18         36      MIN WhiteFire, HealAll                   94                              
+    -1 to +0     13         37      MIN WhiteFire, HealAll                  105    36    74    62            
+          +1     13         37      MIN HealAll                             105    36    74    62            
+          +2      1         40      MIN HealAll                              98                              
+
+========================================================================================== 
+
+Gismo Lv. 21/40 | Pool: 39-58
+EXP Growth: 9 (average)
+Growth Val: HP 13 | MP 15 | ATK 11 | DEF 14 | AGL 20 | INT 18
+100% Stats: HP 57 | MP 47 | ATK 69 | DEF 52 | AGL 72 | INT 46
+ 80% Stats: HP 45 | MP 37 | ATK 55 | DEF 41 | AGL 72 | INT 36
+
+BARD BOOSTS
+          ML Visits    Prepare Boundary Skills                            Recruitment
+                                                                             HP    MP   ATK   DEF   AGL   INT
+          -2     16         35      MIN SuckAir, WhiteFire, WhiteAir         54    43    57                  
+          -1     16         35      MIN WhiteFire, WhiteAir                  54    43    57                  
+          -1     16         36      MIN WhiteFire, WhiteAir                                                  
+          -1     16         36      MAX SuckAir, WhiteFire, WhiteAir                                         
+    +0 to +1     12         37      MIN WhiteFire, WhiteAir                  56    45    57                  
+          +1     12         38      MIN WhiteFire, WhiteAir                  47                              
+          +2     11         39      MAX WhiteFire, WhiteAir                  56                              
+
+========================================================================================== 
+
+LandOwl Lv. 21/35 | Pool: 39-58
+EXP Growth: 7 (fast)
+Growth Val: HP 15 | MP 10 | ATK 21 | DEF 13 | AGL 11 | INT 18
+100% Stats: HP 95 | MP 57 | ATK 110 | DEF 57 | AGL 53 | INT 48
+ 80% Stats: HP 76 | MP 45 | ATK 88 | DEF 45 | AGL 53 | INT 38
+
+BARD BOOSTS
+          ML Visits    Prepare Boundary Skills                            Recruitment
+                                                                             HP    MP   ATK   DEF   AGL   INT
+    -2 to -1     78         30      MIN Infermost, Hustle                               109                46
+    +0 to +1     21         33      MIN Infermost, Hustle                    83    52   103                46
+
+========================================================================================== 
+
+LavaMan Lv. 21/40 | Pool: 39-58
+EXP Growth: 13 (average)
+Growth Val: HP 18 | MP 12 | ATK 17 | DEF 24 | AGL  4 | INT  7
+100% Stats: HP 80 | MP 43 | ATK 88 | DEF 49 | AGL 40 | INT 51
+ 80% Stats: HP 64 | MP 34 | ATK 70 | DEF 39 | AGL 40 | INT 40
+
+BARD BOOSTS
+          ML Visits    Prepare Boundary Skills                            Recruitment
+                                                                             HP    MP   ATK   DEF   AGL   INT
+    -2 to -1     85         36      MAX Blazemost, WhiteFire                                               41
+          -1     85         37      MAX Blazemost, WhiteFire                                               42
+          +0     84         38      MAX Blazemost                                                          42
+    +1 to +2     74         39      MIN Blazemost                                              42          50
+
+========================================================================================== 
+
+Lipsy Lv. 20/40 | Pool: 39-58
+EXP Growth: 4 (fast)
+Growth Val: HP 12 | MP  8 | ATK  9 | DEF  9 | AGL  4 | INT  1
+100% Stats: HP 52 | MP 43 | ATK 46 | DEF 46 | AGL 36 | INT 57
+ 80% Stats: HP 41 | MP 34 | ATK 36 | DEF 36 | AGL 36 | INT 45
+
+BARD BOOSTS
+          ML Visits    Prepare Boundary Skills                            Recruitment
+                                                                             HP    MP   ATK   DEF   AGL   INT
+    -2 to -1     99         34      MIN HealUsAll                                                          52
+    -2 to -1     99         35      MIN HealUsAll                                                          50
+    -2 to -1     99         36      MIN HealUsAll                                                          47
+          -1     99         37      MIN HealUsAll                                                          46
+          +0     89         38      MAX HealUsAll                                                          48
+          +1     89      38-39      MAX HealUsAll                                                          48
+          +2     89      38-40      MAX HealUsAll                                                          48
+
+========================================================================================== 
+
+WildApe Lv. 20/35 | Pool: 39-58
+EXP Growth: 13 (average)
+Growth Val: HP 13 | MP  1 | ATK 20 | DEF 10 | AGL  8 | INT  4
+100% Stats: HP 65 | MP 46 | ATK 78 | DEF 38 | AGL 51 | INT 47
+ 80% Stats: HP 52 | MP 36 | ATK 62 | DEF 30 | AGL 51 | INT 37
+
+BARD BOOSTS
+          ML Visits    Prepare Boundary Skills                            Recruitment
+                                                                             HP    MP   ATK   DEF   AGL   INT
+    -2 to +2      7         31      MIN YellHelp                             59                32            
+    -1 to +2      7         32      MIN YellHelp                             57                              
+    +0 to +2      7         33      MIN YellHelp                             54                              
+          +1      7         34      MIN YellHelp                                                             
+          +2      7      34-35      MIN YellHelp                                                             
+          +2      7         35      MAX YellHelp                                                             
+
+========================================================================================== 
+
+Copycat Lv. 26/40 | Pool: 59-78
+EXP Growth: 1 (fast)
+Growth Val: HP 11 | MP 20 | ATK  1 | DEF  2 | AGL 21 | INT  5
+100% Stats: HP 55 | MP 45 | ATK 82 | DEF 61 | AGL 64 | INT 57
+ 80% Stats: HP 44 | MP 36 | ATK 65 | DEF 48 | AGL 64 | INT 45
+
+BARD BOOSTS
+          ML Visits    Prepare Boundary Skills                            Recruitment
+                                                                             HP    MP   ATK   DEF   AGL   INT
+          -2     44         31      MIN Transform                            46          82                57
+          -1     41         37      MAX Transform                                                          51
+          +0     39         38      MAX Transform                                                          48
+          +1     39      38-39      MAX Transform                                                          48
+
+========================================================================================== 
+
+DarkCrab Lv. 25/30 | Pool: 59-78
+EXP Growth: 8 (average)
+Growth Val: HP 12 | MP  8 | ATK 15 | DEF 20 | AGL  1 | INT 11
+100% Stats: HP 130 | MP 64 | ATK 136 | DEF 111 | AGL 54 | INT 70
+ 80% Stats: HP 104 | MP 51 | ATK 108 | DEF 88 | AGL 54 | INT 56
+
+BARD BOOSTS
+          ML Visits    Prepare Boundary Skills                            Recruitment
+                                                                             HP    MP   ATK   DEF   AGL   INT
+          -2      1         26      MIN MagicWall                                  55                      70
+
+========================================================================================== 
+
+IronTurt Lv. 26/45 | Pool: 59-78
+EXP Growth: 10 (average)
+Growth Val: HP 18 | MP  5 | ATK 17 | DEF 23 | AGL  2 | INT 11
+100% Stats: HP 140 | MP 60 | ATK 130 | DEF 100 | AGL 61 | INT 91
+ 80% Stats: HP 112 | MP 48 | ATK 104 | DEF 80 | AGL 61 | INT 72
+
+BARD BOOSTS
+          ML Visits    Prepare Boundary Skills                            Recruitment
+                                                                             HP    MP   ATK   DEF   AGL   INT
+    -2 to +2      4         39      MIN BazooCall                                  54          85          90
+    -1 to +2      4         40      MIN BazooCall                                  51                      80
+    +0 to +2      4         41      MIN BazooCall                                  49                        
+          +1      4         42     BOTH BazooCall                                                            
+          +2      4      42-43     BOTH BazooCall                                                            
+
+========================================================================================== 
+
+JewelBag Lv. 25/40 | Pool: 59-78
+EXP Growth: 12 (average)
+Growth Val: HP 13 | MP 11 | ATK  9 | DEF 18 | AGL 17 | INT 15
+100% Stats: HP 68 | MP 76 | ATK 123 | DEF 126 | AGL 40 | INT 130
+ 80% Stats: HP 54 | MP 60 | ATK 98 | DEF 100 | AGL 40 | INT 104
+
+BARD BOOSTS
+          ML Visits    Prepare Boundary Skills                            Recruitment
+                                                                             HP    MP   ATK   DEF   AGL   INT
+    -2 to -1      7         36      MIN HealUsAll, BazooCall                 63    76                        
+          -1      7         37      MIN HealUsAll, BazooCall                       66                        
+    +0 to +1      5         38      MIN HealUsAll                            65    73                        
+          +2      4         40      MIN HealUsAll                                  72                        
+
+========================================================================================== 
+
+Lionex Lv. 26/45 | Pool: 59-78
+EXP Growth: 21 (slow)
+Growth Val: HP 15 | MP 11 | ATK 14 | DEF 15 | AGL 12 | INT 19
+100% Stats: HP 110 | MP 70 | ATK 100 | DEF 106 | AGL 122 | INT 117
+ 80% Stats: HP 88 | MP 56 | ATK 80 | DEF 84 | AGL 122 | INT 93
+
+BARD BOOSTS
+          ML Visits    Prepare Boundary Skills                            Recruitment
+                                                                             HP    MP   ATK   DEF   AGL   INT
+          -2      1         41      MIN HealUsAll                                  67                     104
+
+========================================================================================== 
+
+Ogre Lv. 27/35 | Pool: 59-78
+EXP Growth: 19 (slow)
+Growth Val: HP 15 | MP  8 | ATK 20 | DEF 12 | AGL 10 | INT 12
+100% Stats: HP 134 | MP 72 | ATK 120 | DEF 107 | AGL 52 | INT 115
+ 80% Stats: HP 107 | MP 57 | ATK 96 | DEF 85 | AGL 52 | INT 92
+
+BARD BOOSTS
+          ML Visits    Prepare Boundary Skills                            Recruitment
+                                                                             HP    MP   ATK   DEF   AGL   INT
+          -2     11         28      MIN Massacre, RainSlash                 125    67   109   105            
+          -2     11         29      MIN Massacre, RainSlash                 126    71   115   106            
+          -2     11         30      MIN Massacre, RainSlash                 127    71   118   107            
+    -1 to +0     11         28      MIN RainSlash                           125    67   109   105            
+    -1 to +0     11         29      MIN RainSlash                           126    71   115   106            
+    -1 to +0     11         30      MIN RainSlash                           127    71   118   107            
+    +1 to +2      5         34      MIN RainSlash                                       109   101            
+          +2      5         35      MIN RainSlash                                       111    98            
+
+========================================================================================== 
+
+RotRaven Lv. 26/35 | Pool: 59-78
+EXP Growth: 5 (fast)
+Growth Val: HP 14 | MP  8 | ATK 12 | DEF 11 | AGL 18 | INT  9
+100% Stats: HP 67 | MP 84 | ATK 114 | DEF 70 | AGL 120 | INT 102
+ 80% Stats: HP 53 | MP 67 | ATK 91 | DEF 56 | AGL 120 | INT 81
+
+BARD BOOSTS
+          ML Visits    Prepare Boundary Skills                            Recruitment
+                                                                             HP    MP   ATK   DEF   AGL   INT
+    -2 to +2      3         31      MIN QuadHits, Kamikaze                   65    75          61            
+    -1 to +2      3         32      MIN QuadHits, Kamikaze                   62    70          57            
+    +0 to +2      3         33      MIN QuadHits, Kamikaze                   59                              
+    +1 to +2      3         34      MIN QuadHits, Kamikaze                   55                              
+          +2      3         35     BOTH QuadHits, Kamikaze                                                   
+
+========================================================================================== 
+
+Swordgon Lv. 25/50 | Pool: 59-78
+EXP Growth: 20 (slow)
+Growth Val: HP  9 | MP  3 | ATK 23 | DEF  6 | AGL  1 | INT  5
+100% Stats: HP 126 | MP 95 | ATK 95 | DEF 128 | AGL 46 | INT 67
+ 80% Stats: HP 100 | MP 76 | ATK 76 | DEF 102 | AGL 46 | INT 53
+
+BARD BOOSTS
+          ML Visits    Prepare Boundary Skills                            Recruitment
+                                                                             HP    MP   ATK   DEF   AGL   INT
+    -2 to +0     93         46      MIN RainSlash, Thordain                 119    85    87   114          67
+    -1 to +0     93         47      MIN RainSlash, Thordain                 115    85    78   114          65
+
+========================================================================================== 
+
+BigEye Lv. 33/40 | Pool: 79-98
+EXP Growth: 11 (average)
+Growth Val: HP 14 | MP  8 | ATK 14 | DEF 11 | AGL  7 | INT  9
+100% Stats: HP 155 | MP 134 | ATK 162 | DEF 122 | AGL 137 | INT 100
+ 80% Stats: HP 124 | MP 107 | ATK 129 | DEF 97 | AGL 137 | INT 80
+
+BARD BOOSTS
+          ML Visits    Prepare Boundary Skills                            Recruitment
+                                                                             HP    MP   ATK   DEF   AGL   INT
+          -2     96         33      MIN HealUsAll, WhiteAir                 141   121   161   121         100
+    -1 to +0     91         37      MIN HealUsAll, WhiteAir                       131   133                96
+          +1      4         39      MIN HealUsAll                           142   127   142               100
+
+========================================================================================== 
+
+Gasgon Lv. 34/50 | Pool: 79-98
+EXP Growth: 18 (slow)
+Growth Val: HP 17 | MP 15 | ATK 13 | DEF 11 | AGL  7 | INT 18
+100% Stats: HP 164 | MP 58 | ATK 67 | DEF 117 | AGL 80 | INT 97
+ 80% Stats: HP 131 | MP 46 | ATK 53 | DEF 93 | AGL 80 | INT 77
+
+BARD BOOSTS
+          ML Visits    Prepare Boundary Skills                            Recruitment
+                                                                             HP    MP   ATK   DEF   AGL   INT
+          -2      4         44      MIN Farewell                                   58                        
+          -2      4         45      MIN Farewell                                   49                        
+          -2      4         46     BOTH Farewell                                                             
+    -1 to +0      2         47      MIN Farewell                                   55                        
+          +0      2         48      MIN Farewell                                   48                        
+
+========================================================================================== 
+
+Gigantes Lv. 33/35 | Pool: 79-98
+EXP Growth: 22 (slow)
+Growth Val: HP 27 | MP  0 | ATK 27 | DEF  7 | AGL  0 | INT  0
+100% Stats: HP 210 | MP 20 | ATK 226 | DEF 84 | AGL 128 | INT 18
+ 80% Stats: HP 168 | MP 16 | ATK 180 | DEF 67 | AGL 128 | INT 14
+
+BARD BOOSTS
+          ML Visits    Prepare Boundary Skills                            Recruitment
+                                                                             HP    MP   ATK   DEF   AGL   INT
+          +0     13         33      MIN ZombieCut                                                            
+          +0     13         33      MAX ChargeUP, ZombieCut                                                  
+          +1     13      33-34      MIN ZombieCut                                                            
+          +1     13      33-34      MAX ChargeUP, ZombieCut                                                  
+          +2     13      33-35      MIN ZombieCut                                                            
+          +2     13      33-35      MAX ChargeUP, ZombieCut                                                  
+
+========================================================================================== 
+
+LavaMan Lv. 33/40 | Pool: 79-98
+EXP Growth: 13 (average)
+Growth Val: HP 18 | MP 12 | ATK 17 | DEF 24 | AGL  4 | INT  7
+100% Stats: HP 180 | MP 63 | ATK 158 | DEF 179 | AGL 87 | INT 101
+ 80% Stats: HP 144 | MP 50 | ATK 126 | DEF 143 | AGL 87 | INT 80
+
+BARD BOOSTS
+          ML Visits    Prepare Boundary Skills                            Recruitment
+                                                                             HP    MP   ATK   DEF   AGL   INT
+    -2 to +1    119         34      MIN BazooCall, Blazemost                171    51                      97
+          +2    103         40      MIN BazooCall, Blazemost                172         147   177          99
+
+========================================================================================== 
+
+Skullgon Lv. 33/45 | Pool: 79-98
+EXP Growth: 13 (average)
+Growth Val: HP  6 | MP  1 | ATK 23 | DEF 15 | AGL  4 | INT  6
+100% Stats: HP 164 | MP 63 | ATK 132 | DEF 174 | AGL 85 | INT 169
+ 80% Stats: HP 131 | MP 50 | ATK 105 | DEF 139 | AGL 85 | INT 135
+
+BARD BOOSTS
+          ML Visits    Prepare Boundary Skills                            Recruitment
+                                                                             HP    MP   ATK   DEF   AGL   INT
+          -2      8         39      MIN WhiteAir                            164    59   126                  
+          -2      8         40      MIN WhiteAir                            160    56   117                  
+          -2      8         41      MIN WhiteAir                            156         128                  
+    -1 to +2      7         42      MIN WhiteAir                            155    51   120                  
+    +0 to +2      7         43      MIN WhiteAir                            155         112                  
+    +1 to +2      7         44      MIN WhiteAir                            154                              
+          +2      7         45      MIN WhiteAir                            153                              
+
+========================================================================================== 
+
+SuperTen Lv. 33/45 | Pool: 79-98
+EXP Growth: 9 (average)
+Growth Val: HP 18 | MP  7 | ATK 13 | DEF 12 | AGL 11 | INT  7
+100% Stats: HP 156 | MP 60 | ATK 77 | DEF 60 | AGL 136 | INT 78
+ 80% Stats: HP 124 | MP 48 | ATK 61 | DEF 48 | AGL 136 | INT 62
+
+BARD BOOSTS
+          ML Visits    Prepare Boundary Skills                            Recruitment
+                                                                             HP    MP   ATK   DEF   AGL   INT
+          -2     64         41      MAX K.O.Dance, Imitate, Hustle                                         66
+          -1     60         42      MIN K.O.Dance, Imitate                                                 74
+    +0 to +1     60         42      MIN Imitate                                                            74
+          +2      2         45      MIN Imitate                                    59                      78
+
+========================================================================================== 
+
+Centasaur Lv. 40/45 | Pool: 99-118
+EXP Growth: 23 (slow)
+Growth Val: HP 20 | MP  1 | ATK 24 | DEF 21 | AGL 18 | INT 19
+100% Stats: HP 251 | MP 124 | ATK 290 | DEF 352 | AGL 338 | INT 211
+ 80% Stats: HP 200 | MP 99 | ATK 232 | DEF 281 | AGL 338 | INT 168
+
+BARD BOOSTS
+          ML Visits    Prepare Boundary Skills                            Recruitment
+                                                                             HP    MP   ATK   DEF   AGL   INT
+    -2 to +1      3         40      MIN Revive                                    114                        
+    -2 to +1      3         41      MIN Revive                                    112                        
+    -1 to +1      3         42      MIN Revive                                    109                        
+    +0 to +1      3         43      MIN Revive                                    106                        
+          +1      3         44      MIN Revive                                    105                        
+          +2      2         45      MIN Revive                                    123                        
+
+========================================================================================== 
+
+KingSlime Lv. 38/40 | Pool: 99-118
+EXP Growth: 12 (average)
+Growth Val: HP 18 | MP 14 | ATK 15 | DEF 14 | AGL 20 | INT 15
+100% Stats: HP 250 | MP 94 | ATK 218 | DEF 181 | AGL 206 | INT 200
+ 80% Stats: HP 200 | MP 75 | ATK 174 | DEF 144 | AGL 206 | INT 160
+
+BARD BOOSTS
+          ML Visits    Prepare Boundary Skills                            Recruitment
+                                                                             HP    MP   ATK   DEF   AGL   INT
+          +1      4         39      MIN Revive                                     84                        
+          +2      3         40      MIN Revive                                     94                        
+
+========================================================================================== 
+
+MadPecker Lv. 38/40 | Pool: 99-118
+EXP Growth: 4 (fast)
+Growth Val: HP  9 | MP  7 | ATK 20 | DEF 14 | AGL 23 | INT 13
+100% Stats: HP 139 | MP 88 | ATK 197 | DEF 115 | AGL 186 | INT 127
+ 80% Stats: HP 111 | MP 70 | ATK 157 | DEF 92 | AGL 186 | INT 101
+
+BARD BOOSTS
+          ML Visits    Prepare Boundary Skills                            Recruitment
+                                                                             HP    MP   ATK   DEF   AGL   INT
+          +2      1         40      MIN Infermost                                  77                     117
+
+========================================================================================== 
+
+ZapBird Lv. 39/50 | Pool: 99-118
+EXP Growth: 7 (fast)
+Growth Val: HP 20 | MP  7 | ATK 19 | DEF 17 | AGL 22 | INT 12
+100% Stats: HP 224 | MP 87 | ATK 187 | DEF 167 | AGL 210 | INT 222
+ 80% Stats: HP 179 | MP 69 | ATK 149 | DEF 133 | AGL 210 | INT 177
+
+BARD BOOSTS
+          ML Visits    Prepare Boundary Skills                            Recruitment
+                                                                             HP    MP   ATK   DEF   AGL   INT
+    -2 to +1      3         46      MIN Hellblast                                  87                        
+    -1 to +1      3         47      MIN Hellblast                                  82                        
+    +0 to +1      3         48      MIN Hellblast                                  78                        
+          +1      3         49      MIN Hellblast                                  70                        
+          +2      2         50      MIN Hellblast                                  83                        
+
+========================================================================================== 
+
+Copycat Lv. 38/40 | Pool: 119-138
+EXP Growth: 1 (fast)
+Growth Val: HP 11 | MP 20 | ATK  1 | DEF  2 | AGL 21 | INT  5
+100% Stats: HP 210 | MP 210 | ATK 120 | DEF 167 | AGL 138 | INT 200
+ 80% Stats: HP 168 | MP 168 | ATK 96 | DEF 133 | AGL 138 | INT 160
+
+BARD BOOSTS
+          ML Visits    Prepare Boundary Skills                            Recruitment
+                                                                             HP    MP   ATK   DEF   AGL   INT
+    +0 to +1      1         38      MIN Imitate                                         106                  
+          +1      1         39      MIN Imitate                                         104                  
+
+========================================================================================== 
+
+Digster Lv. 46/50 | Pool: 119-138
+EXP Growth: 11 (average)
+Growth Val: HP 24 | MP 10 | ATK 19 | DEF 26 | AGL  1 | INT 15
+100% Stats: HP 267 | MP 115 | ATK 197 | DEF 257 | AGL 110 | INT 185
+ 80% Stats: HP 213 | MP 92 | ATK 157 | DEF 205 | AGL 110 | INT 148
+
+BARD BOOSTS
+          ML Visits    Prepare Boundary Skills                            Recruitment
+                                                                             HP    MP   ATK   DEF   AGL   INT
+          -2      4         46      MIN Farewell                                  108   168               176
+    -1 to +0      3         47      MIN Farewell                                  115   160               169
+          +0      3         48      MIN Farewell                                  102                     162
+    +1 to +2      2         49      MIN Farewell                                  109                     155
+          +2      2         50      MIN Farewell                                   96                        
+
+========================================================================================== 
+
+ZapBird Lv. 45/50 | Pool: 119-138
+EXP Growth: 7 (fast)
+Growth Val: HP 20 | MP  7 | ATK 19 | DEF 17 | AGL 22 | INT 12
+100% Stats: HP 260 | MP 120 | ATK 210 | DEF 200 | AGL 240 | INT 255
+ 80% Stats: HP 208 | MP 96 | ATK 168 | DEF 160 | AGL 240 | INT 204
+
+BARD BOOSTS
+          ML Visits    Prepare Boundary Skills                            Recruitment
+                                                                             HP    MP   ATK   DEF   AGL   INT
+    -2 to +1      3         46      MIN Hellblast                                 118                        
+    -1 to +1      3         47      MIN Hellblast                                 113                        
+    +0 to +1      3         48      MIN Hellblast                                 109                        
+          +1      3         49      MIN Hellblast                                 101                        
+          +2      2         50      MIN Hellblast                                 114                        
+
+========================================================================================== 
+
+BombCrag Lv. 48/50 | Pool: 139+
+EXP Growth: 14 (average)
+Growth Val: HP 15 | MP 11 | ATK 17 | DEF 20 | AGL  0 | INT 13
+100% Stats: HP 290 | MP 200 | ATK 180 | DEF 260 | AGL 20 | INT 150
+ 80% Stats: HP 232 | MP 160 | ATK 144 | DEF 208 | AGL 20 | INT 120
+
+BARD BOOSTS
+          ML Visits    Prepare Boundary Skills                            Recruitment
+                                                                             HP    MP   ATK   DEF   AGL   INT
+          +0    112         48      MIN Farewell                                                             
+          +0    112         48      MAX Farewell, Meditate                                                   
+    +1 to +2     97         49      MIN Farewell                            278         154   259         148
+
+========================================================================================== 
+
+MetalKing Lv. 50/60 | Pool: 139+
+EXP Growth: 29 (very slow)
+Growth Val: HP  0 | MP 31 | ATK 15 | DEF 31 | AGL 31 | INT 18
+100% Stats: HP 25 | MP 700 | ATK 290 | DEF 700 | AGL 511 | INT 255
+ 80% Stats: HP 20 | MP 560 | ATK 232 | DEF 560 | AGL 511 | INT 204
+
+BARD BOOSTS
+          ML Visits    Prepare Boundary Skills                            Recruitment
+                                                                             HP    MP   ATK   DEF   AGL   INT
+    -2 to +2      8      50-51      MIN Hellblast                            24                              
+    -2 to +2      8         52      MIN Hellblast                            23                              
+    -2 to +2      8      53-54      MIN Hellblast                            22                              
+    -2 to +2      8         55      MIN Hellblast                            21                              
+          -2      8         56     BOTH Hellblast                                                            
+          -1      8      56-57     BOTH Hellblast                                                            
+          +0      8      56-58     BOTH Hellblast                                                            
+          +1      8      56-59     BOTH Hellblast                                                            
+          +2      8      56-60     BOTH Hellblast                                                            
+
+==========================================================================================
+GENERATION COMPLETE
+========================================================================================== 
+
+Total Foreign Master entries: 128
+Successfully generated:       41
+Skipped (no selected content): 87
+Failed:                       0

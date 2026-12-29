@@ -1,0 +1,4854 @@
+                ____   ____    _    ____  ___  _   _
+               |  _ \ |  _ \  / \  / ___|/ _ \| \ | |
+               | | | || |_) |/ _ \| |  _| | | |  \| |
+               | |_| ||  _ </ ___ \ |_| | |_| | |\  |
+               |____/ |_| \_\/   \_\___ |\___/|_| \_|
+            __        ___    ____  ____  ___ ___  ____  
+            \ \      / / \  |  _ \|  _ \|_ _/ _ \|  _ \
+             \ \ /\ / / _ \ | |_) | |_) || | | | | |_) |
+              \ V  V / ___ \|  _ <|  _ < | | |_| |  _ <
+               \_/\_/_/   \_\_| \_\_| \_\___\___/|_| \_\
+                    +–––––––––––––––––––––––––––+
+                    |      M O N S T E R S      |
+                    +–––––––––––––––––––––––––––+
+
+==========================================================================
+       Dragon Warrior Monsters – Foreign Master Monster Compendium:
+                  A Resource for No-Breeding Challenges
+       Version 1.2        Written by misc_cpu        Copyright 2026
+                Contact: X @misccpu | Discord: misc_cpu
+                    Latest version hosted at GameFAQs
+==========================================================================
+                         TABLE OF CONTENTS
+==========================================================================
+
+  ~0. VERSION HISTORY
+
+  ~1. INTRODUCTION
+
+  ~2. NO-BREEDING CHALLENGE RULES (OPTIONAL)
+   THE ONE RULE
+
+  ~3. HOW TO USE THIS GUIDE AND HUNT FOREIGN MASTERS
+    ~3.1 MECHANICS AND DETAILS
+        ~3.1.1 FOREIGN MASTER PARTIES AND POOLS
+        ~3.1.2 MONSTER STATS AND GROWTH
+        ~3.1.3 SKILL CATEGORIES
+        ~3.1.4 EVALUATING MONSTERS
+    ~3.2 SPECIAL FLOORS (TO AVOID!)
+    ~3.3 HELPFUL ITEMS FOR HUNTING FOREIGN MASTERS
+    ~3.4 TYPES OF FOREIGN MASTERS
+    ~3.5 ADDITIONAL HUNTING NOTES
+        ~3.5.1 MERCHANT HUNTING
+        ~3.5.2 BARD HUNTING
+        ~3.5.3 BARD BOOSTS
+
+  ~4. FOREIGN MASTER MONSTER REFERENCE
+    ~4.1 FOREIGN MASTER POOLS
+        ~4.1.1 POOL 1–18
+        ~4.1.2 POOL 19–38
+        ~4.1.3 POOL 39–58
+        ~4.1.4 POOL 59–78
+        ~4.1.5 POOL 79–98
+        ~4.1.6 POOL 99–118
+        ~4.1.7 POOL 119–138
+        ~4.1.8 POOL 139+
+
+  ~5. ACKNOWLEDGEMENTS AND SOURCES
+
+  ~6. COPYRIGHT AND DISTRIBUTION
+
+  ~7. CONTACT
+
+  ~8. APPENDIX A: SKILL REQUIREMENTS AND UPGRADES CHART
+
+  ~9. APPENDIX B: SKILL COMBINATIONS CHART
+
+
+==========================================================================
+                           ~0. VERSION HISTORY                            
+==========================================================================
+
+Version 1.2 - December 11, 2026
+ - Discovered through in-game testing a previously undocumented mechanic: Foreign Master monsters always have 100% of their maximum AGL upon recruitment. Recalculated the Section 4 monster data to account for this finding, including stat values and skill acquisition requirements.
+ - Revised the Bard Boost section with additional explanations, refined calculations, and clearer benchmark information.
+ - Refined the appendices and continued reviewing skill requirements, making additional corrections and clarifications.
+ - Made various editorial and formatting improvements throughout the guide.
+
+Version 1.1 - December 10, 2026
+ - Added cool ASCII title graphic!
+ - Added Appendix A (Skill Requirements and Upgrades Chart) and Appendix B (Skill Combinations Chart).
+ - Added targeted Bard Boost calculations and explanations, including new skill opportunities and recruitment-stat thresholds throughout the monster reference.
+ - Expanded pool information with average party-level estimates and clarified several hunting mechanics.
+ - Corrected references and improved formatting throughout the guide.
+
+Version 1.0 - December 7, 2026
+ - Initial public release.
+
+
+==========================================================================
+                             ~1. INTRODUCTION                             
+==========================================================================
+
+Foreign Masters are wandering tamers encountered inside the Traveler's Gates in Dragon Warrior Monsters for the Game Boy Color. They challenge you to battle with a team of monsters, and defeating them gives you the opportunity to recruit one of their monsters.
+
+These monsters are particularly desirable because they come with unusual starting skill sets. In addition to these innate skills, they can learn natural skills as they develop, and some can even acquire additional skills through combinations. This makes Foreign Master recruits valuable additions to a party, especially when pursuing monsters or skill combinations that would otherwise require careful breeding.
+
+I put this compendium together to make the monsters encountered through Foreign Masters easier to research and compare. The entries are organized by the combined level of the player's three active monsters, which determines the pool from which Foreign Master teams are selected. For each monster, I have included its level, statistics, innate skills, natural skills, combo skills, unavailable skills, and resistances.
+
+My hope is that this will be useful whether you are playing through the game normally or taking on a no-breeding challenge. Foreign Masters are especially important in a no-breeding run, where their unusual skill sets can provide opportunities that would otherwise be unavailable. This guide is intended to help you understand what can appear, evaluate the monsters you encounter, and make the most of those opportunities.
+
+
+==========================================================================
+                ~2. NO-BREEDING CHALLENGE RULES (OPTIONAL)                
+==========================================================================
+
+If you would like to use this compendium for a no-breeding challenge, the following is one straightforward way to define the rules. Of course, you don't have to follow this rule, but doing so may present a unique and rewarding challenge.
+
+THE ONE RULE: Breeding of any kind is banned.
+
+This means any monster you can ordinarily recruit is still allowed, including monsters found behind gates, recruitable boss monsters, and Foreign Master monsters. This last category of monster is especially powerful when playing by this rule, and is what this guide is about!
+
+
+==========================================================================
+            ~3. HOW TO USE THIS GUIDE AND HUNT FOREIGN MASTERS            
+==========================================================================
+
+~3.1 MECHANICS AND DETAILS
+
+~3.1.1 FOREIGN MASTER PARTIES AND POOLS
+
+There are five types of Foreign Masters: Priest, Wizard, Bard, Merchant, and Warrior (male or female). Which type appears depends on what you did on the previous floor. Meeting a qualifying condition gives the corresponding Master a 50% chance to appear on the next floor, as long as that floor is not a special floor (see Section 3.2). The monster roster does not change between Master types; the game selects Foreign Master monsters from a pool based on the combined level of your party. Some monsters can appear in more than one pool with different attributes. Pools are divided into these ranges:
+
+  1–18, 19–38, 39–58, 59–78, 79–98, 99–118, 119–138, and 139+.
+
+~3.1.2 MONSTER STATS AND GROWTH
+
+Beginning in Section 4, data for every monster in each pool is presented. Each monster's displayed level is written as current level / maximum level. Two sets of stats are displayed: 100% Stats and 80% Stats. When a monster is recruited, the game randomly determines a value within that 80–100% range to assign to each stat (except for AGL, which is always 100%; see note below). This variance is very important, as we see later. HP, MP, ATK, and DEF are capped at 999; AGL is capped at 511; INT is capped at 255.
+
+Experience growth is shown using the monster's EXP table value (0–31): 0–7 is Fast, 8–15 is Average, 16–23 is Slow, and 24–31 is Very Slow. This provides a quick comparison of how quickly monsters gain levels. For example, a monster with Fast growth needs 2 EXP to reach level 2; a monster with Average growth needs 5, Slow growth needs 10, and Very Slow growth needs 100.
+
+Growth Val shows the monster's growth rating for each individual stat: HP, MP, ATK, DEF, AGL, and INT. These values determine how quickly each stat increases as the monster gains levels. A higher value indicates faster growth in that stat. Growth Val is included as a reference for comparing monsters' long-term development and evaluating whether they can meet the stat requirements for particular skills before reaching their maximum level. The growth chart in AJackson's Strategy Guide (GBC) (see Section 5) shows how these values translate into cumulative stat gains at each level.
+
+A note on AGL: Following the publication of v1.1 of this guide, further testing revealed that Foreign Master monsters always have 100% of their maximum AGL upon recruitment. This was discovered by comparing the stats of monsters recruited in-game against their known natural growth. Across ten tested monsters, their recruitment AGL matched the maximum value in every case. If AGL followed the same 80–100% random variance as the other stats, the probability of obtaining the maximum value in all ten cases would be 1 in 16,679,880,978,201 (approximately 1 in 16.68 trillion)! This makes coincidence an extraordinarily unlikely explanation for the results. Accordingly, only HP, MP, ATK, DEF, and INT are subject to the 80–100% recruitment variance described above.
+
+Resistance immunities and weaknesses are included as a team-building reference and are not exhaustive. Comparing them can help identify weaknesses in your lineup at a glance to avoid leaving your party exposed to particular types of attacks.
+
+For a complete breakdown of stat growth and skill information covering all monster species, see AJackson's Strategy Guide (GBC), listed in the Section 5 references.
+
+~3.1.3 SKILL CATEGORIES
+
+As touched upon in the introduction, the skill categories are meant to show what each monster brings with it, what it can learn on its own, and what becomes available through combinations.
+
+Innate: These are the skills the monster has when you recruit it. Innate skills may also upgrade as the monster levels. Any upgrade and its level are shown on this line.
+
+Natural: These are skills the monster can learn through its own progression after recruitment. It needs to gain a level to learn the base skill, and another level for each later upgrade.
+
+Combo: These skills become available when the required combination of skills is present. The monster must gain a level after meeting the prerequisites. The listed level indicates when the skill can be acquired, subject to those requirements.
+
+Unavailable: These are skills the monster cannot acquire while solely relying on the monster's natural stat growths without targeted Bard Boosts (see Section 3.5.3). This can happen for either of two reasons: first, the required stat thresholds cannot be met before the monster reaches its maximum level, or second, a skill cannot be fully upgraded because there are not enough level-ups between its base level and maximum level. A skill requires a separate level-up to be learned, and each subsequent upgrade requires another level-up. This applies even when an earlier skill in the progression cannot be acquired. Note that Bard Boosts cannot help with this second case. Where relevant, the entry notes the level or stat requirement that prevents it from learning the skill. Unavailable combination skills are marked with “(combo)” to distinguish them from unavailable skills acquired through natural progression.
+
+The level at which a skill is acquired depends on the rolled stats of the monster at recruitment. This is expressed in the data as a level range. For Natural and Combo skills, the listed range runs from the earliest possible acquisition assuming the highest starting stats (100%) to the latest possible with the lowest possible starting stats (80%). An asterisk (*) means a skill can be learned with 100% starting stats but cannot be learned with 80% starting stats. The starred note below that skill gives the minimum stat required at recruitment to guarantee learning the skill by maximum level, followed by the earliest level it could be learned given higher starting stats.
+
+A monster can know up to eight skills at once. If it learns any more, you will have to choose skills to forget until only eight remain. A monster recruited from a Foreign Master starts with three innate skills and has the potential to learn up to three more skills naturally, determined by its species. If taking on a no-breeding challenge, this effectively doubles the number of skills to which a monster has access from three to six, since normally you would need to breed to access more skills per monster. These innate and natural skills can overlap, however. On top of this, combo skills can open up additional possibilities beyond those normally available through innate and natural skills, though this is relatively rare in Foreign Master monsters.
+
+~3.1.4 EVALUATING MONSTERS
+
+A monster's value is about more than its starting stats or the number of skills it can learn. Foreign Masters can be encountered as early as clearing G class in the Arena. There are many things to consider when evaluating monsters, such as when it first becomes accessible, how much room it has to develop before reaching its maximum level, how quickly it gains experience, and whether its stats, skills, and resistances suit the role you need it to fill.
+
+A monster's rate of growth is especially important. Given enough time, even a slow-growing monster can reach its maximum level. However, selecting monsters for your party that level quickly in the early game can be advantageous by allowing you earlier access to the higher-value pools in the mid and late game. Paying attention to which monsters grow quickly is important for saving yourself some time on a no-breeding run in particular, as you need rather high average party levels to encounter the most powerful Foreign Master monsters. But it wouldn't be a proper RPG challenge without at least a little grinding!
+
+Pay attention to skills that can be counterproductive in practice. Skills such as NapAttack, PoisonHit, SpeedUp, Massacre, and self-sacrifice skills can be used so often by the battle AI that they do more harm than good. Rather than judging a monster only by the strength of its listed skills, consider whether its likely behavior makes those skills useful.
+
+
+~3.2 SPECIAL FLOORS (TO AVOID!)
+
+Whenever you meet the requirement to spawn a Foreign Master, there is a 50% chance one will appear on the following floor. However, floors whose number is a multiple of three have a 50% chance of being special floors instead (such as mazes, shops, or churches). A Foreign Master will NEVER spawn on one of these floors (or, incidentally, on screens that contain the hole). Therefore, the items discussed in Section 3.3 are invaluable to help you avoid special floors and encounter Foreign Masters consistently.
+
+
+~3.3 HELPFUL ITEMS FOR HUNTING FOREIGN MASTERS
+
+These items make exploring the gates and hunting Foreign Masters much more manageable:
+
+- WarpWings cost 100 G each and are sold at the first shop in the Bazaar. After defeating a Foreign Master, you can use a WarpWing to leave the gate immediately instead of being forced to complete the rest of it.
+
+- A BeastTail costs 400 G and is also sold at the first shop in the Bazaar. When you hold one in your inventory, your map screen will show an arrow pointing in the general direction of the hole leading to the next floor. I consider the BeastTail indispensable, and I recommend buying one at the first opportunity.
+
+- Repellents cost 200 G each and are the third useful item sold in the first shop in the Bazaar. They suppress ordinary encounters for an entire floor. They are especially useful when searching a floor for a Foreign Master or when meeting the special requirement to trigger a Merchant encounter.
+
+- BookMarks cost 100 G each and are sold at the second shop in the Bazaar after clearing the Gate of Anger. Once you meet the desired Foreign Master's special condition, you can use a BookMark to save your game right in front of the hole to the next floor. If you search the following floor with no luck, a soft reset will give you another try!
+
+Of course, high-quality meat items greatly increase the chance that a Foreign Master monster will want to join your team. If you haven't recruited your target monster before, one sirloin is usually enough to reach the maximum 90% recruitment rate. If you have, two sirloins should do the trick. Make sure to defeat the targeted monster last.
+
+
+~3.4 TYPES OF FOREIGN MASTERS
+
+Priest
+- Trigger: Pick up every item on the floor. The condition also counts if the floor has no items to pick up.
+- Reward: Restores the party's HP and MP completely and revives any defeated monsters.
+- Priority: The Priest will override every other Foreign Master condition, so resist the urge to pick up every last item unless you want to meet one!
+
+Wizard
+- Trigger: Visit every screen on a 16-screen floor.
+- Reward: Sends you 20 floors deeper into the gate. If fewer than 20 floors remain before the boss, it sends you to the floor immediately before the boss instead.
+
+Merchant
+- Trigger: Take at least 200 steps on the floor.
+- Reward: Fills your inventory with random meat items. You may receive valuable meats, including Ribs and Sirloin, but you can also get BadMeat.
+
+Bard
+- Trigger: Visit every screen on a two-screen floor.
+- Reward: Permanently raises the lowest weighted stat by 20 for every monster in your current party (see Section 3.5.3 for more information on how this is determined).
+
+Warrior (Male or Female)
+- Trigger: A Warrior may appear when none of the special Foreign Master conditions have been met. The chance on each floor depends on your progress:
+  - Before clearing the Gate of Anger: 5%.
+  - After clearing the Gate of Anger, but before completing Starry Night: 10%.
+  - After completing Starry Night: 15%.
+- Reward: A WarpWing and one random item. Male and female Warriors have the same encounter rates and rewards.
+
+
+~3.5 ADDITIONAL HUNTING NOTES
+
+~3.5.1 MERCHANT HUNTING
+
+The Merchant fills the rest of your inventory with random meat items, which can include valuable Sirloins. Meat is useful for recruiting monsters or selling for lots of money, so going for the Merchant can be extremely valuable.
+
+A note on selling items: When you sell items to the shops in GreatTree, you get 75% of the purchase price (rounding up) for most items, but only 10% of the value for staves. If you hang onto your expensive items until you find a special floor shop, you can sell all of them there for 100% of the value!
+
+Before you start hunting the Merchant, I recommend clearing out your inventory, perhaps by utilizing the Vault. Make sure to keep or acquire two BookMarks, two Repellents, and a WarpWing. Enter the gate, use a Repellent, and walk around for 200 steps. Once you're sure you've walked enough, use a BookMark in front of the hole, then drop in. Use your second Repellent and search for the Merchant. If he doesn't appear, soft reset and try again. Once you've found him, use your last BookMark. The only item in your inventory should be your WarpWing, which you should use once you acquire a satisfactory haul. If you don't like what he gives you, soft reset and fight him again for a fresh set of meats. Then WarpWing back to GreatTree.
+
+The MP Step Trick: Monsters recover 1 MP for every 10 steps you take inside a gate. As long as one of your monsters has used at least 20 MP, you can walk around and watch its MP increase until it's recovered 20. Then you know you've walked the 200 steps needed to trigger the Merchant. Keep in mind that screen transitions do not count as steps!
+
+~3.5.2 BARD HUNTING
+
+The Bard is worth hunting early and often because its reward permanently raises the lowest weighted stat of each monster in your current party by 20 points (see Section 3.5.3).
+
+To ensure an encounter with a Bard, grab two BookMarks, a Repellent, and a WarpWing from the Bazaar. Use a BookMark in front of the hole, then drop in. Soft reset if the next floor does not have exactly two screens (approximately 5% of floors). Once you meet this condition, use another BookMark in front of that hole, then drop down, use a Repellent, and check every screen on that floor for the Bard. Soft reset again if you don't find him and try again. Once you've found him, beat him, and he's given his medicine to your monsters, WarpWing out.
+
+I recommend the Bazaar Gate and the Well Gate when you are hunting for a Bard. Their layouts are more likely to give you the two-screen floors you need. There is a catch, though: Bazaar Gate requires you to surrender a monster with a Fire skill, while Well Gate requires a monster with a Lightning skill.
+
+You can recruit Gremlin in Gate of Villager and BoneSlave in Gate of Peace. If you have not recruited either one before, feed Gremlin one BeefJerky and one PorkChop, and feed BoneSlave one Rib. Those amounts should be enough to reach the maximum 90% recruitment chance.
+
+~3.5.3 BARD BOOSTS
+
+While hunting the Bard for general stat padding is always helpful, targeted Bard visits can also let a monster meet stat thresholds for skills or upgrades that would otherwise stay out of reach before its level cap. Each Bard reward permanently adds 20 points to the lowest weighted stat of each monster in your current party: HP, MP, ATK, and DEF count at face value, while AGL counts twice and INT four times. This weighting reflects their lower stat caps (511 for AGL and 255 for INT, compared with 999 for the other four stats). In the event of a tie, the game follows this fixed order of priority: HP → MP → ATK → DEF → AGL → INT.
+
+The stat selected for a boost is determined after the battle. Consequently, it's possible that a level-up during the fight can change which stat is lowest by the time the reward is given. You can also use acquired stat seeds to influence which stat receives the increase.
+
+It is technically possible to cap all stats through Bard visits alone, although doing so would require an impractical number of visits, to say the least. When you see a monster in the Section 4 data with a "Bard Boosts:" line, it shows an estimate of the number of Bard visits needed under a structured schedule to unlock the listed target skill(s).
+
+Some entries also include minimum recruitment-stat benchmarks for individual stats, such as "(min. 118 INT)." This is the minimum value that stat must have at recruitment to achieve the lower of the two listed Bard visit counts, assuming the four other variable starting stats are at their 100% values. These benchmarks are especially helpful for Dragon, Ogre, SuperTen, Goategon, and BigEye, where there are particularly wide gaps between the 80% and 100% visit counts. They illustrate how favorable a recruit's starting stats need to be to achieve the more favorable visit count without a heavy Bard grind. Each benchmark was initially identified independently, then retested alongside the others to establish the recorded sets of starting stats.
+
+Visit counts are grouped by assumed stats at recruitment, written as "80% / 100%", representing two endpoint scenarios where every starting stat is at its 80% roll or its 100% roll (except for AGL, which is always 100%). Because each variable stat rolls between 80% and 100% upon recruitment, a real monster can fall anywhere in between. Its starting stats determine which stat the Bard boosts at each visit, so the exact sequence of boosts cannot be reliably predicted without knowing the monster's exact starting stats. Consequently, actual visit counts may differ from the estimates, but the two scenarios provide useful reference points for understanding the range of results.
+
+Key assumptions behind these numbers:
+ - Natural stat growth from earlier level-ups is applied first. The monster is leveled to the highest level that still leaves enough level-ups to learn and upgrade all of its skills. Bard visits are scheduled immediately before the level-up at which the target skill's requirements are checked; natural stat gains from that level-up are applied before the check. This prioritizes natural growth—which can raise all six stats at once—over Bard visits, each of which raises only one stat, minimizing the number of visits needed to make up any remaining deficits.
+ - Bard visits fix stat deficits only; they do not add extra level-ups or directly teach skills, so skill upgrades blocked by a lack of remaining level-ups cannot be solved this way.
+ - Visits are counted strictly for the target skill(s) listed, without spending extra visits on skills or upgrades that are already guaranteed. Of course, the resulting higher stats may also allow other skills or upgrades to be acquired earlier.
+ - Visit counts represent the minimum under this structured schedule, not necessarily the absolute minimum across every possible Bard schedule. The goal was to simulate using the Bard at times the player would choose to do so to close the stat gap and ensure certain skills.
+
+Note: To keep the monster entries practical, "Bard Boosts:" lines are only included when a monster needs eight or fewer visits in at least one endpoint scenario. Monsters that require more than eight visits in both scenarios are left out. Many other monsters may be able to overcome stat-based Unavailable entries with enough Bard visits; however, I doubt anyone would want to make 50 or even 100 consecutive Bard hunts!
+
+
+==========================================================================
+                   ~4. FOREIGN MASTER MONSTER REFERENCE                   
+==========================================================================
+
+The reference entries begin below. I have grouped them by party-level pool and then arranged the monsters alphabetically within each pool. The goal is to make it easy to find a monster and compare its information without having to search through the entire list. Here are a few notes on interpreting the data.
+
+AGL Exception: Readers may notice that the AGL values in the 80% Stats column are identical to those in the 100% Stats column. This is intentional, not a mistake. Testing confirmed that Foreign Master monsters always have 100% of their maximum AGL upon recruitment; unlike the other five stats, AGL is not subject to the 80–100% recruitment variance.
+
+Resistances: In order to improve readability, some resistance names have been shortened:
+
+ - Single-Target Fire resistance includes BigBang
+ - Instant Death resistance includes EerieLite and UltraDown
+ - CallHelp and YellHelp resistance includes RockThrow for some reason
+
+BigBang, EerieLite, UltraDown, and RockThrow do not appear in the data below, but they should be accounted for when considering those resistances.
+
+Note: Two types of exceptions are marked with a dagger (†). First, BombCrag appears twice in pool 99–118 because two distinct variants can be encountered, each with different recruitment levels, starting stats, and innate skills. Second, EvilArmor and the Metaly entry in the 79–98 pool in the data have recruitment levels above their natural maximum levels. These over-level entries are intentional, not mistakes. Since these monsters are already above their natural level caps, they cannot gain any additional levels or learn any natural skills, severely limiting their potential.
+
+
+~4.1 FOREIGN MASTER POOLS
+
+The pool is determined by the combined level of your three active monsters. I've included a rough party level average to help determine which pool will be used whenever you're looking at your current party. You can access a new one every six levels or so. Some monsters appear in more than one pool, but their attributes are different. In total, 19 monsters appear in multiple pools: 15 appear in two pools, three appear in three, and one appears in four. Use Ctrl+F on Windows or Command+F on Mac to find its name quickly.
+
+POOL 1–18 | Avg: 1–6
+AgDevil, CactiBall, DarkEye, DuckKite, Gasgon, Goategon, HammerMan, LizardFly, MistyWing, Reaper, SlimeNite, Snapper, SpotKing, StagBug, TailEater, TreeBoy
+
+POOL 19–38 | Avg: 7–12
+AmberWeed, ArcDemon, ArmyCrab, Droll, FireWeed, GiantMoth, Grizzly, IceMan, LizardMan, MadHornet, Orc, Phoenix, Shadow, SlimeBorg, WindMerge, Wyvern
+
+POOL 39–58 | Avg: 13–19
+Blizzardy, CurseLamp, DeadNite, Dragon, EvilBeast, EvilWand, Gismo, KingCobra, LandOwl, LavaMan, Lipsy, MadSpirit, Metaly, Phoenix, RogueNite, WildApe
+
+POOL 59–78 | Avg: 20–26
+CopyCat, DanceVegi, DarkCrab, FaceTree, Goategon, Grendal, IronTurt, JewelBag, Lionex, ManEater, Ogre, Phoenix, Rayburn, RotRaven, Swordgon, WingSnake
+
+POOL 79–98 | Avg: 27–32
+BigEye, Blizzardy, Centasaur, EvilArmor, Gasgon, Gigantes, Golem, LavaMan, MadCat, MadMirror, Metaly, Skullgon, StoneMan, SuperTen, Voodoll, Yeti
+
+POOL 99–118 | Avg: 33–39
+BattleRex, BombCrag, BombCrag, Centasaur, FangSlime, FunkyBird, KingSlime, LavaMan, MadPecker, Phoenix, Skeletor, SkyDragon, Snapper, Spikerous, StoneMan, ZapBird
+
+POOL 119–138 | Avg: 40–46
+Andreal, Balzak, CopyCat, DeadNoble, Digster, GoatHorn, GreatDrak, GulpBeast, MadDragon, Metabble, MetalDrak, Roboster, Trumpeter, Unicorn, WhipBird, ZapBird
+
+POOL 139+ | Avg: 47+
+Balzak, BombCrag, ChopClown, DeadNoble, GateGuard, GreatDrak, HornBeet, MetalDrak, MetalKing, Orochi, Roboster, Servant, Snapper, StoneMan, Trumpeter, WhipBird
+
+
+==========================================================================
+~4.1.1 POOL 1–18
+==========================================================================
+
+AgDevil Lv. 5/35 | Pool: 1–18
+EXP Growth: 16 (Slow)
+Growth Val: HP 16 · MP 11 · ATK 18 · DEF 12 · AGL 16 · INT 19
+100% Stats: HP 30 · MP 36 · ATK 32 · DEF 23 · AGL 23 · INT 45
+ 80% Stats: HP 24 · MP 28 · ATK 25 · DEF 18 · AGL 23 · INT 36
+
+Innate: Berserker, Cover → Guardian (Lv. 20–24), StrongD
+Natural:
+- Lv. 6: Firebal → Firebane (Lv. 10) → Firebolt (Lv. 26)
+- Lv. 6: Sacrifice
+- Lv. 15–16: SleepAir
+Unavailable:
+- Meditate (combo): at ML: HP 114/182
+
+Bard Boosts: Meditate — 5 / 5 visits
+
+RESISTANCES
+- Immunities
+  - None
+- Weaknesses
+  - Accuracy Down
+  - Sleep
+  - MP Drain
+  - StopSpell
+  - Confusion
+  - MegaMagic
+  - Fire Breath
+  - Ice Breath
+  - Poison
+  - Paralysis
+  - Curse
+
+
+CactiBall Lv. 6/30 | Pool: 1–18
+EXP Growth: 6 (Fast)
+Growth Val: HP 18 · MP 18 · ATK 12 · DEF 15 · AGL  9 · INT  5
+100% Stats: HP 32 · MP 37 · ATK 25 · DEF 24 · AGL 17 · INT 38
+ 80% Stats: HP 25 · MP 29 · ATK 20 · DEF 19 · AGL 17 · INT 30
+
+Innate: LureDance, LushLicks → SickLick (Lv. 22), BladeD
+Natural:
+- Lv. 17–18: Paralyze
+- Lv. 18: OddDance
+- Lv. 27: HighJump
+
+RESISTANCES
+- Immunities
+  - None
+- Weaknesses
+  - Single-Target Fire
+  - Multi-Target Fire
+  - Bang Family
+  - Ice
+  - Accuracy Down
+  - Instant Death
+  - DEF Down
+  - AGL Down
+  - Self-Sacrifice
+  - MegaMagic
+  - Fire Breath
+  - Ice Breath
+
+
+DarkEye Lv. 6/50 | Pool: 1–18
+EXP Growth: 18 (Slow)
+Growth Val: HP 11 · MP 18 · ATK 10 · DEF 16 · AGL  9 · INT 12
+100% Stats: HP 22 · MP 42 · ATK 21 · DEF 15 · AGL 36 · INT 41
+ 80% Stats: HP 17 · MP 33 · ATK 16 · DEF 12 · AGL 36 · INT 32
+
+Innate: TwinHits, MagicBack, SideStep
+Natural:
+- Lv. 17–19: Radiant
+- Lv. 24–26: MetalCut
+- Lv. 28–29: PalsyAir
+
+RESISTANCES
+- Immunities
+  - Wind
+  - Electric
+- Weaknesses
+  - Accuracy Down
+  - Sleep
+  - Confusion
+  - DEF Down
+  - AGL Down
+  - MegaMagic
+  - Fire Breath
+  - Ice Breath
+  - Poison
+  - Paralysis
+  - Curse
+  - CallHelp / YellHelp
+  - GigaSlash
+
+
+DuckKite Lv. 5/30 | Pool: 1–18
+EXP Growth: 3 (Fast)
+Growth Val: HP 11 · MP 11 · ATK  9 · DEF 12 · AGL 18 · INT  7
+100% Stats: HP 22 · MP 24 · ATK 25 · DEF 21 · AGL 31 · INT 34
+ 80% Stats: HP 17 · MP 19 · ATK 20 · DEF 16 · AGL 31 · INT 27
+
+Innate: BeastCut, BirdBlow, Smashlime
+Natural:
+- Lv. 6–7: Sleep → SleepAll (Lv. 15–17)
+- Lv. 17: PanicAll
+- Lv. 20–23: Curse
+
+RESISTANCES
+- Immunities
+  - CallHelp / YellHelp
+  - GigaSlash
+- Weaknesses
+  - Single-Target Fire
+  - Multi-Target Fire
+  - Bang Family
+  - Ice
+  - Accuracy Down
+  - Instant Death
+  - MP Drain
+  - StopSpell
+  - DEF Down
+  - AGL Down
+  - Self-Sacrifice
+  - MegaMagic
+  - Fire Breath
+  - Ice Breath
+
+
+Gasgon Lv. 5/50 | Pool: 1–18
+EXP Growth: 18 (Slow)
+Growth Val: HP 17 · MP 15 · ATK 13 · DEF 11 · AGL  7 · INT 18
+100% Stats: HP 26 · MP  6 · ATK 34 · DEF 25 · AGL 14 · INT 32
+ 80% Stats: HP 20 · MP  4 · ATK 27 · DEF 20 · AGL 14 · INT 25
+
+Innate: Heal → HealMore (Lv. 16–17) → HealAll (Lv. 20–21), Dodge
+Natural:
+- Lv. 6: Sacrifice
+- Lv. 22–23: Berserker
+- Lv. 35: Farewell
+
+RESISTANCES
+- Immunities
+  - None
+- Weaknesses
+  - Ice
+  - Accuracy Down
+  - Sleep
+  - Instant Death
+  - Confusion
+  - DEF Down
+  - AGL Down
+  - MegaMagic
+  - Ice Breath
+  - Poison
+  - Paralysis
+  - Curse
+  - CallHelp / YellHelp
+  - GigaSlash
+
+
+Goategon Lv. 6/40 | Pool: 1–18
+EXP Growth: 11 (Average)
+Growth Val: HP 19 · MP  9 · ATK 17 · DEF 13 · AGL 17 · INT  3
+100% Stats: HP 26 · MP 10 · ATK 32 · DEF 22 · AGL 26 · INT 25
+ 80% Stats: HP 20 · MP  8 · ATK 25 · DEF 17 · AGL 26 · INT 20
+
+Innate: TwinSlash, Ramming, Berserker
+Natural:
+- Lv. 7: Firebal → Firebane (Lv. 15–16) → Firebolt (Lv. 26–29)
+- Lv. 9–10: Slow → SlowAll (Lv. 14–15)
+- Lv. 12–13: SleepAir
+
+RESISTANCES
+- Immunities
+  - DEF Down
+  - AGL Down
+- Weaknesses
+  - Single-Target Fire
+  - Wind
+  - Electric
+  - Poison
+  - Paralysis
+  - Curse
+
+
+HammerMan Lv. 5/50 | Pool: 1–18
+EXP Growth: 11 (Average)
+Growth Val: HP 17 · MP 19 · ATK 17 · DEF 11 · AGL 17 · INT 10
+100% Stats: HP 25 · MP 12 · ATK 28 · DEF 15 · AGL 22 · INT 45
+ 80% Stats: HP 20 · MP  9 · ATK 22 · DEF 12 · AGL 22 · INT 36
+
+Innate: BoltSlash, VacuSlash, IceSlash
+Natural:
+- Lv. 22–23: EvilSlash
+- Lv. 24: ChargeUP
+- Lv. 28–29: Kamikaze
+
+RESISTANCES
+- Immunities
+  - Miss-a-Turn
+  - DanceShut
+  - MouthShut
+- Weaknesses
+  - Single-Target Fire
+  - Multi-Target Fire
+  - Bang Family
+  - Ice
+  - Accuracy Down
+  - Sleep
+  - Instant Death
+  - Confusion
+  - Self-Sacrifice
+  - MegaMagic
+  - Fire Breath
+  - Ice Breath
+  - Poison
+  - Paralysis
+  - Curse
+
+
+LizardFly Lv. 6/30 | Pool: 1–18
+EXP Growth: 16 (Slow)
+Growth Val: HP 11 · MP 11 · ATK 17 · DEF 17 · AGL 13 · INT  5
+100% Stats: HP 36 · MP 16 · ATK 28 · DEF 15 · AGL 22 · INT 45
+ 80% Stats: HP 28 · MP 12 · ATK 22 · DEF 12 · AGL 22 · INT 36
+
+Innate: FireAir → BlazeAir (Lv. 17–19), FrigidAir → IceAir (Lv. 17–19)
+Natural:
+- Lv. 7: Firebal → Firebane (Lv. 12–13)
+- Lv. 22: WindBeast
+Unavailable:
+- Scorching: at ML: HP 131–139/140
+- WhiteFire: at ML: HP 131–139/210
+- IceStorm: at ML: HP 131–139/140
+- WhiteAir: at ML: HP 131–139/210
+- Firebolt: at ML: INT 106–115/122
+- Vacuum: at ML: AGL 106/132
+
+RESISTANCES
+- Immunities
+  - Fire Breath
+- Weaknesses
+  - Wind
+  - Electric
+  - Ice
+  - Accuracy Down
+  - Instant Death
+  - MP Drain
+  - StopSpell
+  - DEF Down
+  - AGL Down
+  - MegaMagic
+  - Ice Breath
+  - Miss-a-Turn
+  - DanceShut
+  - MouthShut
+
+
+MistyWing Lv. 6/50 | Pool: 1–18
+EXP Growth: 5 (Fast)
+Growth Val: HP 12 · MP 17 · ATK  8 · DEF 15 · AGL 22 · INT 13
+100% Stats: HP 35 · MP 34 · ATK 16 · DEF 24 · AGL 32 · INT 30
+ 80% Stats: HP 28 · MP 27 · ATK 12 · DEF 19 · AGL 32 · INT 24
+
+Innate: Sleep → SleepAll (Lv. 11), WarCry, TailWind → StormWind (Lv. 31)
+Natural:
+- Lv. 10: Surround
+- Lv. 18: Barrier
+- Lv. 18–20: EerieLite
+
+RESISTANCES
+- Immunities
+  - None
+- Weaknesses
+  - Single-Target Fire
+  - Multi-Target Fire
+  - Bang Family
+  - Accuracy Down
+  - Sleep
+  - MP Drain
+  - StopSpell
+  - Confusion
+  - DEF Down
+  - AGL Down
+  - MegaMagic
+  - Fire Breath
+  - Poison
+  - Paralysis
+  - Curse
+
+
+Reaper Lv. 6/50 | Pool: 1–18
+EXP Growth: 10 (Average)
+Growth Val: HP 19 · MP  3 · ATK 21 · DEF 17 · AGL 19 · INT  6
+100% Stats: HP 31 · MP 17 · ATK 29 · DEF 13 · AGL 22 · INT 39
+ 80% Stats: HP 24 · MP 13 · ATK 23 · DEF 10 · AGL 22 · INT 31
+
+Innate: StopSpell, DanceShut, MouthShut
+Natural:
+- Lv. 12: DevilCut
+- Lv. 15: Curse
+- Lv. 15: EerieLite
+
+RESISTANCES
+- Immunities
+  - Sleep
+  - Confusion
+  - Poison
+  - Paralysis
+  - Curse
+- Weaknesses
+  - Single-Target Fire
+  - Multi-Target Fire
+  - Bang Family
+  - Ice
+  - DEF Down
+  - AGL Down
+  - MegaMagic
+  - Fire Breath
+  - MouthShut
+
+
+SlimeNite Lv. 5/40 | Pool: 1–18
+EXP Growth: 15 (Average)
+Growth Val: HP 14 · MP  1 · ATK 15 · DEF 14 · AGL 20 · INT 14
+100% Stats: HP 29 · MP 24 · ATK 31 · DEF 18 · AGL 34 · INT 33
+ 80% Stats: HP 23 · MP 19 · ATK 24 · DEF 14 · AGL 34 · INT 26
+
+Innate: Upper → Increase (Lv. 7–9), Speed → SpeedUp (Lv. 6–8), Heal → HealMore (Lv. 18–22) → HealAll (Lv. 33–36)
+Natural:
+- Lv. 14–16: BeastCut
+
+RESISTANCES
+- Immunities
+  - Instant Death
+  - Self-Sacrifice
+- Weaknesses
+  - Ice Breath
+  - Poison
+  - Curse
+  - Miss-a-Turn
+  - DanceShut
+  - MouthShut
+  - CallHelp / YellHelp
+  - GigaSlash
+
+
+Snapper Lv. 5/60 | Pool: 1–18
+EXP Growth: 11 (Average)
+Growth Val: HP 17 · MP 14 · ATK 20 · DEF 13 · AGL 10 · INT 16
+100% Stats: HP 30 · MP 23 · ATK 20 · DEF 10 · AGL 12 · INT 34
+ 80% Stats: HP 24 · MP 18 · ATK 16 · DEF  8 · AGL 12 · INT 27
+
+Innate: Beat → Defeat (Lv. 26–29), Slow → SlowAll (Lv. 7–8), SandStorm
+Natural:
+- Lv. 10–11: StopSpell
+- Lv. 25–26: CallHelp → YellHelp (Lv. 30)
+- Lv. 34–35: RainSlash
+
+RESISTANCES
+- Immunities
+  - MP Drain
+  - StopSpell
+  - Self-Sacrifice
+  - Miss-a-Turn
+  - DanceShut
+  - MouthShut
+- Weaknesses
+  - Accuracy Down
+  - Sleep
+  - DEF Down
+  - AGL Down
+  - MegaMagic
+  - Fire Breath
+  - Ice Breath
+  - Poison
+  - Paralysis
+  - Curse
+  - CallHelp / YellHelp
+  - GigaSlash
+
+
+SpotKing Lv. 6/40 | Pool: 1–18
+EXP Growth: 9 (Average)
+Growth Val: HP 18 · MP 11 · ATK 18 · DEF 11 · AGL 20 · INT 15
+100% Stats: HP 32 · MP 20 · ATK 25 · DEF 20 · AGL 32 · INT 43
+ 80% Stats: HP 25 · MP 16 · ATK 20 · DEF 16 · AGL 32 · INT 34
+
+Innate: BiAttack → QuadHits (Lv. 24), CallHelp → YellHelp (Lv. 23–24), RainSlash
+Natural:
+- Lv. 10–12: NapAttack
+- Lv. 17: CleanCut
+- Lv. 24–26: MouthShut
+
+RESISTANCES
+- Immunities
+  - Accuracy Down
+  - Instant Death
+  - Confusion
+  - DEF Down
+  - AGL Down
+  - Self-Sacrifice
+- Weaknesses
+  - Wind
+  - Electric
+  - Poison
+  - Curse
+
+
+StagBug Lv. 5/45 | Pool: 1–18
+EXP Growth: 3 (Fast)
+Growth Val: HP 13 · MP  7 · ATK 16 · DEF 20 · AGL  9 · INT  7
+100% Stats: HP 27 · MP 12 · ATK 26 · DEF 28 · AGL 15 · INT 28
+ 80% Stats: HP 21 · MP  9 · ATK 20 · DEF 22 · AGL 15 · INT 22
+
+Innate: VacuSlash, IceSlash, MetalCut
+Natural:
+- Lv. 6: FireAir → BlazeAir (Lv. 14–15) → Scorching (Lv. 37) → WhiteFire (Lv. 45*)
+- Lv. 9–10: Sleep → SleepAll (Lv. 18)
+- Lv. 17: LegSweep → BigTrip (Lv. 18)
+* min HP 25 by Lv. 45; earliest Lv. 45
+
+Bard Boosts: WhiteFire — 5 / 0 visits (min. 25 HP)
+
+RESISTANCES
+- Immunities
+  - None
+- Weaknesses
+  - Bang Family
+  - Wind
+  - Electric
+  - Accuracy Down
+  - MP Drain
+  - StopSpell
+  - DEF Down
+  - AGL Down
+  - MegaMagic
+  - Miss-a-Turn
+  - DanceShut
+  - MouthShut
+
+
+TailEater Lv. 6/45 | Pool: 1–18
+EXP Growth: 5 (Fast)
+Growth Val: HP 12 · MP 10 · ATK 16 · DEF 11 · AGL 14 · INT  5
+100% Stats: HP 23 · MP 20 · ATK 21 · DEF 20 · AGL 24 · INT 28
+ 80% Stats: HP 18 · MP 16 · ATK 16 · DEF 16 · AGL 24 · INT 22
+
+Innate: MagicBack, Heal → HealMore (Lv. 18) → HealAll (Lv. 29)
+Natural:
+- Lv. 18–20: Radiant
+- Lv. 19: PoisonGas → PoisonAir (Lv. 24–28)
+- Lv. 21–22: IceSlash
+
+RESISTANCES
+- Immunities
+  - None
+- Weaknesses
+  - Single-Target Fire
+  - Multi-Target Fire
+  - Bang Family
+  - Ice
+  - Accuracy Down
+  - Instant Death
+  - DEF Down
+  - AGL Down
+  - Self-Sacrifice
+  - MegaMagic
+  - Fire Breath
+  - Ice Breath
+
+
+TreeBoy Lv. 5/40 | Pool: 1–18
+EXP Growth: 11 (Average)
+Growth Val: HP 15 · MP 18 · ATK  8 · DEF  3 · AGL 12 · INT 15
+100% Stats: HP 37 · MP 45 · ATK 16 · DEF 21 · AGL 19 · INT 37
+ 80% Stats: HP 29 · MP 36 · ATK 12 · DEF 16 · AGL 19 · INT 29
+
+Innate: IceBolt → SnowStorm (Lv. 12–13) → Blizzard (Lv. 25), Heal → HealMore (Lv. 10) → HealAll (Lv. 16–17), Vivify → Revive (Lv. 28–29)
+Natural:
+- Lv. 7: CurseOff
+
+RESISTANCES
+- Immunities
+  - Wind
+  - Electric
+- Weaknesses
+  - Accuracy Down
+  - DEF Down
+  - AGL Down
+  - MegaMagic
+  - Fire Breath
+  - Ice Breath
+  - Poison
+  - Paralysis
+  - Curse
+  - CallHelp / YellHelp
+  - GigaSlash
+
+
+==========================================================================
+~4.1.2 POOL 19–38
+==========================================================================
+
+AmberWeed Lv. 13/50 | Pool: 19–38
+EXP Growth: 12 (Average)
+Growth Val: HP  12 · MP  24 · ATK   8 · DEF  17 · AGL  12 · INT  10
+100% Stats: HP  36 · MP  64 · ATK  50 · DEF  36 · AGL  39 · INT  42
+ 80% Stats: HP  28 · MP  51 · ATK  40 · DEF  28 · AGL  39 · INT  33
+
+Innate: Firebal → Firebane (Lv. 17–20) → Firebolt (Lv. 37–38), DevilCut, BlazeAir → Scorching (Lv. 29–31) → WhiteFire (Lv. 38–39)
+Natural:
+- Lv. 23–25: TwinHits
+- Lv. 24–28: Barrier
+- Lv. 25–29: MagicWall
+
+RESISTANCES
+- Immunities
+  - None
+- Weaknesses
+  - Single-Target Fire
+  - Multi-Target Fire
+  - Bang Family
+  - Accuracy Down
+  - Sleep
+  - Confusion
+  - DEF Down
+  - AGL Down
+  - MegaMagic
+  - Fire Breath
+  - Poison
+  - Paralysis
+  - Curse
+  - CallHelp / YellHelp
+  - GigaSlash
+
+
+ArcDemon Lv. 12/45 | Pool: 19–38
+EXP Growth: 20 (Slow)
+Growth Val: HP  14 · MP  13 · ATK  17 · DEF  12 · AGL   7 · INT  21
+100% Stats: HP  48 · MP  46 · ATK  53 · DEF  42 · AGL  18 · INT  88
+ 80% Stats: HP  38 · MP  36 · ATK  42 · DEF  33 · AGL  18 · INT  70
+
+Innate: FireSlash, VacuSlash, IceSlash
+Natural:
+- Lv. 13: Bang → Boom (Lv. 14–15) → Explodet (Lv. 36–38)
+- Lv. 20–22: BoltSlash
+- Lv. 30: BirdBlow
+Unavailable:
+- GigaSlash: at ML: AGL 129/198
+
+RESISTANCES
+- Immunities
+  - Multi-Target Fire
+  - Instant Death
+  - Self-Sacrifice
+- Weaknesses
+  - Accuracy Down
+  - Sleep
+  - MP Drain
+  - Confusion
+  - DEF Down
+  - AGL Down
+  - MegaMagic
+  - Ice Breath
+  - Poison
+  - Miss-a-Turn
+  - DanceShut
+  - MouthShut
+  - CallHelp / YellHelp
+
+
+ArmyCrab Lv. 12/40 | Pool: 19–38
+EXP Growth: 6 (Fast)
+Growth Val: HP  16 · MP   8 · ATK  14 · DEF  19 · AGL   5 · INT   1
+100% Stats: HP  46 · MP  31 · ATK  50 · DEF  36 · AGL  28 · INT  50
+ 80% Stats: HP  36 · MP  24 · ATK  40 · DEF  28 · AGL  28 · INT  40
+
+Innate: Curse, OddDance, Sheldodge
+Natural:
+- Lv. 13: Upper → Increase (Lv. 14)
+- Lv. 26: MetalCut
+- Lv. 29–32: CallHelp → YellHelp (Lv. 39–40)
+
+RESISTANCES
+- Immunities
+  - Sleep
+  - Confusion
+  - Poison
+  - Paralysis
+  - Curse
+  - CallHelp / YellHelp
+  - GigaSlash
+- Weaknesses
+  - Single-Target Fire
+  - Multi-Target Fire
+  - Bang Family
+  - Wind
+  - Electric
+  - Ice
+  - MP Drain
+  - StopSpell
+  - DEF Down
+  - AGL Down
+  - Self-Sacrifice
+  - MegaMagic
+  - Fire Breath
+  - Ice Breath
+  - Miss-a-Turn
+  - DanceShut
+  - MouthShut
+
+
+Droll Lv. 12/40 | Pool: 19–38
+EXP Growth: 5 (Fast)
+Growth Val: HP  17 · MP  10 · ATK  15 · DEF  16 · AGL   7 · INT  14
+100% Stats: HP  39 · MP  50 · ATK  40 · DEF  28 · AGL  31 · INT  55
+ 80% Stats: HP  31 · MP  40 · ATK  32 · DEF  22 · AGL  31 · INT  44
+
+Innate: Heal → HealMore (Lv. 13–16) → HealAll (Lv. 23–28), ThickFog, Cover → Guardian (Lv. 30–33)
+Natural:
+- Lv. 13: Slow → SlowAll (Lv. 14)
+- Lv. 13: StepGuard
+- Lv. 26: Branching
+
+RESISTANCES
+- Immunities
+  - Sleep
+  - Confusion
+  - Poison
+  - Paralysis
+  - Curse
+- Weaknesses
+  - Single-Target Fire
+  - Multi-Target Fire
+  - Bang Family
+  - Wind
+  - Electric
+  - Ice
+  - StopSpell
+  - DEF Down
+  - AGL Down
+  - MegaMagic
+  - Fire Breath
+  - Ice Breath
+
+
+FireWeed Lv. 12/45 | Pool: 19–38
+EXP Growth: 15 (Average)
+Growth Val: HP  14 · MP  26 · ATK  10 · DEF  12 · AGL   5 · INT  17
+100% Stats: HP  49 · MP  42 · ATK  40 · DEF  29 · AGL  30 · INT  46
+ 80% Stats: HP  39 · MP  33 · ATK  32 · DEF  23 · AGL  30 · INT  36
+
+Innate: PaniDance, LushLicks → SickLick (Lv. 40), WarCry
+Natural:
+- Lv. 13: Blaze → Blazemore (Lv. 16–18) → Blazemost (Lv. 34–36)
+- Lv. 13: DeChaos
+- Lv. 28–30: PalsyAir
+
+RESISTANCES
+- Immunities
+  - None
+- Weaknesses
+  - Ice
+  - Accuracy Down
+  - Sleep
+  - Instant Death
+  - Confusion
+  - DEF Down
+  - AGL Down
+  - MegaMagic
+  - Ice Breath
+  - Poison
+  - Paralysis
+  - Curse
+  - CallHelp / YellHelp
+  - GigaSlash
+
+
+GiantMoth Lv. 12/30 | Pool: 19–38
+EXP Growth: 2 (Fast)
+Growth Val: HP  14 · MP   9 · ATK  16 · DEF  12 · AGL  20 · INT  12
+100% Stats: HP  41 · MP  46 · ATK  40 · DEF  29 · AGL  30 · INT  46
+ 80% Stats: HP  32 · MP  36 · ATK  32 · DEF  23 · AGL  30 · INT  36
+
+Innate: Heal → HealMore (Lv. 15–17) → HealAll (Lv. 19–21), PoisonHit, OddDance
+Natural:
+- Lv. 18–21: Paralyze
+- Lv. 19–20: Radiant
+- Lv. 22–23: WindBeast
+Unavailable:
+- Vacuum: at ML: ATK 84/114, AGL 118/132
+
+RESISTANCES
+- Immunities
+  - Sleep
+  - Poison
+  - CallHelp / YellHelp
+  - GigaSlash
+- Weaknesses
+  - Single-Target Fire
+  - Multi-Target Fire
+  - Bang Family
+  - Wind
+  - Electric
+  - Ice
+  - Accuracy Down
+  - MP Drain
+  - StopSpell
+  - MegaMagic
+  - Fire Breath
+  - Ice Breath
+
+
+Grizzly Lv. 13/40 | Pool: 19–38
+EXP Growth: 14 (Average)
+Growth Val: HP  20 · MP   0 · ATK  27 · DEF   7 · AGL   9 · INT   1
+100% Stats: HP  57 · MP  43 · ATK  62 · DEF  23 · AGL  48 · INT  25
+ 80% Stats: HP  45 · MP  34 · ATK  49 · DEF  18 · AGL  48 · INT  20
+
+Innate: Heal → HealMore (Lv. 32*), Massacre, Radiant
+* min MP 39 by Lv. 40; earliest Lv. 32
+Natural:
+- Lv. 14: LegSweep → BigTrip (Lv. 15–16)
+- Lv. 16–20: TwinSlash
+- Lv. 19: SquallHit
+Unavailable:
+- HealAll: at ML: MP 56/82, INT 78/80
+
+RESISTANCES
+- Immunities
+  - Miss-a-Turn
+  - CallHelp / YellHelp
+- Weaknesses
+  - Accuracy Down
+  - Sleep
+  - MP Drain
+  - StopSpell
+  - Confusion
+  - MegaMagic
+  - Fire Breath
+  - Ice Breath
+  - Poison
+  - Paralysis
+  - Curse
+
+
+IceMan Lv. 12/40 | Pool: 19–38
+EXP Growth: 13 (Average)
+Growth Val: HP  16 · MP   6 · ATK  18 · DEF  24 · AGL   4 · INT   7
+100% Stats: HP  38 · MP  41 · ATK  47 · DEF  43 · AGL  21 · INT  51
+ 80% Stats: HP  30 · MP  32 · ATK  37 · DEF  34 · AGL  21 · INT  40
+
+Innate: Massacre, SquallHit, Branching
+Natural:
+- Lv. 13: IceBolt → SnowStorm (Lv. 16–18) → Blizzard (Lv. 32–36)
+- Lv. 13: FrigidAir → IceAir (Lv. 24–29)
+- Lv. 36–37: StrongD
+Unavailable:
+- IceStorm: at ML: HP 129–137/140
+- WhiteAir: at ML: HP 129–137/210
+
+Bard Boosts: IceStorm → WhiteAir — 8 / 6 visits
+
+RESISTANCES
+- Immunities
+  - Ice
+  - Instant Death
+  - Self-Sacrifice
+  - Ice Breath
+- Weaknesses
+  - Electric
+  - Accuracy Down
+  - Sleep
+  - MP Drain
+  - StopSpell
+  - Confusion
+  - AGL Down
+  - MegaMagic
+  - Poison
+  - Paralysis
+  - Curse
+  - Miss-a-Turn
+  - DanceShut
+  - MouthShut
+  - CallHelp / YellHelp
+  - GigaSlash
+
+
+LizardMan Lv. 13/40 | Pool: 19–38
+EXP Growth: 20 (Slow)
+Growth Val: HP  17 · MP  10 · ATK  19 · DEF  13 · AGL   5 · INT  16
+100% Stats: HP  55 · MP  34 · ATK  52 · DEF  34 · AGL  32 · INT  48
+ 80% Stats: HP  44 · MP  27 · ATK  41 · DEF  27 · AGL  32 · INT  38
+
+Innate: PanicAll, LureDance, LegSweep → BigTrip (Lv. 18)
+Natural:
+- Lv. 24–27: EvilSlash
+- Lv. 30: BeastCut
+Unavailable:
+- GigaSlash: at ML: HP 203/231, MP 152/164, ATK 168/198, AGL 92/198, INT 143/198
+
+RESISTANCES
+- Immunities
+  - Self-Sacrifice
+- Weaknesses
+  - Ice
+  - Accuracy Down
+  - Sleep
+  - MP Drain
+  - StopSpell
+  - Confusion
+  - DEF Down
+  - AGL Down
+  - MegaMagic
+  - Ice Breath
+  - Poison
+  - Paralysis
+  - Curse
+  - Miss-a-Turn
+  - DanceShut
+  - MouthShut
+  - CallHelp / YellHelp
+  - GigaSlash
+
+
+MadHornet Lv. 13/40 | Pool: 19–38
+EXP Growth: 7 (Fast)
+Growth Val: HP  20 · MP   5 · ATK  19 · DEF  13 · AGL  20 · INT   4
+100% Stats: HP  60 · MP  37 · ATK  54 · DEF  31 · AGL  54 · INT  55
+ 80% Stats: HP  48 · MP  29 · ATK  43 · DEF  24 · AGL  54 · INT  44
+
+Innate: Curse, SandStorm, TailWind → StormWind (Lv. 39–40)
+Natural:
+- Lv. 14: PoisonHit
+- Lv. 14–17: Paralyze
+
+RESISTANCES
+- Immunities
+  - CallHelp / YellHelp
+  - GigaSlash
+- Weaknesses
+  - Wind
+  - Electric
+  - Accuracy Down
+  - Instant Death
+  - MP Drain
+  - StopSpell
+  - Self-Sacrifice
+  - MegaMagic
+
+
+Orc Lv. 13/50 | Pool: 19–38
+EXP Growth: 17 (Slow)
+Growth Val: HP  19 · MP   7 · ATK  19 · DEF  13 · AGL  13 · INT  18
+100% Stats: HP  51 · MP  29 · ATK  36 · DEF  25 · AGL  44 · INT  57
+ 80% Stats: HP  40 · MP  23 · ATK  28 · DEF  20 · AGL  44 · INT  45
+
+Innate: Heal → HealMore (Lv. 23–24) → HealAll (Lv. 32–34), Vivify, LureDance
+Natural:
+- Lv. 14: Sap → Defence (Lv. 16–18)
+- Lv. 23: BirdBlow
+Unavailable:
+- Revive: at ML: MP 165/174
+
+Bard Boosts: Revive — 1 / 1 visits
+
+RESISTANCES
+- Immunities
+  - Wind
+  - Electric
+- Weaknesses
+  - Accuracy Down
+  - Sleep
+  - Confusion
+  - MegaMagic
+  - Fire Breath
+  - Ice Breath
+  - Poison
+  - Paralysis
+  - Curse
+  - CallHelp / YellHelp
+  - GigaSlash
+
+
+Phoenix Lv. 12/50 | Pool: 19–38
+EXP Growth: 7 (Fast)
+Growth Val: HP  16 · MP  13 · ATK  19 · DEF   8 · AGL  19 · INT  12
+100% Stats: HP  50 · MP  47 · ATK  53 · DEF  27 · AGL  41 · INT  47
+ 80% Stats: HP  40 · MP  37 · ATK  42 · DEF  21 · AGL  41 · INT  37
+
+Innate: Heal → HealMore (Lv. 13–17) → HealAll (Lv. 23–28), BlazeAir → Scorching (Lv. 39–41) → WhiteFire (Lv. 47–48), TailWind → StormWind (Lv. 39–41)
+Natural:
+- Lv. 21–24: SquallHit
+
+RESISTANCES
+- Immunities
+  - Fire Breath
+  - Miss-a-Turn
+  - DanceShut
+  - MouthShut
+- Weaknesses
+  - Ice
+  - Accuracy Down
+  - Sleep
+  - Instant Death
+  - DEF Down
+  - AGL Down
+  - Self-Sacrifice
+  - MegaMagic
+  - Ice Breath
+  - Poison
+  - Curse
+
+
+Shadow Lv. 13/50 | Pool: 19–38
+EXP Growth: 12 (Average)
+Growth Val: HP   9 · MP   6 · ATK   6 · DEF  20 · AGL   8 · INT  12
+100% Stats: HP  59 · MP  40 · ATK  54 · DEF  50 · AGL  26 · INT  46
+ 80% Stats: HP  47 · MP  32 · ATK  43 · DEF  40 · AGL  26 · INT  36
+
+Innate: Sleep → SleepAll (Lv. 15–17), RobMagic → TakeMagic (Lv. 16–17), SpeedUp
+Natural:
+- Lv. 14: FrigidAir → IceAir (Lv. 17–18) → IceStorm (Lv. 24–25) → WhiteAir (Lv. 31–33)
+- Lv. 31: K.O.Dance
+- Lv. 31–33: ThickFog
+
+RESISTANCES
+- Immunities
+  - Instant Death
+  - Self-Sacrifice
+- Weaknesses
+  - Single-Target Fire
+  - Multi-Target Fire
+  - Bang Family
+  - Wind
+  - Electric
+  - MP Drain
+  - StopSpell
+  - DEF Down
+  - AGL Down
+  - MegaMagic
+  - Fire Breath
+  - Miss-a-Turn
+  - DanceShut
+  - MouthShut
+  - CallHelp / YellHelp
+  - GigaSlash
+
+
+SlimeBorg Lv. 12/50 | Pool: 19–38
+EXP Growth: 11 (Average)
+Growth Val: HP  18 · MP  11 · ATK  20 · DEF  15 · AGL  14 · INT  13
+100% Stats: HP  52 · MP  24 · ATK  43 · DEF  31 · AGL  49 · INT  61
+ 80% Stats: HP  41 · MP  19 · ATK  34 · DEF  24 · AGL  49 · INT  48
+
+Innate: CleanCut, PsycheUp, WarCry
+Natural:
+- Lv. 21–23: Lightning
+- Lv. 22: BladeD
+- Lv. 24: RainSlash
+
+RESISTANCES
+- Immunities
+  - Instant Death
+  - Confusion
+  - Self-Sacrifice
+- Weaknesses
+  - Bang Family
+  - Poison
+  - Curse
+  - Miss-a-Turn
+  - DanceShut
+  - MouthShut
+  - CallHelp / YellHelp
+  - GigaSlash
+
+
+WindMerge Lv. 12/35 | Pool: 19–38
+EXP Growth: 9 (Average)
+Growth Val: HP  16 · MP  19 · ATK  19 · DEF  12 · AGL  13 · INT   6
+100% Stats: HP  44 · MP  45 · ATK  38 · DEF  40 · AGL  40 · INT  51
+ 80% Stats: HP  35 · MP  36 · ATK  30 · DEF  32 · AGL  40 · INT  40
+
+Innate: Heal → HealMore (Lv. 13–15) → HealAll (Lv. 19–21), Cover → Guardian (Lv. 29–33), TailWind
+Natural:
+- Lv. 13: Infernos → Infermore (Lv. 14–15) → Infermost (Lv. 29–32)
+- Lv. 13: CurseOff
+- Lv. 18–21: Barrier
+Unavailable:
+- StormWind: at ML: HP 98/140, AGL 105/140
+
+RESISTANCES
+- Immunities
+  - Wind
+- Weaknesses
+  - Single-Target Fire
+  - Multi-Target Fire
+  - Bang Family
+  - Ice
+  - MP Drain
+  - StopSpell
+  - MegaMagic
+  - Fire Breath
+  - Ice Breath
+
+
+Wyvern Lv. 12/45 | Pool: 19–38
+EXP Growth: 6 (Fast)
+Growth Val: HP  17 · MP  13 · ATK  19 · DEF  11 · AGL  16 · INT  20
+100% Stats: HP  46 · MP  32 · ATK  52 · DEF  28 · AGL  48 · INT  84
+ 80% Stats: HP  36 · MP  25 · ATK  41 · DEF  22 · AGL  48 · INT  67
+
+Innate: BiAttack → QuadHits (Lv. 39), SquallHit, WindBeast → Vacuum (Lv. 39)
+Natural:
+- Lv. 13: Sleep → SleepAll (Lv. 17–19)
+- Lv. 13: Heal → HealMore (Lv. 17–19) → HealAll (Lv. 30–32)
+- Lv. 13: FrigidAir → IceAir (Lv. 17–20) → IceStorm (Lv. 32–35) → WhiteAir (Lv. 42–43)
+Combo:
+- RainSlash (Lv. 32)
+
+RESISTANCES
+- Immunities
+  - None
+- Weaknesses
+  - Ice
+  - Accuracy Down
+  - Sleep
+  - Instant Death
+  - MP Drain
+  - StopSpell
+  - Confusion
+  - DEF Down
+  - AGL Down
+  - MegaMagic
+  - Ice Breath
+  - Poison
+  - Paralysis
+  - Curse
+
+
+==========================================================================
+~4.1.3 POOL 39–58
+==========================================================================
+
+Blizzardy Lv. 20/50 | Pool: 39–58
+EXP Growth: 7 (Fast)
+Growth Val: HP  20 · MP   7 · ATK  11 · DEF  17 · AGL  19 · INT  11
+100% Stats: HP  72 · MP  53 · ATK  71 · DEF  46 · AGL  46 · INT  57
+ 80% Stats: HP  57 · MP  42 · ATK  56 · DEF  36 · AGL  46 · INT  45
+
+Innate: Infermore → Infermost (Lv. 37–41), TwinSlash, HighJump
+Natural:
+- Lv. 21: FrigidAir → IceAir (Lv. 22–23) → IceStorm (Lv. 36–38) → WhiteAir (Lv. 43–45)
+- Lv. 23–25: IceSlash
+- Lv. 24–26: Beat → Defeat (Lv. 30–33)
+
+RESISTANCES
+- Immunities
+  - Ice
+  - Ice Breath
+- Weaknesses
+  - Bang Family
+  - Accuracy Down
+  - Sleep
+  - MP Drain
+  - StopSpell
+  - DEF Down
+  - AGL Down
+  - MegaMagic
+  - Poison
+  - Curse
+
+
+CurseLamp Lv. 20/50 | Pool: 39–58
+EXP Growth: 9 (Average)
+Growth Val: HP  12 · MP  18 · ATK   9 · DEF  19 · AGL  13 · INT  15
+100% Stats: HP  60 · MP  70 · ATK  62 · DEF  50 · AGL  42 · INT  59
+ 80% Stats: HP  48 · MP  56 · ATK  49 · DEF  40 · AGL  42 · INT  47
+
+Innate: SnowStorm → Blizzard (Lv. 28–29), Sacrifice, DrakSlash
+Natural:
+- Lv. 21: Upper → Increase (Lv. 22)
+- Lv. 21: Speed → SpeedUp (Lv. 22)
+- Lv. 22–23: TwinHits
+
+RESISTANCES
+- Immunities
+  - None
+- Weaknesses
+  - Single-Target Fire
+  - Multi-Target Fire
+  - Bang Family
+  - Accuracy Down
+  - Sleep
+  - Confusion
+  - DEF Down
+  - AGL Down
+  - MegaMagic
+  - Fire Breath
+  - Poison
+  - Paralysis
+  - Curse
+  - CallHelp / YellHelp
+  - GigaSlash
+
+
+DeadNite Lv. 20/45 | Pool: 39–58
+EXP Growth: 13 (Average)
+Growth Val: HP  17 · MP   7 · ATK  19 · DEF   9 · AGL  12 · INT   8
+100% Stats: HP  80 · MP  65 · ATK  72 · DEF  67 · AGL  52 · INT  77
+ 80% Stats: HP  64 · MP  52 · ATK  57 · DEF  53 · AGL  52 · INT  61
+
+Innate: SpeedUp, WarCry, DanceShut
+Natural:
+- Lv. 21: Heal → HealMore (Lv. 22) → HealAll (Lv. 26–30)
+- Lv. 21: DeChaos
+- Lv. 21: CurseOff
+
+RESISTANCES
+- Immunities
+  - Instant Death
+  - Self-Sacrifice
+- Weaknesses
+  - MP Drain
+  - StopSpell
+  - DEF Down
+  - AGL Down
+  - MegaMagic
+  - Fire Breath
+  - Ice Breath
+  - Miss-a-Turn
+  - DanceShut
+  - MouthShut
+  - CallHelp / YellHelp
+  - GigaSlash
+
+
+Dragon Lv. 21/40 | Pool: 39–58
+EXP Growth: 20 (Slow)
+Growth Val: HP  17 · MP   1 · ATK  20 · DEF  16 · AGL   7 · INT   4
+100% Stats: HP 105 · MP  36 · ATK  83 · DEF  63 · AGL  48 · INT  64
+ 80% Stats: HP  84 · MP  28 · ATK  66 · DEF  50 · AGL  48 · INT  51
+
+Innate: Heal → HealMore (Lv. 29–32), CallHelp → YellHelp (Lv. 34–39), Cover → Guardian (Lv. 29–31)
+Natural:
+- Lv. 22–24: FireSlash
+- Lv. 22: FireAir → BlazeAir (Lv. 23) → Scorching (Lv. 28–33) → WhiteFire (Lv. 40*)
+- Lv. 29–34: SuckAll
+* min HP 98 by Lv. 40; earliest Lv. 40
+Unavailable:
+- HealAll: at ML: MP 76/82
+
+Bard Boosts: WhiteFire, HealAll — 14 / 1 visits (min. 98 HP)
+
+RESISTANCES
+- Immunities
+  - None
+- Weaknesses
+  - Wind
+  - Electric
+  - Ice
+  - Accuracy Down
+  - Instant Death
+  - MP Drain
+  - StopSpell
+  - DEF Down
+  - AGL Down
+  - MegaMagic
+  - Ice Breath
+  - Poison
+  - Paralysis
+  - Curse
+  - Miss-a-Turn
+  - DanceShut
+  - MouthShut
+  - CallHelp / YellHelp
+  - GigaSlash
+
+
+EvilBeast Lv. 20/50 | Pool: 39–58
+EXP Growth: 20 (Slow)
+Growth Val: HP  16 · MP  10 · ATK  20 · DEF  22 · AGL   4 · INT  12
+100% Stats: HP  84 · MP  53 · ATK 110 · DEF  71 · AGL  64 · INT 100
+ 80% Stats: HP  67 · MP  42 · ATK  88 · DEF  56 · AGL  64 · INT  80
+
+Innate: Bolt → Zap (Lv. 22–24) → Thordain (Lv. 38–39), Heal → HealMore (Lv. 21–24) → HealAll (Lv. 30–34), BigTrip
+Natural:
+- Lv. 21: Firebal → Firebane (Lv. 22) → Firebolt (Lv. 35–36)
+- Lv. 21: FrigidAir → IceAir (Lv. 22–23) → IceStorm (Lv. 38–40) → WhiteAir (Lv. 46–48)
+- Lv. 24–28: Ironize
+
+RESISTANCES
+- Immunities
+  - Ice
+  - Instant Death
+  - Self-Sacrifice
+- Weaknesses
+  - Accuracy Down
+  - Sleep
+  - DEF Down
+  - AGL Down
+  - MegaMagic
+  - Fire Breath
+  - Poison
+  - Paralysis
+  - Curse
+  - Miss-a-Turn
+  - DanceShut
+  - MouthShut
+  - CallHelp / YellHelp
+  - GigaSlash
+
+
+EvilWand Lv. 21/50 | Pool: 39–58
+EXP Growth: 14 (Average)
+Growth Val: HP  14 · MP  15 · ATK  17 · DEF  12 · AGL   9 · INT  13
+100% Stats: HP  66 · MP  55 · ATK  59 · DEF  45 · AGL  53 · INT  45
+ 80% Stats: HP  52 · MP  44 · ATK  47 · DEF  36 · AGL  53 · INT  36
+
+Innate: Blazemore → Blazemost (Lv. 43–44), Boom → Explodet (Lv. 45–46), ChargeUP
+Natural:
+- Lv. 22: DeChaos
+- Lv. 22: MapMagic
+- Lv. 22: FrigidAir → IceAir (Lv. 23–25) → IceStorm (Lv. 37–39) → WhiteAir (Lv. 44–45)
+Combo:
+- FireSlash (Lv. 24–27)
+
+RESISTANCES
+- Immunities
+  - Instant Death
+  - Self-Sacrifice
+- Weaknesses
+  - Wind
+  - Electric
+  - Accuracy Down
+  - Sleep
+  - MP Drain
+  - StopSpell
+  - Confusion
+  - DEF Down
+  - AGL Down
+  - MegaMagic
+  - Poison
+  - Paralysis
+  - Curse
+  - Miss-a-Turn
+  - DanceShut
+  - MouthShut
+  - CallHelp / YellHelp
+  - GigaSlash
+
+
+Gismo Lv. 21/40 | Pool: 39–58
+EXP Growth: 9 (Average)
+Growth Val: HP  13 · MP  15 · ATK  11 · DEF  14 · AGL  20 · INT  18
+100% Stats: HP  57 · MP  47 · ATK  69 · DEF  52 · AGL  72 · INT  46
+ 80% Stats: HP  45 · MP  37 · ATK  55 · DEF  41 · AGL  72 · INT  36
+
+Innate: SleepAll, SlowAll, PoisonAir
+Natural:
+- Lv. 22: FireAir → BlazeAir (Lv. 26–31)
+- Lv. 22: FrigidAir → IceAir (Lv. 26–31)
+- Lv. 38–40: SuckAir
+Unavailable:
+- Scorching: at ML: HP 125–137/140
+- WhiteFire: at ML: HP 125–137/210
+- IceStorm: at ML: HP 125–137/140
+- WhiteAir: at ML: HP 125–137/210
+
+Bard Boosts: Scorching → WhiteFire, IceStorm → WhiteAir — 11 / 8 visits
+
+RESISTANCES
+- Immunities
+  - None
+- Weaknesses
+  - Single-Target Fire
+  - Multi-Target Fire
+  - Bang Family
+  - Accuracy Down
+  - Sleep
+  - MP Drain
+  - StopSpell
+  - Confusion
+  - DEF Down
+  - MegaMagic
+  - Fire Breath
+  - Poison
+  - Paralysis
+  - Curse
+  - Miss-a-Turn
+  - DanceShut
+  - MouthShut
+  - CallHelp / YellHelp
+  - GigaSlash
+
+
+KingCobra Lv. 21/40 | Pool: 39–58
+EXP Growth: 20 (Slow)
+Growth Val: HP  18 · MP   8 · ATK  16 · DEF  13 · AGL  19 · INT  11
+100% Stats: HP 100 · MP  39 · ATK  80 · DEF  72 · AGL 110 · INT  41
+ 80% Stats: HP  80 · MP  31 · ATK  64 · DEF  57 · AGL  110 · INT  32
+
+Innate: Beat → Defeat (Lv. 32–34), TwinHits, EerieLite
+Natural:
+- Lv. 22: PoisonHit
+- Lv. 29–30: Curse
+- Lv. 36–37: K.O.Dance
+
+RESISTANCES
+- Immunities
+  - Self-Sacrifice
+- Weaknesses
+  - Wind
+  - Electric
+  - Ice
+  - Ice Breath
+  - Paralysis
+  - Miss-a-Turn
+  - DanceShut
+  - MouthShut
+  - CallHelp / YellHelp
+  - GigaSlash
+
+
+LandOwl Lv. 21/35 | Pool: 39–58
+EXP Growth: 7 (Fast)
+Growth Val: HP  15 · MP  10 · ATK  21 · DEF  13 · AGL  11 · INT  18
+100% Stats: HP  95 · MP  57 · ATK 110 · DEF  57 · AGL  53 · INT  48
+ 80% Stats: HP  76 · MP  45 · ATK  88 · DEF  45 · AGL  53 · INT  38
+
+Innate: Infermore, Heal → HealMore (Lv. 22–23) → HealAll (Lv. 29–33), Surge
+Natural:
+- Lv. 22: BoltSlash
+- Lv. 22: SideStep
+Unavailable:
+- Hustle: at ML: AGL 126/130
+- Infermost: at ML: MP 102/104
+
+RESISTANCES
+- Immunities
+  - Miss-a-Turn
+  - DanceShut
+  - MouthShut
+  - CallHelp / YellHelp
+  - GigaSlash
+- Weaknesses
+  - Single-Target Fire
+  - Multi-Target Fire
+  - Bang Family
+  - Ice
+  - Accuracy Down
+  - MP Drain
+  - StopSpell
+  - MegaMagic
+  - Fire Breath
+  - Ice Breath
+  - Poison
+  - Paralysis
+  - Curse
+
+
+LavaMan Lv. 21/40 | Pool: 39–58
+EXP Growth: 13 (Average)
+Growth Val: HP  18 · MP  12 · ATK  17 · DEF  24 · AGL   4 · INT   7
+100% Stats: HP  80 · MP  43 · ATK  88 · DEF  49 · AGL  40 · INT  51
+ 80% Stats: HP  64 · MP  34 · ATK  70 · DEF  39 · AGL  40 · INT  40
+
+Innate: Blazemore, FireSlash, MetalCut
+Natural:
+- Lv. 22: FireAir → BlazeAir (Lv. 23) → Scorching (Lv. 29–32) → WhiteFire (Lv. 38–39)
+- Lv. 22: Cover → Guardian (Lv. 29–31)
+Unavailable:
+- Blazemost: at ML: INT 111/146
+
+RESISTANCES
+- Immunities
+  - Single-Target Fire
+  - Multi-Target Fire
+  - Instant Death
+  - Self-Sacrifice
+  - Fire Breath
+- Weaknesses
+  - Electric
+  - Accuracy Down
+  - Sleep
+  - MP Drain
+  - StopSpell
+  - DEF Down
+  - AGL Down
+  - MegaMagic
+  - Poison
+  - Paralysis
+  - Curse
+  - Miss-a-Turn
+  - DanceShut
+  - MouthShut
+  - CallHelp / YellHelp
+  - GigaSlash
+
+
+Lipsy Lv. 20/40 | Pool: 39–58
+EXP Growth: 4 (Fast)
+Growth Val: HP  12 · MP   8 · ATK   9 · DEF   9 · AGL   4 · INT   1
+100% Stats: HP  52 · MP  43 · ATK  46 · DEF  46 · AGL  36 · INT  57
+ 80% Stats: HP  41 · MP  34 · ATK  36 · DEF  36 · AGL  36 · INT  45
+
+Innate: HealUs, Farewell, Kamikaze
+Natural:
+- Lv. 21–22: NapAttack
+- Lv. 26–28: Ahhh
+- Lv. 28–30: LushLicks → SickLick (Lv. 35–37)
+Unavailable:
+- HealUsAll: at ML: MP 180/196, INT 97/160
+
+RESISTANCES
+- Immunities
+  - Sleep
+  - Confusion
+  - Poison
+  - Paralysis
+  - Curse
+- Weaknesses
+  - Single-Target Fire
+  - Multi-Target Fire
+  - Bang Family
+  - Wind
+  - Electric
+  - Ice
+  - MP Drain
+  - StopSpell
+  - DEF Down
+  - AGL Down
+  - MegaMagic
+  - Fire Breath
+  - Ice Breath
+  - Miss-a-Turn
+  - DanceShut
+  - MouthShut
+
+
+MadSpirit Lv. 20/50 | Pool: 39–58
+EXP Growth: 13 (Average)
+Growth Val: HP  14 · MP  12 · ATK  15 · DEF  12 · AGL  16 · INT  10
+100% Stats: HP  63 · MP  68 · ATK  85 · DEF  55 · AGL  64 · INT  60
+ 80% Stats: HP  50 · MP  54 · ATK  68 · DEF  44 · AGL  64 · INT  48
+
+Innate: PanicAll, Defence, Bounce
+Natural:
+- Lv. 22–25: SleepAir
+- Lv. 24–29: Radiant
+- Lv. 41–42: ThickFog
+
+RESISTANCES
+- Immunities
+  - Instant Death
+  - Confusion
+  - Self-Sacrifice
+- Weaknesses
+  - Single-Target Fire
+  - Multi-Target Fire
+  - Bang Family
+  - DEF Down
+  - AGL Down
+  - MegaMagic
+  - Fire Breath
+  - Ice Breath
+  - CallHelp / YellHelp
+  - GigaSlash
+
+
+Metaly Lv. 20/20 | Pool: 39–58
+EXP Growth: 25 (Very Slow)
+Growth Val: HP   0 · MP  30 · ATK  11 · DEF  30 · AGL  31 · INT  13
+100% Stats: HP  10 · MP 200 · ATK  45 · DEF  44 · AGL 250 · INT  66
+ 80% Stats: HP   8 · MP 160 · ATK  36 · DEF  35 · AGL 250 · INT  52
+
+Innate: Heal, Massacre, Guardian
+Natural:
+- None
+
+RESISTANCES
+- Immunities
+  - Single-Target Fire
+  - Multi-Target Fire
+  - Bang Family
+  - Wind
+  - Electric
+  - Ice
+  - Accuracy Down
+  - Sleep
+  - Instant Death
+  - MP Drain
+  - StopSpell
+  - Confusion
+  - DEF Down
+  - AGL Down
+  - Self-Sacrifice
+  - Fire Breath
+  - Ice Breath
+  - Poison
+  - Paralysis
+  - Curse
+  - CallHelp / YellHelp
+- Weaknesses
+  - Miss-a-Turn
+  - DanceShut
+  - MouthShut
+  - GigaSlash
+
+
+Phoenix Lv. 20/50 | Pool: 39–58
+EXP Growth: 7 (Fast)
+Growth Val: HP  16 · MP  13 · ATK  19 · DEF   8 · AGL  19 · INT  12
+100% Stats: HP  81 · MP  46 · ATK  77 · DEF  51 · AGL  66 · INT  40
+ 80% Stats: HP  64 · MP  36 · ATK  61 · DEF  40 · AGL  66 · INT  32
+
+Innate: Heal → HealMore (Lv. 23–28) → HealAll (Lv. 35–37), MagicWall, VacuSlash
+Natural:
+- Lv. 21: FireAir → BlazeAir (Lv. 22–24) → Scorching (Lv. 39–41) → WhiteFire (Lv. 47–48)
+- Lv. 23–26: SquallHit
+- Lv. 25–27: TailWind → StormWind (Lv. 39–41)
+
+RESISTANCES
+- Immunities
+  - Fire Breath
+  - Miss-a-Turn
+  - DanceShut
+  - MouthShut
+- Weaknesses
+  - Ice
+  - Accuracy Down
+  - Sleep
+  - Instant Death
+  - DEF Down
+  - AGL Down
+  - Self-Sacrifice
+  - MegaMagic
+  - Ice Breath
+  - Poison
+  - Curse
+
+
+RogueNite Lv. 21/45 | Pool: 39–58
+EXP Growth: 12 (Average)
+Growth Val: HP  14 · MP   4 · ATK  20 · DEF  21 · AGL  10 · INT  13
+100% Stats: HP  75 · MP  61 · ATK 103 · DEF 120 · AGL  40 · INT  61
+ 80% Stats: HP  60 · MP  48 · ATK  82 · DEF  96 · AGL  40 · INT  48
+
+Innate: TakeMagic, Curse, SickLick
+Natural:
+- Lv. 22: Heal → HealMore (Lv. 23) → HealAll (Lv. 29–34)
+- Lv. 29–33: EvilSlash
+- Lv. 29: MetalCut
+
+RESISTANCES
+- Immunities
+  - Instant Death
+  - Self-Sacrifice
+- Weaknesses
+  - Single-Target Fire
+  - Multi-Target Fire
+  - Bang Family
+  - Wind
+  - Electric
+  - MP Drain
+  - StopSpell
+  - DEF Down
+  - AGL Down
+  - MegaMagic
+  - Fire Breath
+  - Miss-a-Turn
+  - DanceShut
+  - MouthShut
+  - CallHelp / YellHelp
+  - GigaSlash
+
+
+WildApe Lv. 20/35 | Pool: 39–58
+EXP Growth: 13 (Average)
+Growth Val: HP  13 · MP   1 · ATK  20 · DEF  10 · AGL   8 · INT   4
+100% Stats: HP  65 · MP  46 · ATK  78 · DEF  38 · AGL  51 · INT  47
+ 80% Stats: HP  52 · MP  36 · ATK  62 · DEF  30 · AGL  51 · INT  37
+
+Innate: ChargeUP, MetalCut, CleanCut
+Natural:
+- Lv. 21: LegSweep → BigTrip (Lv. 22–28)
+- Lv. 28–32: TwinSlash
+- Lv. 29–34: CallHelp
+Unavailable:
+- YellHelp: at ML: HP 101/128
+
+Bard Boosts: YellHelp — 7 / 7 visits
+
+RESISTANCES
+- Immunities
+  - Miss-a-Turn
+  - DanceShut
+  - MouthShut
+  - CallHelp / YellHelp
+  - GigaSlash
+- Weaknesses
+  - Single-Target Fire
+  - Multi-Target Fire
+  - Bang Family
+  - Ice
+  - Accuracy Down
+  - Sleep
+  - MP Drain
+  - StopSpell
+  - Confusion
+  - MegaMagic
+  - Fire Breath
+  - Ice Breath
+  - Poison
+  - Paralysis
+  - Curse
+
+
+==========================================================================
+~4.1.4 POOL 59–78
+==========================================================================
+
+CopyCat Lv. 26/40 | Pool: 59–78
+EXP Growth: 1 (Fast)
+Growth Val: HP  11 · MP  20 · ATK   1 · DEF   2 · AGL  21 · INT   5
+100% Stats: HP  55 · MP  45 · ATK  82 · DEF  61 · AGL  64 · INT  57
+ 80% Stats: HP  44 · MP  36 · ATK  65 · DEF  48 · AGL  64 · INT  45
+
+Innate: MagicWall, Imitate, ThickFog
+Natural:
+- Lv. 27–29: OddDance
+Unavailable:
+- Transform: at ML: INT 86/88
+
+RESISTANCES
+- Immunities
+  - Instant Death
+  - Paralysis
+- Weaknesses
+  - Single-Target Fire
+  - Multi-Target Fire
+  - Bang Family
+  - Wind
+  - Electric
+  - Ice
+  - MP Drain
+  - StopSpell
+  - DEF Down
+  - AGL Down
+  - MegaMagic
+  - Fire Breath
+  - Ice Breath
+  - DanceShut
+  - MouthShut
+  - CallHelp / YellHelp
+  - GigaSlash
+
+
+DanceVegi Lv. 25/50 | Pool: 59–78
+EXP Growth: 12 (Average)
+Growth Val: HP  11 · MP  21 · ATK   7 · DEF   6 · AGL  20 · INT  11
+100% Stats: HP  83 · MP  61 · ATK  59 · DEF 120 · AGL 156 · INT  85
+ 80% Stats: HP  66 · MP  48 · ATK  47 · DEF  96 · AGL 156 · INT  68
+
+Innate: TwinHits, LureDance, MouthShut
+Natural:
+- Lv. 26: SideStep
+- Lv. 36–38: K.O.Dance
+
+RESISTANCES
+- Immunities
+  - MP Drain
+  - DanceShut
+  - MouthShut
+- Weaknesses
+  - Bang Family
+  - Accuracy Down
+  - Sleep
+  - Confusion
+  - DEF Down
+  - AGL Down
+  - MegaMagic
+  - Poison
+  - Paralysis
+  - Curse
+  - CallHelp / YellHelp
+  - GigaSlash
+
+
+DarkCrab Lv. 25/30 | Pool: 59–78
+EXP Growth: 8 (Average)
+Growth Val: HP  12 · MP   8 · ATK  15 · DEF  20 · AGL   1 · INT  11
+100% Stats: HP 130 · MP  64 · ATK 136 · DEF 111 · AGL  51 · INT  86
+ 80% Stats: HP 104 · MP  51 · ATK 108 · DEF  88 · AGL  51 · INT  68
+
+Innate: StopSpell, RobDance, SickLick
+Natural:
+- Lv. 26–27: Ironize
+- Lv. 26: StepGuard
+- Lv. 28–30: MagicWall
+
+RESISTANCES
+- Immunities
+  - Sleep
+  - Confusion
+  - Poison
+  - Paralysis
+  - Curse
+- Weaknesses
+  - Single-Target Fire
+  - Multi-Target Fire
+  - Bang Family
+  - Wind
+  - Electric
+  - Ice
+  - MP Drain
+  - StopSpell
+  - DEF Down
+  - AGL Down
+  - MegaMagic
+  - Fire Breath
+  - Ice Breath
+  - Miss-a-Turn
+  - DanceShut
+  - MouthShut
+
+
+FaceTree Lv. 26/45 | Pool: 59–78
+EXP Growth: 9 (Average)
+Growth Val: HP  12 · MP  20 · ATK  11 · DEF   8 · AGL  10 · INT  17
+100% Stats: HP 125 · MP 119 · ATK  67 · DEF  74 · AGL  51 · INT  86
+ 80% Stats: HP 100 · MP  95 · ATK  53 · DEF  59 · AGL  51 · INT  68
+
+Innate: MagicWall, Guardian, Sheldodge
+Natural:
+- Lv. 27: StopSpell
+- Lv. 30: OddDance
+- Lv. 36: Curse
+
+RESISTANCES
+- Immunities
+  - Self-Sacrifice
+- Weaknesses
+  - Single-Target Fire
+  - Multi-Target Fire
+  - Bang Family
+  - Ice
+  - DEF Down
+  - AGL Down
+  - MegaMagic
+  - Fire Breath
+  - Ice Breath
+  - CallHelp / YellHelp
+  - GigaSlash
+
+
+Goategon Lv. 25/40 | Pool: 59–78
+EXP Growth: 11 (Average)
+Growth Val: HP  19 · MP   9 · ATK  17 · DEF  13 · AGL  17 · INT   3
+100% Stats: HP 133 · MP 107 · ATK 155 · DEF  82 · AGL  98 · INT 128
+ 80% Stats: HP 106 · MP  85 · ATK 124 · DEF  65 · AGL  98 · INT 102
+
+Innate: HealAll, Vivify → Revive (Lv. 36*), SquallHit
+* min INT 121 by Lv. 40; earliest Lv. 36
+Natural:
+- Lv. 26: Firebal → Firebane (Lv. 27) → Firebolt (Lv. 28–35)
+- Lv. 26: Slow → SlowAll (Lv. 27)
+- Lv. 26: SleepAir
+
+Bard Boosts: Revive — 76 / 0 visits (min. 121 INT)
+
+RESISTANCES
+- Immunities
+  - DEF Down
+  - AGL Down
+- Weaknesses
+  - Single-Target Fire
+  - Wind
+  - Electric
+  - Poison
+  - Paralysis
+  - Curse
+
+
+Grendal Lv. 26/60 | Pool: 59–78
+EXP Growth: 20 (Slow)
+Growth Val: HP  23 · MP   1 · ATK  18 · DEF  24 · AGL  12 · INT  12
+100% Stats: HP  99 · MP  41 · ATK 135 · DEF 155 · AGL 112 · INT 113
+ 80% Stats: HP  79 · MP  32 · ATK 108 · DEF 124 · AGL  112 · INT  90
+
+Innate: HealMore → HealAll (Lv. 46–51), PsycheUp, LifeSong
+Natural:
+- Lv. 27–28: FireSlash
+- Lv. 27: DrakSlash
+- Lv. 27: Cover → Guardian (Lv. 28)
+
+RESISTANCES
+- Immunities
+  - Instant Death
+  - Self-Sacrifice
+- Weaknesses
+  - MegaMagic
+  - Fire Breath
+  - Ice Breath
+  - Poison
+  - Paralysis
+  - Curse
+  - Miss-a-Turn
+  - DanceShut
+  - MouthShut
+  - CallHelp / YellHelp
+  - GigaSlash
+
+
+IronTurt Lv. 26/45 | Pool: 59–78
+EXP Growth: 10 (Average)
+Growth Val: HP  18 · MP   5 · ATK  17 · DEF  23 · AGL   2 · INT  11
+100% Stats: HP 140 · MP  60 · ATK 130 · DEF 100 · AGL  61 · INT  91
+ 80% Stats: HP 112 · MP  48 · ATK 104 · DEF  80 · AGL  61 · INT  72
+
+Innate: Sacrifice, Barrier, TatsuCall → DiagoCall (Lv. 45*)
+* min MP 60 by Lv. 45; earliest Lv. 45
+Natural:
+- Lv. 27: Cover → Guardian (Lv. 31)
+- Lv. 27: StrongD
+- Lv. 30–36: MagicBack
+Combo:
+- Meditate (Lv. 38–40)
+Unavailable:
+- SamsiCall: at ML: MP 100/130
+- BazooCall: at ML: MP 100/160
+
+Bard Boosts: BazooCall — 4 / 3 visits (min. 60 MP)
+
+RESISTANCES
+- Immunities
+  - None
+- Weaknesses
+  - Wind
+  - Electric
+  - Accuracy Down
+  - Sleep
+  - Instant Death
+  - MP Drain
+  - StopSpell
+  - Confusion
+  - MegaMagic
+  - Poison
+  - Paralysis
+  - Curse
+
+
+JewelBag Lv. 25/40 | Pool: 59–78
+EXP Growth: 12 (Average)
+Growth Val: HP  13 · MP  11 · ATK   9 · DEF  18 · AGL  17 · INT  15
+100% Stats: HP  68 · MP  76 · ATK 123 · DEF 126 · AGL  40 · INT 130
+ 80% Stats: HP  54 · MP  60 · ATK  98 · DEF 100 · AGL  40 · INT 104
+
+Innate: HealUs, SideStep, DiagoCall → SamsiCall (Lv. 36–37) → BazooCall (Lv. 39–40)
+Natural:
+- Lv. 26: Firebal → Firebane (Lv. 27) → Firebolt (Lv. 29–33)
+- Lv. 26: StopSpell
+- Lv. 26: PanicAll
+Unavailable:
+- HealUsAll: at ML: MP 180/196
+
+Bard Boosts: HealUsAll — 5 / 3 visits (min. 72–74 MP)
+Note: 60–72 MP requires 5 visits
+      72–74 MP requires 3 visits
+      75–76 MP requires 4 visits
+
+RESISTANCES
+- Immunities
+  - Instant Death
+  - Self-Sacrifice
+- Weaknesses
+  - Single-Target Fire
+  - Multi-Target Fire
+  - Bang Family
+  - Wind
+  - Electric
+  - Fire Breath
+  - Poison
+  - Paralysis
+  - Curse
+  - Miss-a-Turn
+  - DanceShut
+  - MouthShut
+  - CallHelp / YellHelp
+  - GigaSlash
+
+
+Lionex Lv. 26/45 | Pool: 59–78
+EXP Growth: 21 (Slow)
+Growth Val: HP  15 · MP  11 · ATK  14 · DEF  15 · AGL  12 · INT  19
+100% Stats: HP 110 · MP  70 · ATK 100 · DEF 106 · AGL 122 · INT 117
+ 80% Stats: HP  88 · MP  56 · ATK  80 · DEF  84 · AGL  122 · INT  93
+
+Innate: Firebane → Firebolt (Lv. 31–34), SuckAir, Scorching → WhiteFire (Lv. 39–41)
+Natural:
+- Lv. 27: Infernos → Infermore (Lv. 28) → Infermost (Lv. 33–37)
+- Lv. 27: VacuSlash
+- Lv. 38–39: HealUs → HealUsAll (Lv. 43–45)
+
+RESISTANCES
+- Immunities
+  - Single-Target Fire
+  - Multi-Target Fire
+  - Instant Death
+  - Self-Sacrifice
+- Weaknesses
+  - Accuracy Down
+  - Sleep
+  - DEF Down
+  - AGL Down
+  - MegaMagic
+  - Poison
+  - Paralysis
+  - Miss-a-Turn
+  - DanceShut
+  - MouthShut
+  - CallHelp / YellHelp
+  - GigaSlash
+
+
+ManEater Lv. 27/50 | Pool: 59–78
+EXP Growth: 9 (Average)
+Growth Val: HP  14 · MP  12 · ATK  19 · DEF   7 · AGL  10 · INT   6
+100% Stats: HP  88 · MP 114 · ATK  93 · DEF  45 · AGL  42 · INT  57
+ 80% Stats: HP  70 · MP  91 · ATK  74 · DEF  36 · AGL  42 · INT  45
+
+Innate: Zap, RockThrow, LushLicks → SickLick (Lv. 38)
+Natural:
+- Lv. 28–31: SleepAir
+- Lv. 33: DrakSlash
+- Lv. 34–36: PsycheUp
+Unavailable:
+- Thordain: at ML: INT 118/174
+
+RESISTANCES
+- Immunities
+  - MP Drain
+  - StopSpell
+  - Miss-a-Turn
+  - DanceShut
+  - MouthShut
+- Weaknesses
+  - Accuracy Down
+  - Sleep
+  - DEF Down
+  - AGL Down
+  - MegaMagic
+  - Fire Breath
+  - Ice Breath
+  - Poison
+  - Paralysis
+  - Curse
+  - CallHelp / YellHelp
+  - GigaSlash
+
+
+Ogre Lv. 27/35 | Pool: 59–78
+EXP Growth: 19 (Slow)
+Growth Val: HP  15 · MP   8 · ATK  20 · DEF  12 · AGL  10 · INT  12
+100% Stats: HP 134 · MP  72 · ATK 120 · DEF 107 · AGL  52 · INT 115
+ 80% Stats: HP 107 · MP  57 · ATK  96 · DEF  85 · AGL  52 · INT  92
+
+Innate: TwinSlash, BeastCut, Vacuum
+Natural:
+- Lv. 30: MetalCut
+- Lv. 33: Massacre*
+* min AGL 44 by Lv. 35; earliest Lv. 33
+Unavailable:
+- RainSlash: at ML: AGL 80/96
+
+Bard Boosts: RainSlash — 7 / 5 visits (min. 109 ATK, 101 DEF)
+
+RESISTANCES
+- Immunities
+  - None
+- Weaknesses
+  - Accuracy Down
+  - Sleep
+  - MP Drain
+  - StopSpell
+  - Confusion
+  - MegaMagic
+  - Fire Breath
+  - Ice Breath
+  - Poison
+  - Paralysis
+  - Curse
+
+
+Phoenix Lv. 26/50 | Pool: 59–78
+EXP Growth: 7 (Fast)
+Growth Val: HP  16 · MP  13 · ATK  19 · DEF   8 · AGL  19 · INT  12
+100% Stats: HP 110 · MP  65 · ATK 125 · DEF  70 · AGL 100 · INT  75
+ 80% Stats: HP  88 · MP  52 · ATK 100 · DEF  56 · AGL  100 · INT  60
+
+Innate: CallHelp → YellHelp (Lv. 35–38), PoisonAir, Hustle
+Natural:
+- Lv. 27: SquallHit
+- Lv. 27: FireAir → BlazeAir (Lv. 28) → Scorching (Lv. 37–39) → WhiteFire (Lv. 44–47)
+- Lv. 29–31: TailWind → StormWind (Lv. 37–39)
+
+RESISTANCES
+- Immunities
+  - Fire Breath
+  - Miss-a-Turn
+  - DanceShut
+  - MouthShut
+- Weaknesses
+  - Ice
+  - Accuracy Down
+  - Sleep
+  - Instant Death
+  - DEF Down
+  - AGL Down
+  - Self-Sacrifice
+  - MegaMagic
+  - Ice Breath
+  - Poison
+  - Curse
+
+
+Rayburn Lv. 26/35 | Pool: 59–78
+EXP Growth: 17 (Average)
+Growth Val: HP  14 · MP   2 · ATK  17 · DEF  16 · AGL  15 · INT   5
+100% Stats: HP  93 · MP  55 · ATK 104 · DEF  62 · AGL 136 · INT  65
+ 80% Stats: HP  74 · MP  44 · ATK  83 · DEF  49 · AGL 136 · INT  52
+
+Innate: Lightning, IceStorm, Paralyze
+Natural:
+- Lv. 27: VacuSlash
+- Lv. 27: DevilCut
+- Lv. 27: PoisonHit
+Unavailable:
+- WhiteAir: at ML: HP 128/210
+
+RESISTANCES
+- Immunities
+  - None
+- Weaknesses
+  - Ice
+  - Accuracy Down
+  - Instant Death
+  - MP Drain
+  - StopSpell
+  - DEF Down
+  - AGL Down
+  - MegaMagic
+  - Poison
+  - Paralysis
+  - Curse
+  - Miss-a-Turn
+
+
+RotRaven Lv. 26/35 | Pool: 59–78
+EXP Growth: 5 (Fast)
+Growth Val: HP  14 · MP   8 · ATK  12 · DEF  11 · AGL  18 · INT   9
+100% Stats: HP  67 · MP  84 · ATK 114 · DEF  70 · AGL 120 · INT 102
+ 80% Stats: HP  53 · MP  67 · ATK  91 · DEF  56 · AGL  120 · INT  81
+
+Innate: Beat → Defeat (Lv. 27–28), VacuSlash, BiAttack
+Natural:
+- Lv. 27–29: Lightning
+- Lv. 29–32: BoltSlash
+Unavailable:
+- Kamikaze: at ML: HP 102/126
+- QuadHits: at ML: HP 102/124
+
+Bard Boosts: Kamikaze, QuadHits — 3 / 3 visits
+
+RESISTANCES
+- Immunities
+  - None
+- Weaknesses
+  - Single-Target Fire
+  - Multi-Target Fire
+  - Bang Family
+  - Ice
+  - MP Drain
+  - StopSpell
+  - DEF Down
+  - AGL Down
+  - MegaMagic
+  - Fire Breath
+  - Ice Breath
+
+
+Swordgon Lv. 25/50 | Pool: 59–78
+EXP Growth: 20 (Slow)
+Growth Val: HP   9 · MP   3 · ATK  23 · DEF   6 · AGL   1 · INT   5
+100% Stats: HP 126 · MP  95 · ATK  95 · DEF 128 · AGL  46 · INT  67
+ 80% Stats: HP 100 · MP  76 · ATK  76 · DEF 102 · AGL  46 · INT  53
+
+Innate: Zap, Increase, HealMore → HealAll (Lv. 31–39)
+Natural:
+- Lv. 38: CleanCut
+- Lv. 43: BladeD
+- Lv. 50: RainSlash*
+* min AGL 45 by Lv. 50; earliest Lv. 50
+Unavailable:
+- Thordain: at ML: INT 118/174
+
+RESISTANCES
+- Immunities
+  - Bang Family
+  - Self-Sacrifice
+- Weaknesses
+  - Wind
+  - Electric
+  - Accuracy Down
+  - Sleep
+  - MP Drain
+  - StopSpell
+  - Confusion
+  - DEF Down
+  - AGL Down
+  - MegaMagic
+  - Poison
+  - Paralysis
+  - Curse
+  - Miss-a-Turn
+  - DanceShut
+  - MouthShut
+  - CallHelp / YellHelp
+  - GigaSlash
+
+
+WingSnake Lv. 26/45 | Pool: 59–78
+EXP Growth: 20 (Slow)
+Growth Val: HP  15 · MP   8 · ATK  20 · DEF  17 · AGL  14 · INT  11
+100% Stats: HP 132 · MP  77 · ATK 120 · DEF  89 · AGL  85 · INT  78
+ 80% Stats: HP 105 · MP  61 · ATK  96 · DEF  71 · AGL  85 · INT  62
+
+Innate: Defence, PaniDance, Branching
+Natural:
+- Lv. 27: SquallHit
+- Lv. 27: PoisonGas → PoisonAir (Lv. 28–30)
+- Lv. 35: HighJump
+
+RESISTANCES
+- Immunities
+  - Single-Target Fire
+  - Multi-Target Fire
+  - Self-Sacrifice
+  - Fire Breath
+- Weaknesses
+  - Ice
+  - Accuracy Down
+  - Sleep
+  - MP Drain
+  - Confusion
+  - DEF Down
+  - AGL Down
+  - MegaMagic
+  - Ice Breath
+  - Poison
+  - Paralysis
+  - Curse
+
+
+==========================================================================
+~4.1.5 POOL 79–98
+==========================================================================
+
+BigEye Lv. 33/40 | Pool: 79–98
+EXP Growth: 11 (Average)
+Growth Val: HP  14 · MP   8 · ATK  14 · DEF  11 · AGL   7 · INT   9
+100% Stats: HP 155 · MP 134 · ATK 162 · DEF 122 · AGL 137 · INT 100
+ 80% Stats: HP 124 · MP 107 · ATK 129 · DEF  97 · AGL 137 · INT  80
+
+Innate: HealUs, Farewell, HighJump
+Natural:
+- Lv. 34: IceBolt → SnowStorm (Lv. 35) → Blizzard (Lv. 36)
+- Lv. 34: Heal → HealMore (Lv. 35) → HealAll (Lv. 36)
+- Lv. 34: FrigidAir → IceAir (Lv. 35) → IceStorm (Lv. 36) → WhiteAir (Lv. 40*)
+* min HP 152 by Lv. 40; earliest Lv. 40
+Unavailable:
+- HealUsAll: at ML: MP 193/196
+
+Bard Boosts: WhiteAir, HealUsAll — 90 / 2 visits (min. 135 ATK, 108 DEF, 89 INT)
+
+RESISTANCES
+- Immunities
+  - Instant Death
+  - Self-Sacrifice
+- Weaknesses
+  - Accuracy Down
+  - MP Drain
+  - Confusion
+  - MegaMagic
+  - Fire Breath
+  - Ice Breath
+  - Poison
+  - Curse
+
+
+Blizzardy Lv. 33/50 | Pool: 79–98
+EXP Growth: 7 (Fast)
+Growth Val: HP  20 · MP   7 · ATK  11 · DEF  17 · AGL  19 · INT  11
+100% Stats: HP 182 · MP 103 · ATK 121 · DEF 116 · AGL 152 · INT 107
+ 80% Stats: HP 145 · MP  82 · ATK  96 · DEF  92 · AGL 152 · INT  85
+
+Innate: SandStorm, SickLick, StormWind
+Natural:
+- Lv. 34: Beat → Defeat (Lv. 35–36)
+- Lv. 34: IceSlash
+- Lv. 34: FrigidAir → IceAir (Lv. 35) → IceStorm (Lv. 36) → WhiteAir (Lv. 37–41)
+
+RESISTANCES
+- Immunities
+  - Ice
+  - Ice Breath
+- Weaknesses
+  - Bang Family
+  - Accuracy Down
+  - Sleep
+  - MP Drain
+  - StopSpell
+  - DEF Down
+  - AGL Down
+  - MegaMagic
+  - Poison
+  - Curse
+
+
+Centasaur Lv. 33/45 | Pool: 79–98
+EXP Growth: 23 (Slow)
+Growth Val: HP  20 · MP   1 · ATK  24 · DEF  21 · AGL  18 · INT  19
+100% Stats: HP 200 · MP 126 · ATK 225 · DEF 270 · AGL 320 · INT 220
+ 80% Stats: HP 160 · MP 100 · ATK 180 · DEF 216 · AGL 320 · INT 176
+
+Innate: Sacrifice, Vacuum, PoisonHit
+Natural:
+- Lv. 34: StopSpell
+- Lv. 34: FireSlash
+- Lv. 34: RainSlash
+
+RESISTANCES
+- Immunities
+  - Single-Target Fire
+  - Multi-Target Fire
+  - Self-Sacrifice
+- Weaknesses
+  - Accuracy Down
+  - Sleep
+  - MP Drain
+  - MegaMagic
+  - Poison
+  - Curse
+  - DanceShut
+  - MouthShut
+  - CallHelp / YellHelp
+  - GigaSlash
+
+
+EvilArmor Lv. 34/30† | Pool: 79–98
+EXP Growth: 22 (Slow)
+Growth Val: HP  16 · MP   1 · ATK  17 · DEF  29 · AGL   5 · INT  13
+100% Stats: HP 185 · MP 102 · ATK 229 · DEF 420 · AGL 135 · INT 148
+ 80% Stats: HP 148 · MP  81 · ATK 183 · DEF 336 · AGL 135 · INT 118
+
+Innate: SleepAll, Barrier, RainSlash
+Natural:
+- None
+
+RESISTANCES
+- Immunities
+  - Instant Death
+- Weaknesses
+  - Accuracy Down
+  - MP Drain
+  - StopSpell
+  - DEF Down
+  - AGL Down
+  - MegaMagic
+  - Fire Breath
+  - Ice Breath
+  - DanceShut
+  - MouthShut
+
+
+Gasgon Lv. 34/50 | Pool: 79–98
+EXP Growth: 18 (Slow)
+Growth Val: HP  17 · MP  15 · ATK  13 · DEF  11 · AGL   7 · INT  18
+100% Stats: HP 164 · MP  58 · ATK  67 · DEF 117 · AGL  80 · INT  97
+ 80% Stats: HP 131 · MP  46 · ATK  53 · DEF  93 · AGL  80 · INT  77
+
+Innate: HealMore → HealAll (Lv. 37–38), YellHelp, SuckAll
+Natural:
+- Lv. 35: Sacrifice
+- Lv. 37–39: Berserker
+- Lv. 50: Farewell*
+* min MP 54 by Lv. 50; earliest Lv. 50
+
+Bard Boosts: Farewell — 2 / 0 visits (min. 54 MP)
+
+RESISTANCES
+- Immunities
+  - None
+- Weaknesses
+  - Ice
+  - Accuracy Down
+  - Sleep
+  - Instant Death
+  - Confusion
+  - DEF Down
+  - AGL Down
+  - MegaMagic
+  - Ice Breath
+  - Poison
+  - Paralysis
+  - Curse
+  - CallHelp / YellHelp
+  - GigaSlash
+
+
+Gigantes Lv. 33/35 | Pool: 79–98
+EXP Growth: 22 (Slow)
+Growth Val: HP  27 · MP   0 · ATK  27 · DEF   7 · AGL   0 · INT   0
+100% Stats: HP 210 · MP  20 · ATK 226 · DEF  84 · AGL 128 · INT  18
+ 80% Stats: HP 168 · MP  16 · ATK 180 · DEF  67 · AGL 128 · INT  14
+
+Innate: Imitate, Guardian, Smashlime
+Natural:
+- Lv. 34: EvilSlash
+- Lv. 34: ChargeUP*
+* min DEF 78 by Lv. 35; earliest Lv. 34
+Unavailable:
+- ZombieCut: at ML: INT 18/48
+
+RESISTANCES
+- Immunities
+  - Instant Death
+  - Self-Sacrifice
+- Weaknesses
+  - Accuracy Down
+  - MP Drain
+  - StopSpell
+  - Confusion
+  - MegaMagic
+  - Fire Breath
+  - Ice Breath
+  - Poison
+  - Curse
+
+
+Golem Lv. 33/40 | Pool: 79–98
+EXP Growth: 18 (Slow)
+Growth Val: HP  17 · MP   4 · ATK  12 · DEF  21 · AGL   4 · INT   6
+100% Stats: HP 210 · MP  59 · ATK 108 · DEF 182 · AGL  52 · INT 192
+ 80% Stats: HP 168 · MP  47 · ATK  86 · DEF 145 · AGL  52 · INT 153
+
+Innate: PaniDance, RobDance, Hustle
+Natural:
+- Lv. 34: ChargeUP
+- Lv. 34: PsycheUp
+- Lv. 34: StrongD
+
+RESISTANCES
+- Immunities
+  - Ice
+  - Instant Death
+  - Self-Sacrifice
+  - Ice Breath
+- Weaknesses
+  - Single-Target Fire
+  - Multi-Target Fire
+  - Electric
+  - MP Drain
+  - StopSpell
+  - Confusion
+  - DEF Down
+  - AGL Down
+  - MegaMagic
+  - Fire Breath
+  - Poison
+  - Paralysis
+  - Curse
+
+
+LavaMan Lv. 33/40 | Pool: 79–98
+EXP Growth: 13 (Average)
+Growth Val: HP  18 · MP  12 · ATK  17 · DEF  24 · AGL   4 · INT   7
+100% Stats: HP 180 · MP  63 · ATK 158 · DEF 179 · AGL  87 · INT 101
+ 80% Stats: HP 144 · MP  50 · ATK 126 · DEF 143 · AGL  87 · INT  80
+
+Innate: Curse, EerieLite, SamsiCall
+Natural:
+- Lv. 34: Blaze → Blazemore (Lv. 35)
+- Lv. 34: FireAir → BlazeAir (Lv. 35) → Scorching (Lv. 36) → WhiteFire (Lv. 37–40)
+- Lv. 34: Cover → Guardian (Lv. 35)
+Unavailable:
+- BazooCall: at ML: MP 130/160, INT 122/180
+- Blazemost: at ML: INT 122/146
+
+RESISTANCES
+- Immunities
+  - Single-Target Fire
+  - Multi-Target Fire
+  - Instant Death
+  - Self-Sacrifice
+  - Fire Breath
+- Weaknesses
+  - Electric
+  - Accuracy Down
+  - Sleep
+  - MP Drain
+  - StopSpell
+  - DEF Down
+  - AGL Down
+  - MegaMagic
+  - Poison
+  - Paralysis
+  - Curse
+  - Miss-a-Turn
+  - DanceShut
+  - MouthShut
+  - CallHelp / YellHelp
+  - GigaSlash
+
+
+MadCat Lv. 34/40 | Pool: 79–98
+EXP Growth: 12 (Average)
+Growth Val: HP  15 · MP   7 · ATK  18 · DEF  14 · AGL  17 · INT  11
+100% Stats: HP 166 · MP  64 · ATK 159 · DEF 124 · AGL 163 · INT 107
+ 80% Stats: HP 132 · MP  51 · ATK 127 · DEF  99 · AGL 163 · INT  85
+
+Innate: HealMore → HealAll (Lv. 40*), IceSlash, LureDance
+* min MP 64 by Lv. 40; earliest Lv. 40
+Natural:
+- Lv. 35: VacuSlash
+- Lv. 35: SquallHit
+- Lv. 35: LegSweep → BigTrip (Lv. 36)
+
+Bard Boosts: HealAll — 1 / 0 visits (min. 64 MP)
+
+RESISTANCES
+- Immunities
+  - Instant Death
+  - Self-Sacrifice
+  - Miss-a-Turn
+- Weaknesses
+  - Wind
+  - Electric
+  - Accuracy Down
+  - MP Drain
+  - StopSpell
+  - Confusion
+  - MegaMagic
+  - Poison
+  - Curse
+
+
+MadMirror Lv. 33/45 | Pool: 79–98
+EXP Growth: 14 (Average)
+Growth Val: HP  15 · MP  11 · ATK   8 · DEF   6 · AGL  11 · INT  19
+100% Stats: HP 164 · MP  62 · ATK  71 · DEF  64 · AGL 170 · INT 120
+ 80% Stats: HP 131 · MP  49 · ATK  56 · DEF  51 · AGL 170 · INT  96
+
+Innate: Boom → Explodet (Lv. 44*), BirdBlow, RainSlash
+* min INT 115 by Lv. 45; earliest Lv. 44
+Natural:
+- Lv. 34: MapMagic
+- Lv. 35–36: MagicBack
+- Lv. 37–38: Transform
+
+Bard Boosts: Explodet — 81 / 0 visits (min. 115 INT)
+
+RESISTANCES
+- Immunities
+  - Instant Death
+  - Self-Sacrifice
+- Weaknesses
+  - Accuracy Down
+  - Sleep
+  - MP Drain
+  - StopSpell
+  - Confusion
+  - DEF Down
+  - AGL Down
+  - MegaMagic
+  - Fire Breath
+  - Poison
+  - Paralysis
+  - Curse
+  - Miss-a-Turn
+  - DanceShut
+  - MouthShut
+  - CallHelp / YellHelp
+  - GigaSlash
+
+
+Metaly Lv. 30/20† | Pool: 79–98
+EXP Growth: 25 (Very Slow)
+Growth Val: HP   0 · MP  30 · ATK  11 · DEF  30 · AGL  31 · INT  13
+100% Stats: HP  15 · MP 300 · ATK  65 · DEF 400 · AGL 350 · INT  86
+ 80% Stats: HP  12 · MP 240 · ATK  52 · DEF 320 · AGL 350 · INT  68
+
+Innate: Heal, Kamikaze, SuckAll
+Natural:
+- None
+
+RESISTANCES
+- Immunities
+  - Single-Target Fire
+  - Multi-Target Fire
+  - Bang Family
+  - Wind
+  - Electric
+  - Ice
+  - Accuracy Down
+  - Sleep
+  - Instant Death
+  - MP Drain
+  - StopSpell
+  - Confusion
+  - DEF Down
+  - AGL Down
+  - Self-Sacrifice
+  - Fire Breath
+  - Ice Breath
+  - Poison
+  - Paralysis
+  - Curse
+  - CallHelp / YellHelp
+- Weaknesses
+  - Miss-a-Turn
+  - DanceShut
+  - MouthShut
+  - GigaSlash
+
+
+Skullgon Lv. 33/45 | Pool: 79–98
+EXP Growth: 13 (Average)
+Growth Val: HP   6 · MP   1 · ATK  23 · DEF  15 · AGL   4 · INT   6
+100% Stats: HP 164 · MP  62 · ATK  71 · DEF  64 · AGL 170 · INT 120
+ 80% Stats: HP 131 · MP  49 · ATK  56 · DEF  51 · AGL 170 · INT  96
+
+Innate: Blazemost, TwinSlash, SquallHit
+Natural:
+- Lv. 34–36: IceSlash
+- Lv. 34: FrigidAir → IceAir (Lv. 35) → IceStorm (Lv. 36)
+Unavailable:
+- WhiteAir: at ML: HP 201/210
+
+RESISTANCES
+- Immunities
+  - Self-Sacrifice
+- Weaknesses
+  - Wind
+  - Electric
+  - MP Drain
+  - StopSpell
+  - DEF Down
+  - AGL Down
+  - MegaMagic
+  - Fire Breath
+  - Miss-a-Turn
+  - DanceShut
+  - MouthShut
+  - CallHelp / YellHelp
+  - GigaSlash
+
+
+StoneMan Lv. 34/50 | Pool: 79–98
+EXP Growth: 15 (Average)
+Growth Val: HP  24 · MP  10 · ATK  23 · DEF  24 · AGL   1 · INT  14
+100% Stats: HP 220 · MP  96 · ATK 147 · DEF 220 · AGL  71 · INT 125
+ 80% Stats: HP 176 · MP  76 · ATK 117 · DEF 176 · AGL  71 · INT 100
+
+Innate: Firebolt, HealUs → HealUsAll (Lv. 45–46), SuckAll
+Natural:
+- Lv. 35: Cover → Guardian (Lv. 36)
+- Lv. 38–41: Meditate
+
+RESISTANCES
+- Immunities
+  - Ice
+  - Instant Death
+  - Self-Sacrifice
+  - Ice Breath
+- Weaknesses
+  - Electric
+  - MP Drain
+  - Confusion
+  - DEF Down
+  - AGL Down
+  - MegaMagic
+  - Poison
+
+
+SuperTen Lv. 33/45 | Pool: 79–98
+EXP Growth: 9 (Average)
+Growth Val: HP  18 · MP   7 · ATK  13 · DEF  12 · AGL  11 · INT   7
+100% Stats: HP 156 · MP  60 · ATK  77 · DEF  60 · AGL 136 · INT  78
+ 80% Stats: HP 124 · MP  48 · ATK  61 · DEF  48 · AGL 136 · INT  62
+
+Innate: Firebolt, FireSlash, QuadHits
+Natural:
+- Lv. 40–43: Hustle
+- Lv. 44: K.O.Dance*
+* min INT 72 by Lv. 45; earliest Lv. 44
+Unavailable:
+- Imitate: at ML: MP 108/147
+
+Bard Boosts: K.O.Dance, Imitate — 56 / 2 visits (min. 59 MP, 78 INT)
+
+RESISTANCES
+- Immunities
+  - None
+- Weaknesses
+  - Single-Target Fire
+  - Multi-Target Fire
+  - Bang Family
+  - Wind
+  - Electric
+  - Ice
+  - MP Drain
+  - StopSpell
+  - Self-Sacrifice
+  - MegaMagic
+  - Fire Breath
+  - Ice Breath
+
+
+Voodoll Lv. 33/35 | Pool: 79–98
+EXP Growth: 11 (Average)
+Growth Val: HP  14 · MP  17 · ATK  12 · DEF  12 · AGL   8 · INT  14
+100% Stats: HP 154 · MP 148 · ATK 168 · DEF 164 · AGL 120 · INT 133
+ 80% Stats: HP 123 · MP 118 · ATK 134 · DEF 131 · AGL  120 · INT 106
+
+Innate: Bounce, PoisonAir, WarCry
+Natural:
+- Lv. 34: Surround
+- Lv. 34: PanicAll
+- Lv. 34: Sap → Defence (Lv. 35)
+
+RESISTANCES
+- Immunities
+  - None
+- Weaknesses
+  - Single-Target Fire
+  - Multi-Target Fire
+  - Bang Family
+  - Wind
+  - Electric
+  - Accuracy Down
+  - MP Drain
+  - StopSpell
+  - DEF Down
+  - AGL Down
+  - MegaMagic
+  - Fire Breath
+  - Miss-a-Turn
+  - DanceShut
+  - MouthShut
+
+
+Yeti Lv. 34/40 | Pool: 79–98
+EXP Growth: 13 (Average)
+Growth Val: HP  18 · MP  11 · ATK  15 · DEF   9 · AGL  10 · INT   8
+100% Stats: HP 198 · MP 110 · ATK 170 · DEF 170 · AGL  80 · INT  94
+ 80% Stats: HP 158 · MP  88 · ATK 136 · DEF 136 · AGL  80 · INT  75
+
+Innate: Infermost, HighJump, Vacuum
+Natural:
+- Lv. 35: IceBolt → SnowStorm (Lv. 36) → Blizzard (Lv. 37–39)
+- Lv. 35: IceSlash
+- Lv. 35: WarCry
+
+RESISTANCES
+- Immunities
+  - Ice Breath
+- Weaknesses
+  - Accuracy Down
+  - Sleep
+  - MP Drain
+  - StopSpell
+  - Confusion
+  - MegaMagic
+  - Fire Breath
+  - Poison
+  - Paralysis
+  - Curse
+
+
+==========================================================================
+~4.1.6 POOL 99–118
+==========================================================================
+
+BattleRex Lv. 39/60 | Pool: 99–118
+EXP Growth: 22 (Slow)
+Growth Val: HP  23 · MP  16 · ATK  26 · DEF  20 · AGL  17 · INT  16
+100% Stats: HP 187 · MP 122 · ATK 286 · DEF 187 · AGL 200 · INT 141
+ 80% Stats: HP 149 · MP  97 · ATK 228 · DEF 149 · AGL 200 · INT 112
+
+Innate: WhiteAir, Curse, Hustle
+Natural:
+- Lv. 40: EvilSlash
+- Lv. 40: MetalCut
+- Lv. 40: FireAir → BlazeAir (Lv. 41) → Scorching (Lv. 42) → WhiteFire (Lv. 43–47)
+
+RESISTANCES
+- Immunities
+  - Self-Sacrifice
+  - Fire Breath
+- Weaknesses
+  - MegaMagic
+
+
+BombCrag† Lv. 39/50 | Pool: 99–118
+EXP Growth: 14 (Average)
+Growth Val: HP  15 · MP  11 · ATK  17 · DEF  20 · AGL   0 · INT  13
+100% Stats: HP 210 · MP 157 · ATK 138 · DEF 239 · AGL  18 · INT 132
+ 80% Stats: HP 168 · MP 125 · ATK 110 · DEF 191 · AGL  18 · INT 105
+
+Innate: VacuSlash, Surge, MouthShut
+Natural:
+- Lv. 40: Sacrifice
+- Lv. 42–46: Meditate
+- Lv. 45–49: Farewell
+
+RESISTANCES
+- Immunities
+  - Instant Death
+  - Self-Sacrifice
+- Weaknesses
+  - Bang Family
+  - Wind
+  - Electric
+  - Accuracy Down
+  - MegaMagic
+  - Miss-a-Turn
+  - DanceShut
+  - MouthShut
+
+
+BombCrag† Lv. 40/50 | Pool: 99–118
+EXP Growth: 14 (Average)
+Growth Val: HP  15 · MP  11 · ATK  17 · DEF  20 · AGL   0 · INT  13
+100% Stats: HP 260 · MP 174 · ATK 156 · DEF 266 · AGL  20 · INT 134
+ 80% Stats: HP 208 · MP 139 · ATK 124 · DEF 212 · AGL  20 · INT 107
+
+Innate: Transform, PalsyAir, BigTrip
+Natural:
+- Lv. 41: Sacrifice
+- Lv. 43–47: Meditate
+- Lv. 46–49: Farewell
+
+RESISTANCES
+- Immunities
+  - Instant Death
+  - Self-Sacrifice
+- Weaknesses
+  - Bang Family
+  - Wind
+  - Electric
+  - Accuracy Down
+  - MegaMagic
+  - Miss-a-Turn
+  - DanceShut
+  - MouthShut
+
+
+Centasaur Lv. 40/45 | Pool: 99–118
+EXP Growth: 23 (Slow)
+Growth Val: HP  20 · MP   1 · ATK  24 · DEF  21 · AGL  18 · INT  19
+100% Stats: HP 251 · MP 124 · ATK 290 · DEF 352 · AGL 338 · INT 211
+ 80% Stats: HP 200 · MP  99 · ATK 232 · DEF 281 · AGL 338 · INT 168
+
+Innate: Vivify, FireSlash, Ahhh
+Natural:
+- Lv. 41: StopSpell
+- Lv. 41: RainSlash
+Unavailable:
+- Revive: at ML: MP 135/174
+
+Bard Boosts: Revive — 4 / 2 visits (min. 123 MP)
+
+RESISTANCES
+- Immunities
+  - Single-Target Fire
+  - Multi-Target Fire
+  - Self-Sacrifice
+- Weaknesses
+  - Accuracy Down
+  - Sleep
+  - MP Drain
+  - MegaMagic
+  - Poison
+  - Curse
+  - DanceShut
+  - MouthShut
+  - CallHelp / YellHelp
+  - GigaSlash
+
+
+FangSlime Lv. 33/35 | Pool: 99–118
+EXP Growth: 10 (Average)
+Growth Val: HP  25 · MP   1 · ATK  18 · DEF  13 · AGL  20 · INT  13
+100% Stats: HP 184 · MP  78 · ATK 166 · DEF 151 · AGL 311 · INT 141
+ 80% Stats: HP 147 · MP  62 · ATK 132 · DEF 120 · AGL 311 · INT 112
+
+Innate: Increase, EerieLite, WarCry
+Natural:
+- Lv. 34: ChargeUP
+- Lv. 34: CallHelp → YellHelp (Lv. 35)
+
+RESISTANCES
+- Immunities
+  - Instant Death
+  - DEF Down
+  - AGL Down
+  - Self-Sacrifice
+- Weaknesses
+  - Single-Target Fire
+  - Multi-Target Fire
+  - Bang Family
+  - Wind
+  - Electric
+  - Ice
+  - Fire Breath
+  - Ice Breath
+  - Poison
+  - Curse
+
+
+FunkyBird Lv. 39/50 | Pool: 99–118
+EXP Growth: 5 (Fast)
+Growth Val: HP  14 · MP  20 · ATK   8 · DEF   9 · AGL  16 · INT  20
+100% Stats: HP 178 · MP 197 · ATK 151 · DEF 227 · AGL 143 · INT 198
+ 80% Stats: HP 142 · MP 157 · ATK 120 · DEF 181 · AGL 143 · INT 158
+
+Innate: Increase, HealUs → HealUsAll (Lv. 40–43), Lightning
+Natural:
+- Lv. 40: PaniDance
+- Lv. 40: Hustle
+- Lv. 44–46: LifeDance
+
+RESISTANCES
+- Immunities
+  - Wind
+  - Electric
+  - Self-Sacrifice
+  - Miss-a-Turn
+  - DanceShut
+  - MouthShut
+- Weaknesses
+  - Single-Target Fire
+  - Multi-Target Fire
+  - Bang Family
+  - Ice
+  - Sleep
+  - DEF Down
+  - AGL Down
+  - MegaMagic
+  - Fire Breath
+  - Ice Breath
+  - Poison
+  - Curse
+
+
+KingSlime Lv. 38/40 | Pool: 99–118
+EXP Growth: 12 (Average)
+Growth Val: HP  18 · MP  14 · ATK  15 · DEF  14 · AGL  20 · INT  15
+100% Stats: HP 250 · MP  94 · ATK 218 · DEF 181 · AGL 206 · INT 200
+ 80% Stats: HP 200 · MP  75 · ATK 174 · DEF 144 · AGL 206 · INT 160
+
+Innate: Blizzard, EvilSlash, DrakSlash
+Natural:
+- Lv. 39: Barrier
+- Lv. 39: Heal → HealMore (Lv. 40)
+- Lv. 39: Vivify
+Unavailable:
+- HealAll: requires another level-up after the previous skill
+- Revive: at ML: MP 114/174
+
+Bard Boosts: Revive — 4 / 3 visits (min. 94 MP)
+
+RESISTANCES
+- Immunities
+  - Accuracy Down
+  - Instant Death
+  - Confusion
+  - DEF Down
+  - AGL Down
+  - Self-Sacrifice
+- Weaknesses
+  - None
+
+
+LavaMan Lv. 38/40 | Pool: 99–118
+EXP Growth: 13 (Average)
+Growth Val: HP  18 · MP  12 · ATK  17 · DEF  24 · AGL   4 · INT   7
+100% Stats: HP 190 · MP 113 · ATK 198 · DEF 159 · AGL 140 · INT 101
+ 80% Stats: HP 152 · MP  90 · ATK 158 · DEF 127 · AGL 140 · INT  80
+
+Innate: Thordain, TwinSlash, SquallHit
+Natural:
+- Lv. 39: Blaze → Blazemore (Lv. 40)
+- Lv. 39: FireAir → BlazeAir (Lv. 40)
+- Lv. 39: Cover → Guardian (Lv. 40)
+Unavailable:
+- Blazemost: at ML: INT 108/146
+- Scorching: requires another level-up after the previous skill
+- WhiteFire: requires another level-up after the previous skill
+
+RESISTANCES
+- Immunities
+  - Single-Target Fire
+  - Multi-Target Fire
+  - Instant Death
+  - Self-Sacrifice
+  - Fire Breath
+- Weaknesses
+  - Electric
+  - Accuracy Down
+  - Sleep
+  - MP Drain
+  - StopSpell
+  - DEF Down
+  - AGL Down
+  - MegaMagic
+  - Poison
+  - Paralysis
+  - Curse
+  - Miss-a-Turn
+  - DanceShut
+  - MouthShut
+  - CallHelp / YellHelp
+  - GigaSlash
+
+
+MadPecker Lv. 38/40 | Pool: 99–118
+EXP Growth: 4 (Fast)
+Growth Val: HP   9 · MP   7 · ATK  20 · DEF  14 · AGL  23 · INT  13
+100% Stats: HP 139 · MP  88 · ATK 197 · DEF 115 · AGL 186 · INT 127
+ 80% Stats: HP 111 · MP  70 · ATK 157 · DEF  92 · AGL 186 · INT 101
+
+Innate: SleepAll, TwinHits, BeastCut
+Natural:
+- Lv. 39: Infernos → Infermore (Lv. 40)
+- Lv. 39: Sap → Defence (Lv. 40)
+- Lv. 39: VacuSlash
+Unavailable:
+- Infermost: at ML: MP 95/104
+
+RESISTANCES
+- Immunities
+  - Wind
+  - Electric
+- Weaknesses
+  - Accuracy Down
+  - Sleep
+  - MP Drain
+  - StopSpell
+  - Confusion
+  - DEF Down
+  - AGL Down
+  - MegaMagic
+  - Fire Breath
+  - Ice Breath
+  - Poison
+  - Paralysis
+  - Curse
+
+
+Phoenix Lv. 40/50 | Pool: 99–118
+EXP Growth: 7 (Fast)
+Growth Val: HP  16 · MP  13 · ATK  19 · DEF   8 · AGL  19 · INT  12
+100% Stats: HP 181 · MP 116 · ATK 177 · DEF 121 · AGL 155 · INT  81
+ 80% Stats: HP 144 · MP  92 · ATK 141 · DEF  96 · AGL 155 · INT  64
+
+Innate: DevilCut, NapAttack, BazooCall
+Natural:
+- Lv. 41: SquallHit
+- Lv. 41: FireAir → BlazeAir (Lv. 42) → Scorching (Lv. 43) → WhiteFire (Lv. 44–48)
+- Lv. 41: TailWind → StormWind (Lv. 42–44)
+
+RESISTANCES
+- Immunities
+  - Fire Breath
+  - Miss-a-Turn
+  - DanceShut
+  - MouthShut
+- Weaknesses
+  - Ice
+  - Accuracy Down
+  - Sleep
+  - Instant Death
+  - DEF Down
+  - AGL Down
+  - Self-Sacrifice
+  - MegaMagic
+  - Ice Breath
+  - Poison
+  - Curse
+
+
+Skeletor Lv. 39/60 | Pool: 99–118
+EXP Growth: 12 (Average)
+Growth Val: HP  16 · MP  11 · ATK  18 · DEF  12 · AGL  16 · INT  19
+100% Stats: HP 145 · MP 160 · ATK 272 · DEF 224 · AGL 128 · INT 166
+ 80% Stats: HP 116 · MP 128 · ATK 217 · DEF 179 · AGL 128 · INT 132
+
+Innate: BirdBlow, Focus, Sheldodge
+Natural:
+- Lv. 40: Sap → Defence (Lv. 41)
+- Lv. 40: BiAttack → QuadHits (Lv. 41)
+
+RESISTANCES
+- Immunities
+  - Instant Death
+  - Self-Sacrifice
+- Weaknesses
+  - Single-Target Fire
+  - Multi-Target Fire
+  - Electric
+  - DEF Down
+  - AGL Down
+  - MegaMagic
+  - Fire Breath
+  - Miss-a-Turn
+  - DanceShut
+  - MouthShut
+  - CallHelp / YellHelp
+  - GigaSlash
+
+
+SkyDragon Lv. 33/35 | Pool: 99–118
+EXP Growth: 18 (Slow)
+Growth Val: HP  15 · MP  11 · ATK  20 · DEF  14 · AGL  18 · INT   8
+100% Stats: HP 165 · MP 164 · ATK 198 · DEF 175 · AGL 123 · INT 112
+ 80% Stats: HP 132 · MP 131 · ATK 158 · DEF 140 · AGL  123 · INT  89
+
+Innate: Sacrifice, SpeedUp, Revive
+Natural:
+- Lv. 34: SuckAir
+- Lv. 34: FireAir → BlazeAir (Lv. 35)
+Unavailable:
+- Farewell: at ML: MP 175/188, INT 124/176
+- MultiCut: at ML: AGL 142/168, INT 124/148
+- Scorching: requires another level-up after the previous skill
+- WhiteFire: requires another level-up after the previous skill
+
+RESISTANCES
+- Immunities
+  - Self-Sacrifice
+  - Fire Breath
+- Weaknesses
+  - MegaMagic
+
+
+Snapper Lv. 40/60 | Pool: 99–118
+EXP Growth: 11 (Average)
+Growth Val: HP  17 · MP  14 · ATK  20 · DEF  13 · AGL  10 · INT  16
+100% Stats: HP 186 · MP 161 · ATK 234 · DEF 124 · AGL 127 · INT 118
+ 80% Stats: HP 148 · MP 128 · ATK 187 · DEF  99 · AGL 127 · INT  94
+
+Innate: SuckAir, WhiteFire, Branching
+Natural:
+- Lv. 41: StopSpell
+- Lv. 41: CallHelp → YellHelp (Lv. 42)
+- Lv. 41: RainSlash
+
+RESISTANCES
+- Immunities
+  - MP Drain
+  - StopSpell
+  - Self-Sacrifice
+  - Miss-a-Turn
+  - DanceShut
+  - MouthShut
+- Weaknesses
+  - Accuracy Down
+  - Sleep
+  - DEF Down
+  - AGL Down
+  - MegaMagic
+  - Fire Breath
+  - Ice Breath
+  - Poison
+  - Paralysis
+  - Curse
+  - CallHelp / YellHelp
+  - GigaSlash
+
+
+Spikerous Lv. 28/30 | Pool: 99–118
+EXP Growth: 19 (Slow)
+Growth Val: HP  20 · MP   8 · ATK  19 · DEF  24 · AGL   1 · INT   2
+100% Stats: HP 204 · MP  18 · ATK 177 · DEF 300 · AGL  81 · INT 104
+ 80% Stats: HP 163 · MP  14 · ATK 141 · DEF 240 · AGL  81 · INT  83
+
+Innate: Bounce, PoisonHit, ThickFog
+Natural:
+- Lv. 29: Berserker
+- Lv. 29: Kamikaze
+- Lv. 29: RockThrow
+
+RESISTANCES
+- Immunities
+  - Self-Sacrifice
+- Weaknesses
+  - Wind
+  - Electric
+  - Ice
+  - Accuracy Down
+  - MP Drain
+  - StopSpell
+  - DEF Down
+  - AGL Down
+  - MegaMagic
+  - Ice Breath
+  - Miss-a-Turn
+  - DanceShut
+  - MouthShut
+
+
+StoneMan Lv. 40/50 | Pool: 99–118
+EXP Growth: 15 (Average)
+Growth Val: HP  24 · MP  10 · ATK  23 · DEF  24 · AGL   1 · INT  14
+100% Stats: HP 222 · MP 126 · ATK 199 · DEF 257 · AGL 107 · INT 184
+ 80% Stats: HP 177 · MP 100 · ATK 159 · DEF 205 · AGL  107 · INT 147
+
+Innate: StopSpell, BazooCall, Guardian
+Natural:
+- Lv. 41: SuckAll
+- Lv. 41: Meditate
+
+RESISTANCES
+- Immunities
+  - Ice
+  - Instant Death
+  - Self-Sacrifice
+  - Ice Breath
+- Weaknesses
+  - Electric
+  - MP Drain
+  - Confusion
+  - DEF Down
+  - AGL Down
+  - MegaMagic
+  - Poison
+
+
+ZapBird Lv. 39/50 | Pool: 99–118
+EXP Growth: 7 (Fast)
+Growth Val: HP  20 · MP   7 · ATK  19 · DEF  17 · AGL  22 · INT  12
+100% Stats: HP 224 · MP  87 · ATK 187 · DEF 167 · AGL 210 · INT 222
+ 80% Stats: HP 179 · MP  69 · ATK 149 · DEF 133 · AGL 210 · INT 177
+
+Innate: UltraDown, DanceShut, MouthShut
+Natural:
+- Lv. 40: BoltSlash
+- Lv. 40: Lightning
+Unavailable:
+- Hellblast: at ML: MP 148/184
+
+Bard Boosts: Hellblast — 3 / 2 visits (min. 83 MP)
+
+RESISTANCES
+- Immunities
+  - Wind
+  - Electric
+- Weaknesses
+  - Accuracy Down
+  - Sleep
+  - StopSpell
+  - DEF Down
+  - AGL Down
+  - MegaMagic
+  - Poison
+  - Curse
+
+
+==========================================================================
+~4.1.7 POOL 119–138
+==========================================================================
+
+Andreal Lv. 45/50 | Pool: 119–138
+EXP Growth: 22 (Slow)
+Growth Val: HP  21 · MP  15 · ATK  19 · DEF  17 · AGL  19 · INT  12
+100% Stats: HP 340 · MP 280 · ATK 200 · DEF 320 · AGL 200 · INT 250
+ 80% Stats: HP 272 · MP 224 · ATK 160 · DEF 256 · AGL 200 · INT 200
+
+Innate: Revive, Surge, SuckAll
+Natural:
+- Lv. 46: Infernos → Infermore (Lv. 47) → Infermost (Lv. 48)
+- Lv. 46: Surround
+- Lv. 46: PoisonGas → PoisonAir (Lv. 47)
+
+RESISTANCES
+- Immunities
+  - None
+- Weaknesses
+  - Wind
+  - Electric
+  - Ice
+  - Accuracy Down
+  - StopSpell
+  - DEF Down
+  - AGL Down
+  - MegaMagic
+  - Poison
+  - Paralysis
+  - Curse
+  - CallHelp / YellHelp
+  - GigaSlash
+
+
+Balzak Lv. 33/35 | Pool: 119–138
+EXP Growth: 13 (Average)
+Growth Val: HP  21 · MP  11 · ATK  23 · DEF  21 · AGL  18 · INT  19
+100% Stats: HP 330 · MP 165 · ATK 210 · DEF 320 · AGL 280 · INT 180
+ 80% Stats: HP 264 · MP 132 · ATK 168 · DEF 256 · AGL 280 · INT 144
+
+Innate: SleepAll, Paralyze, LureDance
+Natural:
+- Lv. 34: Bang → Boom (Lv. 35)
+- Lv. 34: Bolt → Zap (Lv. 35)
+- Lv. 34–35: MultiCut
+Unavailable:
+- Explodet: requires another level-up after the previous skill
+- Thordain: requires another level-up after the previous skill
+
+RESISTANCES
+- Immunities
+  - None
+- Weaknesses
+  - Single-Target Fire
+  - Multi-Target Fire
+  - Bang Family
+  - Wind
+  - Electric
+  - Fire Breath
+  - Poison
+  - Paralysis
+  - Curse
+
+
+CopyCat Lv. 38/40 | Pool: 119–138
+EXP Growth: 1 (Fast)
+Growth Val: HP  11 · MP  20 · ATK   1 · DEF   2 · AGL  21 · INT   5
+100% Stats: HP 210 · MP 210 · ATK 120 · DEF 167 · AGL 138 · INT 200
+ 80% Stats: HP 168 · MP 168 · ATK  96 · DEF 133 · AGL 138 · INT 160
+
+Innate: Transform, Kamikaze, WhiteAir
+Natural:
+- Lv. 39: OddDance
+Unavailable:
+- Imitate: at ML: ATK 125/126
+
+Bard Boosts: Imitate — 2 / 1 visits (min. 101 ATK)
+
+RESISTANCES
+- Immunities
+  - Instant Death
+  - Paralysis
+- Weaknesses
+  - Single-Target Fire
+  - Multi-Target Fire
+  - Bang Family
+  - Wind
+  - Electric
+  - Ice
+  - MP Drain
+  - StopSpell
+  - DEF Down
+  - AGL Down
+  - MegaMagic
+  - Fire Breath
+  - Ice Breath
+  - DanceShut
+  - MouthShut
+  - CallHelp / YellHelp
+  - GigaSlash
+
+
+DeadNoble Lv. 46/50 | Pool: 119–138
+EXP Growth: 16 (Slow)
+Growth Val: HP  21 · MP   2 · ATK  26 · DEF  19 · AGL  15 · INT  13
+100% Stats: HP 340 · MP 240 · ATK 340 · DEF 280 · AGL 280 · INT 215
+ 80% Stats: HP 272 · MP 192 · ATK 272 · DEF 224 · AGL 280 · INT 172
+
+Innate: HealAll, FireSlash, Dodge
+Natural:
+- Lv. 47: Beat → Defeat (Lv. 48)
+- Lv. 47: HealUs → HealUsAll (Lv. 48*)
+- Lv. 47: TatsuCall → DiagoCall (Lv. 48) → SamsiCall (Lv. 49) → BazooCall (Lv. 50)
+* min MP 194 by Lv. 50; earliest Lv. 48
+
+Bard Boosts: HealUsAll — 1 / 0 visits (min. 194 MP)
+
+RESISTANCES
+- Immunities
+  - Instant Death
+  - Self-Sacrifice
+  - Paralysis
+- Weaknesses
+  - DEF Down
+  - AGL Down
+  - MegaMagic
+  - Fire Breath
+  - DanceShut
+  - MouthShut
+  - CallHelp / YellHelp
+  - GigaSlash
+
+
+Digster Lv. 46/50 | Pool: 119–138
+EXP Growth: 11 (Average)
+Growth Val: HP  24 · MP  10 · ATK  19 · DEF  26 · AGL   1 · INT  15
+100% Stats: HP 267 · MP 115 · ATK 197 · DEF 257 · AGL 110 · INT 185
+ 80% Stats: HP 213 · MP  92 · ATK 157 · DEF 205 · AGL  110 · INT 148
+
+Innate: Hustle, LifeDance, Branching
+Natural:
+- Lv. 47: StrongD
+- Lv. 47: SuckAll
+Unavailable:
+- Farewell: at ML: MP 167/188
+
+Bard Boosts: Farewell — 3 / 2 visits (min. 96 MP)
+
+RESISTANCES
+- Immunities
+  - Self-Sacrifice
+- Weaknesses
+  - Wind
+  - Electric
+  - MP Drain
+  - StopSpell
+  - DEF Down
+  - AGL Down
+  - MegaMagic
+  - Miss-a-Turn
+  - DanceShut
+  - MouthShut
+
+
+GoatHorn Lv. 33/35 | Pool: 119–138
+EXP Growth: 22 (Slow)
+Growth Val: HP  20 · MP  11 · ATK  17 · DEF  13 · AGL  11 · INT  20
+100% Stats: HP 150 · MP 190 · ATK 220 · DEF 150 · AGL 190 · INT 240
+ 80% Stats: HP 120 · MP 152 · ATK 176 · DEF 120 · AGL 190 · INT 192
+
+Innate: Defence, Curse, SickLick
+Natural:
+- Lv. 34: Bang → Boom (Lv. 35)
+- Lv. 34: Infernos → Infermore (Lv. 35)
+- Lv. 34: IceBolt → SnowStorm (Lv. 35)
+Unavailable:
+- Blizzard: requires another level-up after the previous skill
+- Explodet: requires another level-up after the previous skill
+- Infermost: requires another level-up after the previous skill
+
+RESISTANCES
+- Immunities
+  - Instant Death
+  - Self-Sacrifice
+- Weaknesses
+  - Accuracy Down
+  - Sleep
+  - MP Drain
+  - MegaMagic
+  - Fire Breath
+  - Ice Breath
+  - Poison
+  - Paralysis
+  - Curse
+
+
+GreatDrak Lv. 45/60 | Pool: 119–138
+EXP Growth: 23 (Slow)
+Growth Val: HP  21 · MP   5 · ATK  23 · DEF  14 · AGL  16 · INT  11
+100% Stats: HP 350 · MP 130 · ATK 240 · DEF 210 · AGL 170 · INT 210
+ 80% Stats: HP 280 · MP 104 · ATK 192 · DEF 168 · AGL 170 · INT 168
+
+Innate: Infermost, ChargeUP, Smashlime
+Natural:
+- Lv. 46: IceSlash
+- Lv. 46: FrigidAir → IceAir (Lv. 47) → IceStorm (Lv. 48) → WhiteAir (Lv. 49)
+- Lv. 46: SuckAll
+
+RESISTANCES
+- Immunities
+  - Multi-Target Fire
+  - Instant Death
+  - Self-Sacrifice
+  - Fire Breath
+  - Paralysis
+- Weaknesses
+  - MegaMagic
+
+
+GulpBeast Lv. 38/45 | Pool: 119–138
+EXP Growth: 13 (Average)
+Growth Val: HP  24 · MP   1 · ATK  26 · DEF  13 · AGL   7 · INT   1
+100% Stats: HP 340 · MP  90 · ATK 300 · DEF 185 · AGL 150 · INT  90
+ 80% Stats: HP 272 · MP  72 · ATK 240 · DEF 148 · AGL 150 · INT  72
+
+Innate: Blizzard, HighJump, ZombieCut
+Natural:
+- Lv. 39: Ramming
+- Lv. 39: Massacre
+- Lv. 39: WarCry
+
+RESISTANCES
+- Immunities
+  - None
+- Weaknesses
+  - Accuracy Down
+  - Sleep
+  - MP Drain
+  - StopSpell
+  - Confusion
+  - MegaMagic
+  - Fire Breath
+  - Ice Breath
+  - Poison
+  - Paralysis
+  - Curse
+
+
+MadDragon Lv. 33/35 | Pool: 119–138
+EXP Growth: 19 (Slow)
+Growth Val: HP  19 · MP   0 · ATK  21 · DEF   5 · AGL   8 · INT   0
+100% Stats: HP 200 · MP  24 · ATK 335 · DEF 130 · AGL 190 · INT  30
+ 80% Stats: HP 160 · MP  19 · ATK 268 · DEF 104 · AGL 190 · INT  24
+
+Innate: SuckAir, WhiteAir, MouthShut
+Natural:
+- Lv. 34: Massacre
+- Lv. 34: EvilSlash
+- Lv. 34: LureDance
+
+RESISTANCES
+- Immunities
+  - None
+- Weaknesses
+  - Wind
+  - Electric
+  - Ice
+  - Accuracy Down
+  - Instant Death
+  - MP Drain
+  - StopSpell
+  - Confusion
+  - MegaMagic
+  - Ice Breath
+  - Poison
+  - Paralysis
+  - Curse
+
+
+Metabble Lv. 38/40 | Pool: 119–138
+EXP Growth: 27 (Very Slow)
+Growth Val: HP   0 · MP  30 · ATK  14 · DEF  31 · AGL  31 · INT  15
+100% Stats: HP  23 · MP 490 · ATK 190 · DEF 670 · AGL 511 · INT 255
+ 80% Stats: HP  18 · MP 392 · ATK 152 · DEF 536 · AGL 511 · INT 204
+
+Innate: Bounce, Ramming, YellHelp
+Natural:
+- Lv. 39: Firebal → Firebane (Lv. 40)
+- Lv. 39: Bang → Boom (Lv. 40)
+- Lv. 39: Sacrifice
+Unavailable:
+- Explodet: requires another level-up after the previous skill
+- Firebolt: requires another level-up after the previous skill
+
+RESISTANCES
+- Immunities
+  - Single-Target Fire
+  - Multi-Target Fire
+  - Bang Family
+  - Wind
+  - Electric
+  - Ice
+  - Accuracy Down
+  - Sleep
+  - Instant Death
+  - MP Drain
+  - StopSpell
+  - Confusion
+  - DEF Down
+  - AGL Down
+  - Self-Sacrifice
+  - Fire Breath
+  - Ice Breath
+  - Poison
+  - Paralysis
+  - Curse
+  - CallHelp / YellHelp
+- Weaknesses
+  - Miss-a-Turn
+  - DanceShut
+  - MouthShut
+  - GigaSlash
+
+
+MetalDrak Lv. 43/45 | Pool: 119–138
+EXP Growth: 15 (Average)
+Growth Val: HP  18 · MP  13 · ATK  20 · DEF  23 · AGL   9 · INT  10
+100% Stats: HP 310 · MP 105 · ATK 240 · DEF 220 · AGL 250 · INT 130
+ 80% Stats: HP 248 · MP  84 · ATK 192 · DEF 176 · AGL 250 · INT 104
+
+Innate: Explodet, EvilSlash, IceSlash
+Natural:
+- Lv. 44: Massacre
+- Lv. 44: RockThrow
+- Lv. 44: SandStorm
+
+RESISTANCES
+- Immunities
+  - Self-Sacrifice
+  - Ice Breath
+- Weaknesses
+  - Wind
+  - Electric
+  - Accuracy Down
+  - Sleep
+  - MP Drain
+  - StopSpell
+  - Confusion
+  - DEF Down
+  - AGL Down
+  - MegaMagic
+  - Curse
+  - Miss-a-Turn
+  - DanceShut
+  - MouthShut
+  - CallHelp / YellHelp
+  - GigaSlash
+
+
+Roboster Lv. 38/40 | Pool: 119–138
+EXP Growth: 13 (Average)
+Growth Val: HP  12 · MP   5 · ATK  21 · DEF  22 · AGL  24 · INT  17
+100% Stats: HP 280 · MP 245 · ATK 340 · DEF 230 · AGL 360 · INT 210
+ 80% Stats: HP 224 · MP 196 · ATK 272 · DEF 184 · AGL 360 · INT 168
+
+Innate: HealUs → HealUsAll (Lv. 39), MultiCut, StormWind
+Natural:
+- Lv. 39: BiAttack → QuadHits (Lv. 40)
+- Lv. 39: SquallHit
+- Lv. 39: RainSlash
+
+RESISTANCES
+- Immunities
+  - Instant Death
+  - Self-Sacrifice
+- Weaknesses
+  - MP Drain
+  - StopSpell
+  - Confusion
+  - DEF Down
+  - AGL Down
+  - MegaMagic
+  - Curse
+  - Miss-a-Turn
+  - DanceShut
+  - MouthShut
+  - CallHelp / YellHelp
+  - GigaSlash
+
+
+Trumpeter Lv. 45/50 | Pool: 119–138
+EXP Growth: 14 (Average)
+Growth Val: HP  17 · MP   8 · ATK  21 · DEF  17 · AGL  14 · INT  13
+100% Stats: HP 190 · MP 150 · ATK 330 · DEF 210 · AGL 190 · INT 130
+ 80% Stats: HP 152 · MP 120 · ATK 264 · DEF 168 · AGL 190 · INT 104
+
+Innate: Blazemost, BoltSlash, DevilCut
+Natural:
+- Lv. 46: Berserker
+- Lv. 46: SandStorm
+- Lv. 46: WarCry
+
+RESISTANCES
+- Immunities
+  - AGL Down
+  - Miss-a-Turn
+  - DanceShut
+  - MouthShut
+  - CallHelp / YellHelp
+  - GigaSlash
+- Weaknesses
+  - Single-Target Fire
+  - Accuracy Down
+  - Sleep
+  - MP Drain
+  - StopSpell
+  - MegaMagic
+  - Fire Breath
+  - Poison
+  - Paralysis
+  - Curse
+
+
+Unicorn Lv. 45/50 | Pool: 119–138
+EXP Growth: 14 (Average)
+Growth Val: HP  19 · MP  21 · ATK  14 · DEF  13 · AGL  12 · INT  25
+100% Stats: HP 200 · MP 330 · ATK 200 · DEF 150 · AGL 290 · INT 255
+ 80% Stats: HP 160 · MP 264 · ATK 160 · DEF 120 · AGL 290 · INT 204
+
+Innate: SquallHit, LureDance, Guardian
+Natural:
+- Lv. 46: Heal → HealMore (Lv. 47) → HealAll (Lv. 48)
+- Lv. 46: Vivify → Revive (Lv. 47)
+- Lv. 46: Antidote
+
+RESISTANCES
+- Immunities
+  - DEF Down
+  - AGL Down
+  - Miss-a-Turn
+  - CallHelp / YellHelp
+- Weaknesses
+  - Single-Target Fire
+  - Multi-Target Fire
+  - Bang Family
+  - Wind
+  - Electric
+  - Ice
+  - Fire Breath
+  - Poison
+
+
+WhipBird Lv. 45/60 | Pool: 119–138
+EXP Growth: 15 (Average)
+Growth Val: HP  27 · MP  19 · ATK  12 · DEF  20 · AGL  23 · INT  23
+100% Stats: HP 480 · MP 200 · ATK 150 · DEF 250 · AGL 240 · INT 230
+ 80% Stats: HP 384 · MP 160 · ATK 120 · DEF 200 · AGL 240 · INT 184
+
+Innate: Farewell, QuadHits, SandStorm
+Natural:
+- Lv. 46: Ironize
+- Lv. 46: ThickFog
+- Lv. 46: TatsuCall → DiagoCall (Lv. 47) → SamsiCall (Lv. 48) → BazooCall (Lv. 49)
+
+RESISTANCES
+- Immunities
+  - None
+- Weaknesses
+  - MP Drain
+  - StopSpell
+  - DEF Down
+  - AGL Down
+  - MegaMagic
+  - Poison
+  - Curse
+
+
+ZapBird Lv. 45/50 | Pool: 119–138
+EXP Growth: 7 (Fast)
+Growth Val: HP  20 · MP   7 · ATK  19 · DEF  17 · AGL  22 · INT  12
+100% Stats: HP 260 · MP 120 · ATK 210 · DEF 200 · AGL 240 · INT 255
+ 80% Stats: HP 208 · MP  96 · ATK 168 · DEF 160 · AGL 240 · INT 204
+
+Innate: Massacre, VacuSlash, Vacuum
+Natural:
+- Lv. 46: BoltSlash
+- Lv. 46: Lightning
+Unavailable:
+- Hellblast: at ML: MP 150/184
+
+Bard Boosts: Hellblast — 3 / 2 visits (min. 114 MP)
+
+RESISTANCES
+- Immunities
+  - Wind
+  - Electric
+- Weaknesses
+  - Accuracy Down
+  - Sleep
+  - StopSpell
+  - DEF Down
+  - AGL Down
+  - MegaMagic
+  - Poison
+  - Curse
+
+
+==========================================================================
+~4.1.8 POOL 139+
+==========================================================================
+
+Balzak Lv. 33/35 | Pool: 139+
+EXP Growth: 13 (Average)
+Growth Val: HP  21 · MP  11 · ATK  23 · DEF  21 · AGL  18 · INT  19
+100% Stats: HP 380 · MP 190 · ATK 240 · DEF 340 · AGL 300 · INT 210
+ 80% Stats: HP 304 · MP 152 · ATK 192 · DEF 272 · AGL 300 · INT 168
+
+Innate: Thordain, HealUs → HealUsAll (Lv. 35*), ThickFog
+* min MP 185 by Lv. 35; earliest Lv. 35
+Natural:
+- Lv. 34: Bang → Boom (Lv. 35)
+- Lv. 34: MultiCut
+Unavailable:
+- Explodet: requires another level-up after the previous skill
+
+Bard Boosts: HealUsAll — 2 / 0 visits (min. 185 MP)
+
+RESISTANCES
+- Immunities
+  - None
+- Weaknesses
+  - Single-Target Fire
+  - Multi-Target Fire
+  - Bang Family
+  - Wind
+  - Electric
+  - Fire Breath
+  - Poison
+  - Paralysis
+  - Curse
+
+
+BombCrag Lv. 48/50 | Pool: 139+
+EXP Growth: 14 (Average)
+Growth Val: HP  15 · MP  11 · ATK  17 · DEF  20 · AGL   0 · INT  13
+100% Stats: HP 290 · MP 200 · ATK 180 · DEF 260 · AGL  20 · INT 150
+ 80% Stats: HP 232 · MP 160 · ATK 144 · DEF 208 · AGL  20 · INT 120
+
+Innate: RainSlash, Imitate, BeDragon
+Natural:
+- Lv. 49: Sacrifice
+- Lv. 49: Meditate*
+* min INT 140 by Lv. 50; earliest Lv. 49
+Unavailable:
+- Farewell: at ML: INT 166/176
+
+RESISTANCES
+- Immunities
+  - Instant Death
+  - Self-Sacrifice
+- Weaknesses
+  - Bang Family
+  - Wind
+  - Electric
+  - Accuracy Down
+  - MegaMagic
+  - Miss-a-Turn
+  - DanceShut
+  - MouthShut
+
+
+ChopClown Lv. 48/50 | Pool: 139+
+EXP Growth: 22 (Slow)
+Growth Val: HP  17 · MP  12 · ATK  20 · DEF  11 · AGL  20 · INT  15
+100% Stats: HP 310 · MP 300 · ATK 300 · DEF 200 · AGL 260 · INT 255
+ 80% Stats: HP 248 · MP 240 · ATK 240 · DEF 160 · AGL 260 · INT 204
+
+Innate: Sacrifice, Focus, Meditate
+Natural:
+- Lv. 49: TwinHits
+- Lv. 49: VacuSlash
+- Lv. 49: SquallHit
+
+RESISTANCES
+- Immunities
+  - Ice
+  - Instant Death
+  - Self-Sacrifice
+- Weaknesses
+  - Sleep
+  - Confusion
+  - MegaMagic
+  - Fire Breath
+  - Ice Breath
+  - Poison
+  - Paralysis
+  - Curse
+  - Miss-a-Turn
+  - DanceShut
+  - MouthShut
+  - CallHelp / YellHelp
+  - GigaSlash
+
+
+DeadNoble Lv. 48/50 | Pool: 139+
+EXP Growth: 16 (Slow)
+Growth Val: HP  21 · MP   2 · ATK  26 · DEF  19 · AGL  15 · INT  13
+100% Stats: HP 340 · MP 350 · ATK 350 · DEF 190 · AGL 290 · INT 230
+ 80% Stats: HP 272 · MP 280 · ATK 280 · DEF 152 · AGL 290 · INT 184
+
+Innate: MegaMagic, SideStep, StrongD
+Natural:
+- Lv. 49: Beat → Defeat (Lv. 50)
+- Lv. 49: HealUs → HealUsAll (Lv. 50)
+- Lv. 49: TatsuCall → DiagoCall (Lv. 50)
+Unavailable:
+- SamsiCall: requires one additional level-up after the previous skill
+- BazooCall: requires two additional level-ups after the previous skill
+
+RESISTANCES
+- Immunities
+  - Instant Death
+  - Self-Sacrifice
+  - Paralysis
+- Weaknesses
+  - DEF Down
+  - AGL Down
+  - MegaMagic
+  - Fire Breath
+  - DanceShut
+  - MouthShut
+  - CallHelp / YellHelp
+  - GigaSlash
+
+
+GateGuard Lv. 48/50 | Pool: 139+
+EXP Growth: 23 (Slow)
+Growth Val: HP  18 · MP  12 · ATK  18 · DEF  14 · AGL  10 · INT  14
+100% Stats: HP 340 · MP 300 · ATK 330 · DEF 210 · AGL 150 · INT 210
+ 80% Stats: HP 272 · MP 240 · ATK 264 · DEF 168 · AGL 150 · INT 168
+
+Innate: WhiteAir, Imitate, Guardian
+Natural:
+- Lv. 49: Blaze → Blazemore (Lv. 50)
+- Lv. 49: CleanCut
+- Lv. 49: ThickFog
+Unavailable:
+- Blazemost: requires another level-up after the previous skill
+
+RESISTANCES
+- Immunities
+  - Wind
+  - Electric
+  - Instant Death
+  - Self-Sacrifice
+- Weaknesses
+  - MP Drain
+  - StopSpell
+  - Confusion
+  - DEF Down
+  - AGL Down
+  - MegaMagic
+  - Fire Breath
+  - Ice Breath
+  - Poison
+  - Paralysis
+  - Curse
+
+
+GreatDrak Lv. 50/60 | Pool: 139+
+EXP Growth: 23 (Slow)
+Growth Val: HP  21 · MP   5 · ATK  23 · DEF  14 · AGL  16 · INT  11
+100% Stats: HP 370 · MP 150 · ATK 250 · DEF 220 · AGL 190 · INT 230
+ 80% Stats: HP 296 · MP 120 · ATK 200 · DEF 176 · AGL 190 · INT 184
+
+Innate: TwinHits, MultiCut, SickLick
+Natural:
+- Lv. 51: IceSlash
+- Lv. 51: FrigidAir → IceAir (Lv. 52) → IceStorm (Lv. 53) → WhiteAir (Lv. 54)
+- Lv. 51: SuckAll
+
+RESISTANCES
+- Immunities
+  - Multi-Target Fire
+  - Instant Death
+  - Self-Sacrifice
+  - Fire Breath
+  - Paralysis
+- Weaknesses
+  - MegaMagic
+
+
+HornBeet Lv. 48/50 | Pool: 139+
+EXP Growth: 7 (Fast)
+Growth Val: HP  21 · MP  19 · ATK  23 · DEF  20 · AGL  12 · INT  14
+100% Stats: HP 380 · MP 190 · ATK 240 · DEF 250 · AGL 300 · INT 200
+ 80% Stats: HP 304 · MP 152 · ATK 192 · DEF 200 · AGL 300 · INT 160
+
+Innate: PoisonHit, SandStorm, Meditate
+Natural:
+- Lv. 49: BoltSlash
+- Lv. 49: DevilCut
+- Lv. 49: RockThrow
+
+RESISTANCES
+- Immunities
+  - Paralysis
+- Weaknesses
+  - Wind
+  - Electric
+  - Accuracy Down
+  - MP Drain
+  - StopSpell
+  - DEF Down
+  - AGL Down
+  - MegaMagic
+  - Miss-a-Turn
+  - DanceShut
+  - MouthShut
+
+
+MetalDrak Lv. 43/45 | Pool: 139+
+EXP Growth: 15 (Average)
+Growth Val: HP  18 · MP  13 · ATK  20 · DEF  23 · AGL   9 · INT  10
+100% Stats: HP 330 · MP 120 · ATK 260 · DEF 240 · AGL 250 · INT 160
+ 80% Stats: HP 264 · MP  96 · ATK 208 · DEF 192 · AGL 250 · INT 128
+
+Innate: Chance, PaniDance, BigTrip
+Natural:
+- Lv. 44: Massacre
+- Lv. 44: RockThrow
+- Lv. 44: SandStorm
+
+RESISTANCES
+- Immunities
+  - Self-Sacrifice
+  - Ice Breath
+- Weaknesses
+  - Wind
+  - Electric
+  - Accuracy Down
+  - Sleep
+  - MP Drain
+  - StopSpell
+  - Confusion
+  - DEF Down
+  - AGL Down
+  - MegaMagic
+  - Curse
+  - Miss-a-Turn
+  - DanceShut
+  - MouthShut
+  - CallHelp / YellHelp
+  - GigaSlash
+
+
+MetalKing Lv. 50/60 | Pool: 139+
+EXP Growth: 29 (Very Slow)
+Growth Val: HP   0 · MP  31 · ATK  15 · DEF  31 · AGL  31 · INT  18
+100% Stats: HP  25 · MP 700 · ATK 290 · DEF 700 · AGL 511 · INT 255
+ 80% Stats: HP  20 · MP 560 · ATK 232 · DEF 560 · AGL 511 · INT 204
+
+Innate: NapAttack, Guardian, LifeDance
+Natural:
+- Lv. 51: Bolt → Zap (Lv. 52) → Thordain (Lv. 53)
+- Lv. 51: Ironize
+Unavailable:
+- Hellblast: at ML: HP 31/184
+
+Bard Boosts: Hellblast — 8 / 8 visits
+
+RESISTANCES
+- Immunities
+  - Single-Target Fire
+  - Multi-Target Fire
+  - Bang Family
+  - Wind
+  - Electric
+  - Ice
+  - Accuracy Down
+  - Sleep
+  - Instant Death
+  - MP Drain
+  - StopSpell
+  - Confusion
+  - DEF Down
+  - AGL Down
+  - Self-Sacrifice
+  - Fire Breath
+  - Ice Breath
+  - Poison
+  - Paralysis
+  - Curse
+  - CallHelp / YellHelp
+- Weaknesses
+  - Miss-a-Turn
+  - DanceShut
+  - MouthShut
+
+
+Orochi Lv. 50/60 | Pool: 139+
+EXP Growth: 22 (Slow)
+Growth Val: HP  24 · MP  13 · ATK  24 · DEF  21 · AGL  11 · INT   8
+100% Stats: HP 360 · MP 150 · ATK 360 · DEF 350 · AGL 200 · INT 180
+ 80% Stats: HP 288 · MP 120 · ATK 288 · DEF 280 · AGL 200 · INT 144
+
+Innate: Defeat, LureDance, Hustle
+Natural:
+- Lv. 51: FireSlash
+- Lv. 51: BiAttack → QuadHits (Lv. 52)
+- Lv. 51: FireAir → BlazeAir (Lv. 52) → Scorching (Lv. 53) → WhiteFire (Lv. 54)
+
+RESISTANCES
+- Immunities
+  - Confusion
+  - Self-Sacrifice
+  - Fire Breath
+- Weaknesses
+  - MegaMagic
+
+
+Roboster Lv. 38/40 | Pool: 139+
+EXP Growth: 13 (Average)
+Growth Val: HP  12 · MP   5 · ATK  21 · DEF  22 · AGL  24 · INT  17
+100% Stats: HP 300 · MP 260 · ATK 350 · DEF 240 · AGL 380 · INT 250
+ 80% Stats: HP 240 · MP 208 · ATK 280 · DEF 192 · AGL 380 · INT 200
+
+Innate: HealMore → HealAll (Lv. 39), Focus, SquallHit
+Natural:
+- Lv. 39: BiAttack → QuadHits (Lv. 40)
+- Lv. 39: RainSlash
+
+RESISTANCES
+- Immunities
+  - Instant Death
+  - Self-Sacrifice
+- Weaknesses
+  - MP Drain
+  - StopSpell
+  - Confusion
+  - DEF Down
+  - AGL Down
+  - MegaMagic
+  - Curse
+  - Miss-a-Turn
+  - DanceShut
+  - MouthShut
+  - CallHelp / YellHelp
+  - GigaSlash
+
+
+Servant Lv. 50/80 | Pool: 139+
+EXP Growth: 20 (Slow)
+Growth Val: HP  23 · MP  21 · ATK  25 · DEF  18 · AGL  15 · INT  20
+100% Stats: HP 240 · MP 340 · ATK 210 · DEF 320 · AGL 290 · INT 250
+ 80% Stats: HP 192 · MP 272 · ATK 168 · DEF 256 · AGL 290 · INT 200
+
+Innate: WhiteFire, Curse, StormWind
+Natural:
+- Lv. 51: Blaze → Blazemore (Lv. 52) → Blazemost (Lv. 53)
+- Lv. 51: IceBolt → SnowStorm (Lv. 52) → Blizzard (Lv. 53)
+- Lv. 51: Focus
+
+RESISTANCES
+- Immunities
+  - Bang Family
+  - Instant Death
+  - Confusion
+  - Self-Sacrifice
+  - Poison
+  - Paralysis
+  - Curse
+- Weaknesses
+  - None
+
+
+Snapper Lv. 50/60 | Pool: 139+
+EXP Growth: 11 (Average)
+Growth Val: HP  17 · MP  14 · ATK  20 · DEF  13 · AGL  10 · INT  16
+100% Stats: HP 250 · MP 210 · ATK 250 · DEF 160 · AGL 160 · INT 200
+ 80% Stats: HP 200 · MP 168 · ATK 200 · DEF 128 · AGL 160 · INT 160
+
+Innate: HighJump, MultiCut, SickLick
+Natural:
+- Lv. 51: StopSpell
+- Lv. 51: CallHelp → YellHelp (Lv. 52)
+- Lv. 51: RainSlash
+
+RESISTANCES
+- Immunities
+  - MP Drain
+  - StopSpell
+  - Self-Sacrifice
+  - Miss-a-Turn
+  - DanceShut
+  - MouthShut
+- Weaknesses
+  - Accuracy Down
+  - Sleep
+  - DEF Down
+  - AGL Down
+  - MegaMagic
+  - Fire Breath
+  - Ice Breath
+  - Poison
+  - Paralysis
+  - Curse
+  - CallHelp / YellHelp
+  - GigaSlash
+
+
+StoneMan Lv. 48/50 | Pool: 139+
+EXP Growth: 15 (Average)
+Growth Val: HP  24 · MP  10 · ATK  23 · DEF  24 · AGL   1 · INT  14
+100% Stats: HP 360 · MP 160 · ATK 240 · DEF 360 · AGL 100 · INT 200
+ 80% Stats: HP 288 · MP 128 · ATK 192 · DEF 288 · AGL  100 · INT 160
+
+Innate: SuckAir, WhiteAir, EerieLite
+Natural:
+- Lv. 49: Cover → Guardian (Lv. 50)
+- Lv. 49: SuckAll
+- Lv. 49: Meditate
+
+RESISTANCES
+- Immunities
+  - Ice
+  - Instant Death
+  - Self-Sacrifice
+  - Ice Breath
+- Weaknesses
+  - Electric
+  - MP Drain
+  - Confusion
+  - DEF Down
+  - AGL Down
+  - MegaMagic
+  - Poison
+
+
+Trumpeter Lv. 48/50 | Pool: 139+
+EXP Growth: 14 (Average)
+Growth Val: HP  17 · MP   8 · ATK  21 · DEF  17 · AGL  14 · INT  13
+100% Stats: HP 220 · MP 170 · ATK 250 · DEF 220 · AGL 210 · INT 150
+ 80% Stats: HP 176 · MP 136 · ATK 200 · DEF 176 · AGL 210 · INT 120
+
+Innate: Explodet, WarCry, DanceShut
+Natural:
+- Lv. 49: Berserker
+- Lv. 49: SandStorm
+
+RESISTANCES
+- Immunities
+  - AGL Down
+  - Miss-a-Turn
+  - DanceShut
+  - MouthShut
+  - CallHelp / YellHelp
+  - GigaSlash
+- Weaknesses
+  - Single-Target Fire
+  - Accuracy Down
+  - Sleep
+  - MP Drain
+  - StopSpell
+  - MegaMagic
+  - Fire Breath
+  - Poison
+  - Paralysis
+  - Curse
+
+
+WhipBird Lv. 50/60 | Pool: 139+
+EXP Growth: 15 (Average)
+Growth Val: HP  27 · MP  19 · ATK  12 · DEF  20 · AGL  23 · INT  23
+100% Stats: HP 500 · MP 200 · ATK 180 · DEF 260 · AGL 250 · INT 255
+ 80% Stats: HP 400 · MP 160 · ATK 144 · DEF 208 · AGL 250 · INT 204
+
+Innate: EvilSlash, BazooCall, Hustle
+Natural:
+- Lv. 51: Ironize
+- Lv. 51: ThickFog
+
+RESISTANCES
+- Immunities
+  - None
+- Weaknesses
+  - MP Drain
+  - StopSpell
+  - DEF Down
+  - AGL Down
+  - MegaMagic
+  - Poison
+  - Curse
+
+
+==========================================================================
+                        ~5. ACKNOWLEDGEMENTS AND SOURCES                        
+==========================================================================
+
+SPECIAL ACKNOWLEDGEMENT
+
+I owe special thanks to Jimeous. His Foreign Trainer Monsters Guide (GBC) has been an invaluable starting point for the Foreign Master information collected here, and his Skills Guide (GBC) has been an important reference for the monster skill data in Section 4 and the skill charts in the appendices. Originally published in 2000, both guides remain useful resources for players more than a quarter-century later. I've personally used his guides many times over the years. I appreciate the work he put into preserving and sharing this information, and I'm grateful that his guides continue to help players discover more about this game.
+
+REFERENCES
+
+Jimeous — Foreign Trainer Monsters Guide (GBC)
+https://gamefaqs.gamespot.com/gbc/197155-dragon-warrior-monsters/faqs/8152
+
+Jimeous — Skills Guide (GBC)
+https://gamefaqs.gamespot.com/gbc/197155-dragon-warrior-monsters/faqs/8160
+
+AJackson — Strategy Guide (GBC)
+https://gamefaqs.gamespot.com/gbc/197155-dragon-warrior-monsters/faqs/6849
+
+LestTheseTitans — "How To Spawn Foreign Masters" (GameFAQs discussion)
+https://gamefaqs.gamespot.com/boards/197155-dragon-warrior-monsters/77938059
+
+RSlickback — "Foreign Tamers" section, Dragon Warrior Monsters Guide and Walkthrough (GameFAQs)
+https://gamefaqs.gamespot.com/gbc/197155-dragon-warrior-monsters/faqs/80057/foreign-tamers
+
+The calculations, organization, analysis, and presentation in this compendium are my own work. I have listed the guides and resources I consulted so their authors receive credit for their contributions.
+
+
+==========================================================================
+                         ~6. COPYRIGHT AND DISTRIBUTION                         
+==========================================================================
+
+Copyright (C) 2026 misc_cpu.
+
+Dragon Warrior Monsters and its related game content belong to their respective rights holders. This is an independently produced, unofficial reference. It is not affiliated with or endorsed by the game's publisher or developers.
+
+You are welcome to share this document for noncommercial purposes, provided you keep it intact and preserve the author and source acknowledgements. Please do not sell it or include it in a commercial product without my permission.
+
+
+==========================================================================
+                                  ~7. CONTACT                                   
+==========================================================================
+
+X: @misccpu
+Discord: misc_cpu
+Or message me here on GameFAQs!
+
+If you spot an error, have a question, or know something about Foreign Masters that would help improve this compendium, please feel free to get in touch. Corrections and additional information are always welcome.
+
+A Quick Note: This guide is completely free to use, and I wrote it simply because I still truly love this game, even after almost 27 years. If I saved you some time and you ever want to buy me a coffee, there's a donation button up at the top of the page. Either way, thank you, happy gaming!
+
+
+==========================================================================
+             ~8. APPENDIX A: SKILL REQUIREMENTS AND UPGRADES CHART              
+==========================================================================
+
+LEGEND
+––––––
+Lv        : Minimum monster level required
+HP – INT  : Minimum stat threshold(s) required
+–         : No minimum requirement for that stat
+→         : Upgrade path from a lower-tier skill to a higher-tier skill
+
++–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
+      | Skill         | Lv |  HP |  MP | ATK | DEF | AGL | INT |
+      +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
+      | Ahhh          | 10 |   – |   – |  60 |   – |  60 |   – |
+      | Antidote      |  5 |   – |  21 |   – |   – |   – |  20 |
+      +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
+      | Bang          |  4 |   – |  13 |   – |   – |   – |  26 |
+      | → Boom        | 14 |   – |  50 |   – |   – |   – |  68 |
+      | → Explodet    | 29 |   – | 120 |   – |   – |   – | 158 |
+      +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
+      | Barrier       | 18 |   – |  76 |   – |   – |   – |  70 |
+      | BeastCut      | 12 |  62 |   – |  68 |   – |  72 |   – |
+      +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
+      | Beat          | 16 |   – |  58 |   – |   – |   – |  76 |
+      | → Defeat      | 24 |   – |  80 |   – |   – |   – |  98 |
+      +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
+      | BeDragon      | 28 |   – | 124 |   – |   – |   – | 160 |
+      | Berserker     | 14 |  98 |   – |  84 |  84 |   – |   – |
+      +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
+      | BiAttack      | 19 |  88 |   – |  98 |   – | 112 |   – |
+      | → QuadHits    | 24 | 124 |   – | 112 |   – | 136 |   – |
+      +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
+      | BigBang       | 36 | 196 | 196 |   – |   – |   – | 208 |
+      | BirdBlow      | 12 |  62 |   – |  68 |   – |  72 |   – |
+      | BladeD        | 14 |  98 |   – |  84 |  84 |  84 |   – |
+      +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
+      | Blaze         |  1 |   – |   7 |   – |   – |   – |  20 |
+      | → Blazemore   | 13 |   – |  46 |   – |   – |   – |  64 |
+      | → Blazemost   | 28 |   – | 112 |   – |   – |   – | 146 |
+      +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
+      | Bolt          |  6 |   – |  20 |   – |   – |   – |  35 |
+      | → Zap         | 15 |   – |  54 |   – |   – |   – |  72 |
+      | → Thordain    | 30 |   – | 128 |   – |   – |   – | 174 |
+      +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
+      | BoltSlash     | 11 |  77 |  34 |  66 |   – |   – |  42 |
+      | Bounce        | 20 |   – |  84 |   – |   – |   – |  78 |
+      | Branching     | 12 |  62 |   – |  68 |   – |  72 |   – |
+      +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
+      | Skill         | Lv |  HP |  MP | ATK | DEF | AGL | INT |
+      +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
+      | CallHelp      | 17 |  84 |  42 |   – |   – |  68 |  54 |
+      | → YellHelp    | 23 | 128 |  64 |   – |   – |  82 |  74 |
+      +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
+      | Chance        | 40 |   – | 224 |   – |   – |   – | 236 |
+      | ChargeUP      | 14 |  98 |   – |   – |  84 |   – |   – |
+      | CleanCut      | 12 |  62 |   – |  68 |   – |  72 |   – |
+      +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
+      | Cover         |  5 |  35 |   – |   – |  30 |  30 |   – |
+      | → Guardian    | 12 |  84 |   – |   – |  72 |  72 |   – |
+      +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
+      | Curse         | 15 |   – |  65 |   – |   – |  82 |  82 |
+      | CurseOff      |  7 |   – |  27 |   – |   – |   – |  24 |
+      | DanceShut     | 16 | 100 |   – |   – |   – | 120 |   – |
+      | DeChaos       |  6 |   – |  24 |   – |   – |   – |  22 |
+      | DeMagic       | 20 |   – | 100 |   – |   – |   – | 140 |
+      | DevilCut      | 12 |  64 |   – |  58 |   – |  62 |  48 |
+      | Dodge         | 18 | 126 |   – | 108 | 108 | 108 |   – |
+      | DrakSlash     | 12 |  68 |   – |  72 |   – |  62 |   – |
+      | EerieLite     | 14 |   – |  65 |   – |   – |  84 |  84 |
+      | EvilSlash     | 15 | 106 |   – |  90 |   – |   – |   – |
+      | Farewell      | 32 |   – | 188 |   – |   – |   – | 176 |
+      +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
+      | FireAir       |  3 |  21 |   – |   – |   – |   – |   – |
+      | → BlazeAir    | 10 |  70 |   – |   – |   – |   – |   – |
+      | → Scorching   | 20 | 140 |   – |   – |   – |   – |   – |
+      | → WhiteFire   | 30 | 210 |   – |   – |   – |   – |   – |
+      +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
+      | Firebal       |  3 |   – |  11 |   – |   – |   – |  23 |
+      | → Firebane    | 10 |   – |  34 |   – |   – |   – |  52 |
+      | → Firebolt    | 26 |   – |  96 |   – |   – |   – | 122 |
+      +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
+      | FireSlash     | 11 |  77 |  34 |  66 |   – |   – |  42 |
+      | Focus         | 18 | 126 |   – |   – | 108 | 108 | 108 |
+      +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
+      | Skill         | Lv |  HP |  MP | ATK | DEF | AGL | INT |
+      +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
+      | FrigidAir     |  3 |  21 |   – |   – |   – |   – |   – |
+      | → IceAir      | 10 |  70 |   – |   – |   – |   – |   – |
+      | → IceStorm    | 20 | 140 |   – |   – |   – |   – |   – |
+      | → WhiteAir    | 30 | 210 |   – |   – |   – |   – |   – |
+      +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
+      | GigaSlash     | 33 | 231 | 164 | 198 |   – | 198 | 198 |
+      +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
+      | Heal          |  1 |   – |   7 |   – |   – |   – |   6 |
+      | → HealMore    | 10 |   – |  52 |   – |   – |   – |  48 |
+      | → HealAll     | 16 |   – |  82 |   – |   – |   – |  80 |
+      +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
+      | HealUs        | 20 |   – | 140 |   – |   – |   – | 120 |
+      | → HealUsAll   | 28 |   – | 196 |   – |   – |   – | 160 |
+      +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
+      | Hellblast     | 34 | 184 | 184 |   – |   – |   – | 196 |
+      | HighJump      | 20 | 140 |   – | 120 |   – | 120 |   – |
+      | Hustle        | 18 | 114 |   – |   – |   – | 130 |  96 |
+      +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
+      | IceBolt       |  5 |   – |  16 |   – |   – |   – |  30 |
+      | → SnowStorm   | 12 |   – |  42 |   – |   – |   – |  60 |
+      | → Blizzard    | 25 |   – |  88 |   – |   – |   – | 110 |
+      +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
+      | IceSlash      | 11 |  77 |  34 |  66 |   – |  60 |  42 |
+      | Imitate       | 21 | 147 | 147 | 126 | 126 | 126 | 126 |
+      +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
+      | Infernos      |  2 |   – |  10 |   – |   – |   – |  21 |
+      | → Infermore   | 11 |   – |  38 |   – |   – |   – |  56 |
+      | → Infermost   | 27 |   – | 104 |   – |   – |   – | 134 |
+      +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
+      | Ironize       | 15 |   – |  62 |   – |   – |   – |  58 |
+      | K.O.Dance     | 20 | 140 |  72 |   – |   – | 120 | 120 |
+      | Kamikaze      | 18 | 126 |   – | 108 | 108 |   – |   – |
+      +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
+      | Skill         | Lv |  HP |  MP | ATK | DEF | AGL | INT |
+      +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
+      | LegSweep      |  6 |  32 |   – |  31 |   – |  48 |   – |
+      | → BigTrip     | 12 |  66 |   – |  63 |   – |  48 |   – |
+      +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
+      | LifeDance     | 30 | 210 |   – |   – |   – | 180 | 180 |
+      | LifeSong      | 27 | 198 |  94 |   – |   – | 145 | 162 |
+      | Lightning     | 10 |  65 |   – |  90 |   – |  52 |   – |
+      | LureDance     | 14 |  84 |   – |   – |   – |  98 |   – |
+      +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
+      | LushLicks     |  7 |  55 |   – |   – |   – |  67 |   – |
+      | → SickLick    | 13 |  81 |   – |   – |   – |  94 |   – |
+      +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
+      | MagicBack     | 16 |   – |  68 |   – |   – |   – |  62 |
+      | MagicWall     | 19 |   – |  80 |   – |   – |   – |  74 |
+      | MapMagic      | 10 |   – |  40 |   – |   – |   – |  34 |
+      | Massacre      | 12 |  84 |   – |  72 |   – |  72 |   – |
+      | Meditate      | 26 | 182 |   – |   – | 156 |   – | 156 |
+      | MegaMagic     | 38 |   – | 210 |   – |   – |   – | 224 |
+      | MetalCut      | 12 |  68 |   – |  72 |   – |  62 |   – |
+      | MouthShut     | 17 | 120 |   – | 100 |   – | 140 |   – |
+      | MultiCut      | 28 | 154 | 140 | 168 |   – | 168 | 148 |
+      | NapAttack     |  7 |  49 |   – |  42 |   – |   – |  42 |
+      | NumbOff       |  8 |   – |  30 |   – |   – |   – |  26 |
+      +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
+      | OddDance      | 10 |  54 |  27 |   – |   – |  63 |  49 |
+      | → RobDance    | 12 |  68 |  39 |   – |   – |  85 |  56 |
+      +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
+      | PalsyAir      | 16 | 112 |   – |   – |   – |   – |  96 |
+      | PanicAll      | 12 |   – |  56 |   – |   – |   – |  49 |
+      | PaniDance     | 13 |  74 |   – |   – |   – |  78 |  78 |
+      | Paralyze      |  9 |  63 |   – |  54 |   – |   – |  54 |
+      +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
+      | PoisonGas     |  9 |  63 |   – |   – |   – |   – |  54 |
+      | → PoisonAir   | 14 |  98 |   – |   – |   – |   – |  84 |
+      +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
+      | PoisonHit     |  5 |  35 |   – |  30 |   – |   – |  30 |
+      | PsycheUp      | 12 |  72 |   – |  82 |  68 |   – |   – |
+      | Radiant       | 12 |   – |  42 |   – |   – |  72 |  72 |
+      | RainSlash     | 15 |  92 |   – |  90 |   – |  96 |   – |
+      | Ramming       | 12 |  70 |   – |   – |   – |  70 |   – |
+      +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
+      | Skill         | Lv |  HP |  MP | ATK | DEF | AGL | INT |
+      +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
+      | RobMagic      |  7 |   – |  32 |   – |   – |   – |  28 |
+      | → TakeMagic   | 13 |   – |  58 |   – |   – |   – |  52 |
+      +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
+      | RockThrow     | 16 | 124 |   – | 102 |   – |   – |   – |
+      | Sacrifice     |  1 |   – |   7 |   – |   – |   – |   6 |
+      | SandStorm     | 10 |  70 |   – |   – |   – |  70 |   – |
+      +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
+      | Sap           |  4 |   – |  18 |   – |   – |   – |  15 |
+      | → Defence     |  8 |   – |  36 |   – |   – |   – |  32 |
+      +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
+      | Sheldodge     |  5 |   – |  21 |   – |   – |   – |  20 |
+      | SideStep      |  9 |  63 |   – |   – |   – |  54 |   – |
+      +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
+      | Sleep         |  4 |   – |  24 |   – |   – |   – |  16 |
+      | → SleepAll    | 11 |   – |  52 |   – |   – |   – |  46 |
+      +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
+      | SleepAir      | 10 |  70 |   – |   – |   – |   – |  60 |
+      | Slow          |  3 |   – |  16 |   – |   – |   – |  14 |
+      | → SlowAll     |  7 |   – |  32 |   – |   – |   – |  28 |
+      +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
+      | Smashlime     | 12 |  62 |   – |  68 |   – |  72 |   – |
+      +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
+      | Speed         |  1 |   – |  10 |   – |   – |   – |   – |
+      | → SpeedUp     |  5 |   – |  24 |   – |   – |   – |  20 |
+      +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
+      | SquallHit     | 12 |  72 |   – |  68 |   – |  82 |   – |
+      | StepGuard     | 10 |   – |  40 |   – |   – |   – |  34 |
+      | StopSpell     |  9 |   – |  44 |   – |   – |   – |  38 |
+      | StrongD       | 14 |  98 |   – |   – |  84 |   – |   – |
+      | SuckAir       | 17 | 119 |   – |   – | 102 |   – |   – |
+      | SuckAll       | 13 |  91 |   – |   – |  78 |   – |   – |
+      | Surge         | 23 |   – | 130 |   – |   – |   – | 170 |
+      | Surround      | 10 |   – |  47 |   – |   – |   – |  41 |
+      +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
+      | TailWind      | 11 |  75 |   – |   – |  84 |  70 |   – |
+      | → StormWind   | 19 | 140 |   – |   – | 126 | 140 |   – |
+      +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
+      | Skill         | Lv |  HP |  MP | ATK | DEF | AGL | INT |
+      +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
+      | TatsuCall     | 20 |   – |  70 |   – |   – |   – |  90 |
+      | → DiagoCall   | 25 |   – | 100 |   – |   – |   – | 120 |
+      | → SamsiCall   | 30 |   – | 130 |   – |   – |   – | 150 |
+      | → BazooCall   | 35 |   – | 160 |   – |   – |   – | 180 |
+      +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
+      | ThickFog      | 22 | 120 |   – |  60 |   – |   – | 160 |
+      | Transform     | 21 |   – |  92 |   – |   – |   – |  88 |
+      | TwinHits      | 17 |   – |  72 |   – |   – |   – |  66 |
+      | TwinSlash     |  8 |  80 |   – |  80 |   – |   – |   – |
+      | UltraDown     | 21 |   – | 110 |   – |   – |   – | 150 |
+      +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
+      | Upper         |  2 |   – |  14 |   – |   – |   – |  12 |
+      | → Increase    |  6 |   – |  27 |   – |   – |   – |  12 |
+      +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
+      | VacuSlash     | 11 |  77 |  34 |  66 |   – |   – |  42 |
+      | Vacuum        | 19 | 112 |   – | 114 |   – | 132 |   – |
+      +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
+      | Vivify        | 14 |   – |  63 |   – |   – |   – |  54 |
+      | → Revive      | 27 |   – | 174 |   – |   – |   – | 152 |
+      +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
+      | WarCry        | 14 | 120 |   – |   – |   – |   – |   – |
+      | Whistle       |  4 |   – |  28 |   – |   – |   – |  24 |
+      | WindBeast     | 13 |  74 |   – |  60 |   – |  84 |   – |
+      | ZombieCut     | 12 |  64 |   – |  58 |   – |  62 |  48 |
+      +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
+
+
+==========================================================================
+                     ~9. APPENDIX B: SKILL COMBINATIONS CHART                    
+==========================================================================
+
+LEGEND
+––––––
+Lv        : Minimum monster level required
+HP – INT  : Minimum stat threshold(s) required
+–         : No minimum requirement for that stat
+Combo     : Available skill combination
+
+        +––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
+        | Skill      | Lv |  HP |  MP | ATK | DEF | AGL | INT |
+        +––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
+        | BigBang    | 36 | 196 | 196 |   – |   – |   – | 208 |
+        |  Combo: Explodet + WhiteFire + WhiteAir             |
+        +––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
+        | BoltSlash  | 11 |  77 |  34 |  66 |   – |   – |  42 |
+        |  Combo: ChargeUP + Lightning                        |
+        +––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
+        | DeMagic    | 20 |   – | 100 |   – |   – |   – | 140 |
+        |  Combo: Surge + UltraDown                           |
+        +––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
+        | EerieLite  | 14 |   – |  65 |   – |   – |  84 |  84 |
+        |  Combo: Curse + Radiant                             |
+        +––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
+        | Farewell   | 32 |   – | 188 |   – |   – |   – | 176 |
+        |  Combo: Sacrifice + Revive                          |
+        +––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
+        | FireSlash  | 11 |  77 |  34 |  66 |   – |   – |  42 |
+        |  Combo: Blazemore + ChargeUP                        |
+        +––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
+        | Focus      | 18 | 126 |   – |   – | 108 | 108 | 108 |
+        |  Combo: ChargeUP + SuckAir + Meditate               |
+        +––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
+        | GigaSlash  | 33 | 231 | 164 | 198 |   – | 198 | 198 |
+        |  Combo: FireSlash + BoltSlash + VacuSlash +         |
+        |         IceSlash                                    |
+        +––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
+        | Hellblast  | 34 | 184 | 184 |   – |   – |   – | 196 |
+        |  Combo: Thordain + Lightning                        |
+        +––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
+        | Hustle     | 18 | 114 |   – |   – |   – | 130 |  96 |
+        |  Combo: HealAll + SideStep                          |
+        +––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
+        | IceSlash   | 11 |  77 |  34 |  66 |   – |  60 |  42 |
+        |  Combo: ChargeUP + SnowStorm                        |
+        +––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
+        | Imitate    | 21 | 147 | 147 | 126 | 126 | 126 | 126 |
+        |  Combo: Transform + Focus                           |
+        +––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
+        | Kamikaze   | 18 | 126 |   – | 108 | 108 |   – |   – |
+        |  Combo: ChargeUP + Ramming                          |
+        +––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
+        | Skill      | Lv |  HP |  MP | ATK | DEF | AGL | INT |
+        +––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
+        | LifeDance  | 30 | 210 |   – |   – |   – | 180 | 180 |
+        |  Combo: Hustle + Sacrifice                          |
+        +––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
+        | LifeSong   | 27 | 198 |  94 |   – |   – | 145 | 162 |
+        |  Combo: Revive + WarCry                             |
+        +––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
+        | Meditate   | 26 | 182 |   – |   – | 156 |   – | 156 |
+        |  Combo: Guardian + StrongD                          |
+        +––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
+        | MegaMagic  | 38 |   – | 210 |   – |   – |   – | 224 |
+        |  Combo: Blazemost + Blizzard + Explodet +           |
+        |         Firebolt + Infermost                        |
+        +––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
+        | MultiCut   | 28 | 154 | 140 | 168 |   – | 168 | 148 |
+        |  Combo: ZombieCut + Vacuum                          |
+        +––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
+        | PalsyAir   | 16 | 112 |   – |   – |   – |   – |  96 |
+        |  Combo: SleepAir + PoisonAir                        |
+        +––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
+        | Paralyze   |  9 |  63 |   – |  54 |   – |   – |  54 |
+        |  Combo: PoisonHit + NapAttack                       |
+        +––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
+        | RainSlash  | 15 |  92 |   – |  90 |   – |  96 |   – |
+        |  Combo: BiAttack + SquallHit                        |
+        +––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
+        | Surge      | 23 |   – | 130 |   – |   – |   – | 170 |
+        |  Combo: Antidote + NumbOff + DeChaos + CurseOff     |
+        +––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
+        | UltraDown  | 21 |   – | 110 |   – |   – |   – | 150 |
+        |  Combo: Surround + Defence + SlowAll                |
+        +––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
+        | VacuSlash  | 11 |  77 |  34 |  66 |   – |   – |  42 |
+        |  Combo: ChargeUP + WindBeast                        |
+        +––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+

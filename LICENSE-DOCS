@@ -1,0 +1,12 @@
+# Documentation and Research Materials License
+
+Original documentation, written explanations, diagrams, original research reports, and original dataset compilations in this repository are licensed under the **Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)** license.
+
+- License deed: https://creativecommons.org/licenses/by-nc/4.0/
+- Full legal code: https://creativecommons.org/licenses/by-nc/4.0/legalcode
+
+You may share and adapt covered material for noncommercial purposes, provided you give appropriate attribution, link to the license, and indicate whether changes were made. Commercial use requires separate prior permission from the copyright holder.
+
+This license applies only to original material the project has the right to license. It does not apply to third-party material, including game content, screenshots, quoted or adapted reference material, or other works identified in `SOURCES.md` or elsewhere. Those materials remain subject to their respective rights, licenses, and permissions. The license also does not grant rights in trademarks or other rights not controlled by the project.
+
+The software source code is licensed separately under the PolyForm Noncommercial License 1.0.0 in `LICENSE`.

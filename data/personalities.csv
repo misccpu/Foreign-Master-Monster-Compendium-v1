@@ -1,0 +1,28 @@
+name,charge,mixed,cautious
+Hotblood,2,2,2
+Lone Wolf,2,2,1
+Smug,2,2,0
+Daring,2,1,2
+Vain,2,1,1
+Snobby,2,1,0
+Daredevil,2,0,2
+Ez Going,2,0,1
+Reckless,2,0,0
+Cool/Calm,1,2,2
+Whiz Kid,1,2,1
+Stubborn,1,2,0
+Whimsy,1,1,2
+Ordinary,1,1,1
+Rebel,1,1,0
+Nosy,1,0,2
+Hasty,1,0,1
+Spoiled,1,0,0
+Humane,0,2,2
+Shrewd,0,2,1
+Sly,0,2,0
+Uncertain,0,1,2
+Carefree,0,1,1
+Coward,0,1,0
+Careless,0,0,2
+Gullible,0,0,1
+Lazy,0,0,0

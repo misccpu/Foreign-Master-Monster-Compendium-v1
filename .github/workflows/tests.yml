@@ -1,0 +1,103 @@
+name: Python tests
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Run unit tests (Python 3.10)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.10"
+
+      - name: Run unit tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Export and validate actual-ML Bard pilot (AgDevil and Gismo)
+        run: |
+          python scripts/export_actual_ml_bard_analysis.py \
+            --monsters AgDevil Gismo \
+            --output actual_ml_bard_pilot.json
+
+      - name: Validate Gismo actual-ML recruitment boundaries
+        run: |
+          python scripts/calculate_bard_recruitment_minimums.py \
+            actual_ml_bard_pilot.json \
+            --monsters Gismo \
+            --pool 39-58 \
+            --level 21 \
+            --csv gismo_actual_ml_recruitment_minimums.csv
+
+      - name: Upload actual-ML Bard pilot artifacts
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: dwm1-actual-ml-bard-pilot
+          path: |
+            actual_ml_bard_pilot.json
+            gismo_actual_ml_recruitment_minimums.csv
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Select and fetch pre-change baseline
+        if: github.event_name != 'workflow_dispatch'
+        id: baseline
+        env:
+          PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          PUSH_BEFORE_SHA: ${{ github.event.before }}
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = "pull_request" ]; then
+            baseline="$PR_BASE_SHA"
+          else
+            baseline="$PUSH_BEFORE_SHA"
+          fi
+
+          if [ -z "$baseline" ] || [ "$baseline" = "0000000000000000000000000000000000000000" ]; then
+            echo "No valid pre-change baseline SHA was supplied."
+            exit 1
+          fi
+
+          git fetch origin "$baseline" --depth=1
+          echo "sha=$baseline" >> "$GITHUB_OUTPUT"
+
+      - name: Run DWM1 pre-growth impact audit
+        if: github.event_name != 'workflow_dispatch'
+        run: |
+          python scripts/audit_pre_growth_skill_impact.py \
+            --baseline-ref "${{ steps.baseline.outputs.sha }}" \
+            --output impact-audit
+
+      - name: Upload DWM1 impact audit
+        if: github.event_name != 'workflow_dispatch'
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: dwm1-pre-growth-skill-impact-audit
+          path: impact-audit/
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Generate DWM1 compendium output
+        run: python monster_block_generator.py > out.txt
+
+      - name: Upload generated DWM1 compendium
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: dwm1-generated-compendium
+          path: out.txt
+          if-no-files-found: error
+          retention-days: 30
