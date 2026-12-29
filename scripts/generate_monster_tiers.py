@@ -16,10 +16,11 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_DATA_DIR = ROOT / "data"
 DEFAULT_OUTPUT_DIR = ROOT / "out" / "monster_tiering"
-SPECIAL_REVIEW_NAMES = {"watabou", "warubou", "wonderegg"}
+SPECIAL_REVIEW_NAMES = {"watabou", "warubou", "wonderegg", "darck"}
 SPECIAL_HIGH_TIER = {"dwm1": {"watabou": 5}, "dwm2": {"watabou": 5, "warubou": 5, "wonderegg": 5}}
 BOSS_FAMILY_TIER_HALF_UNITS = 4
 QUESTION_FAMILY_NAMES = {"???family", "questionfamily", "unknownfamily"}
+LINK_RECIPE_MINIMUM_TIER_HALF_UNITS = 10  # tier 5.0
 
 
 def read_csv(path: Path) -> list[dict[str, str]]:
@@ -205,6 +206,9 @@ def analyze_game(game: str, data_dir: Path) -> dict[str, Any]:
                     mate_is_family=mate_kind == "family",
                 )
 
+            if recipe["requirement"].strip().lower() == "link":
+                recipe_tier = max(recipe_tier, LINK_RECIPE_MINIMUM_TIER_HALF_UNITS)
+
             offspring_id = recipe["offspring_id"]
             if offspring_id not in monster_by_id:
                 recipe["status"] = "unknown_offspring_id"
@@ -274,6 +278,9 @@ def analyze_game(game: str, data_dir: Path) -> dict[str, Any]:
                     mate_is_family=m_kind == "family",
                 )
             )
+
+        if recipe["requirement"].strip().lower() == "link" and final_tier is not None:
+            final_tier = max(final_tier, LINK_RECIPE_MINIMUM_TIER_HALF_UNITS)
 
         offspring_id = recipe["offspring_id"]
         if recipe["pedigree_id"] in monster_by_id:
