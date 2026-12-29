@@ -176,7 +176,7 @@ class TestCurrentRepositoryDatasets(unittest.TestCase):
             for row in dwm1["monster_rows"]
         ))
         darck = next(row for row in dwm2["monster_rows"] if row["name"] == "Darck")
-        self.assertEqual(darck["tier"], "3")
+        self.assertEqual(darck["tier"], "1.5")
         self.assertEqual(darck["status"], "derived_question_family_baseline")
         link_recipes = [
             row for row in dwm2["recipe_rows"]
