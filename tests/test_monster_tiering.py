@@ -107,6 +107,23 @@ class TestIterativeTiering(unittest.TestCase):
             result["report"]["unassigned_monsters"],
         )
 
+    def test_unproduced_monsters_are_seeded_and_boss_family_is_not_generic(self):
+        (self.data_dir / "monsters_dwm1.csv").write_text(
+            "name,monster_id,family\\n"
+            "Starting,1,Slime\\nBossChild,2,Slime\\n",
+            encoding="utf-8",
+        )
+        (self.data_dir / "breeding_recipes_dwm1.csv").write_text(
+            "pedigree,pedigree_id,mate,mate_id,offspring,offspring_id,rule_type\\n"
+            "SlimeFamily,,BossFamily,,BossChild,2,default_table\\n",
+            encoding="utf-8",
+        )
+        result = analyze_game("dwm1", self.data_dir)
+        tiers = {row["name"]: row["tier"] for row in result["monster_rows"]}
+        self.assertEqual(tiers["Starting"], "0")
+        self.assertEqual(tiers["BossChild"], "2.5")
+        self.assertEqual(result["recipe_rows"][0]["mate_tier"], "2")
+
     def test_outputs_are_separate_and_do_not_modify_inputs(self):
         result = analyze_game("dwm1", self.data_dir)
         output = Path(self.temp.name) / "out"
@@ -134,7 +151,28 @@ class TestCurrentRepositoryDatasets(unittest.TestCase):
         )
         self.assertTrue(any(
             row["name"] == "Watabou" and row["monster_id"] == "109"
+            and row["tier"] == "5"
             for row in dwm1["report"]["special_cases"]
+        ))
+        self.assertTrue(any(
+            row["name"] == "Warubou" and row["tier"] == "5"
+            for row in dwm2["report"]["special_cases"]
+        ))
+        self.assertTrue(any(
+            row["name"] == "Watabou" and row["tier"] == "5"
+            for row in dwm2["report"]["special_cases"]
+        ))
+        self.assertTrue(any(
+            row["name"] == "WonderEgg" and row["tier"] == "5"
+            for row in dwm2["report"]["special_cases"]
+        ))
+        self.assertTrue(any(
+            row["name"] == "BigRoost" and row["tier"] == "0"
+            for row in dwm1["monster_rows"]
+        ))
+        self.assertTrue(any(
+            row["name"] == "Darck" and row["tier"] != ""
+            for row in dwm2["monster_rows"]
         ))
 
 
