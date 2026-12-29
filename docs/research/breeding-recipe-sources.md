@@ -60,3 +60,19 @@ A blank parent ID means the parent is a family selector or other non-species rul
 - DWM2: 1,270 entries extracted; every specific parent and offspring resolved to a DWM2 candidate ID or a family/special selector.
 - Source order and duplicate entries are preserved; no deduplication was applied.
 - No changes were made to the authoritative monster records as part of this extraction.
+
+## Cross-check against the expanded DWM2 breeding guide (pending full reconciliation)
+
+The expanded community guide is now hosted by Dragon's Den/Woodus as [`DWM2_Breeding_1.3.txt`](https://www.woodus.com/den/games/dwm2gbc/DWM2_Breeding_1.3.txt). In the [2015–2016 project thread](https://www.woodus.com/forums/topic/32810-dwm2-breeding-guide-project-finished/), its author says they sifted through **145,924 possible combinations** and estimated the resulting guide to be 99.9% accurate. The thread discussion makes clear that the number refers to combinations examined, not necessarily 145,924 independent recipe rows: the guide groups multiple eligible mates under a single parent-pair entry.
+
+Woodus also publishes the expanded guide as [family-by-family breeding tables](https://www.woodus.com/den/games/dwm2gbc/breeding.php). Those pages are useful for a readable cross-check, but the raw TXT could not be retrieved in this pass, so a complete machine comparison has **not** been performed.
+
+A preliminary comparison of the accessible Boss Family table against the current 1,270-row CSV shows a material naming/identity discrepancy that must be resolved before treating the CSV as complete:
+- The Woodus table uses result labels such as `DracoLord3`, `Mirudraas3`, `DeathMore4` through `DeathMore7`, and `Orgodemir3`.
+- The current monster roster contains two DracoLord records plus LordDraco, two Mirudraas records, three DeathMore records, and two Orgodemir records. The 1,270-row recipe source instead uses the shorter form sequence (`DracoLord1/2`, `Mirudraas1/2`, `DeathMore1/2/3`, `Orgodemir1/2`).
+- Specific pairs are assigned to differently numbered results between the two presentations. For example, the Woodus table lists `Mirudraas1 + Spikerous -> Mirudraas3`, while the current source lists the same pair as the second Mirudraas form; it lists `Mirudraas2 + Zoma -> DeathMore3`, while the current source labels that result DeathMore1. The Woodus table also lists additional numbered DeathMore and Orgodemir result labels.
+
+These may be alternate naming conventions for the same native species IDs, or they may indicate recipe/result differences. Do not blindly append these rows or infer new monster IDs from the suffixes. Resolve each result against the DWM2 native species table and, ultimately, the ROM. Preserve the original source result label in an audit field if the datasets are reconciled.
+
+The current `breeding_recipes_dwm2.csv` remains the 1,270-row community-rule extraction from Mitch Hymel's `dwm2l` project. It is a useful structured baseline, not yet a verified complete transcription of the expanded v1.3 guide.
+
