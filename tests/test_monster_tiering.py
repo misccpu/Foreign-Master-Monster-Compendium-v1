@@ -19,6 +19,20 @@ class TestTierMath(unittest.TestCase):
         self.assertEqual(calculate_recipe_tier(2, 1), 3)
         self.assertEqual(calculate_recipe_tier(4, 2), 5)
 
+    def test_generic_family_plus_specific_tier_zero_is_half_tier(self):
+        self.assertEqual(
+            calculate_recipe_tier(
+                0, 0, pedigree_is_family=True, mate_is_family=False
+            ),
+            1,
+        )
+        self.assertEqual(
+            calculate_recipe_tier(
+                0, 0, pedigree_is_family=True, mate_is_family=True
+            ),
+            0,
+        )
+
     def test_tier_text_uses_half_steps(self):
         self.assertEqual(tier_text(0), "0")
         self.assertEqual(tier_text(1), "0.5")
