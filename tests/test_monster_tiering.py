@@ -144,6 +144,12 @@ class TestCurrentRepositoryDatasets(unittest.TestCase):
         self.assertEqual(dwm2["report"]["monster_count"], 312)
         self.assertEqual(dwm1["report"]["recipe_count"], 1022)
         self.assertEqual(dwm2["report"]["recipe_count"], 1273)
+        self.assertEqual(dwm1["report"]["tiered_monster_count"], 215)
+        self.assertEqual(dwm2["report"]["tiered_monster_count"], 312)
+        self.assertEqual(dwm1["report"]["unassigned_monster_count"], 0)
+        self.assertEqual(dwm2["report"]["unassigned_monster_count"], 0)
+        self.assertEqual(dwm1["report"]["pass_count"], 14)
+        self.assertEqual(dwm2["report"]["pass_count"], 12)
         self.assertIn(
             {"name": "Darck", "monster_id": "372"},
             dwm2["report"]["no_breeding_pairs"],
