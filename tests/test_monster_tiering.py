@@ -53,7 +53,7 @@ class TestIterativeTiering(unittest.TestCase):
             encoding="utf-8",
         )
         (self.data_dir / "breeding_recipes_dwm1.csv").write_text(
-            "parent1,parent1_id,parent2,parent2_id,offspring,offspring_id,rule_type\n"
+            "pedigree,pedigree_id,mate,mate_id,offspring,offspring_id,rule_type\n"
             "SlimeFamily,,DragonFamily,,BaseA,1,default_table\n"
             "BeastFamily,,BirdFamily,,BaseB,2,default_table\n"
             "PlantFamily,,BaseA,1,HalfA,3,default_table\n"
