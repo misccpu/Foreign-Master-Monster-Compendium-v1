@@ -132,10 +132,10 @@ class TestCurrentRepositoryDatasets(unittest.TestCase):
             {"name": "Darck", "monster_id": "372"},
             dwm2["report"]["no_breeding_pairs"],
         )
-        self.assertIn(
-            {"name": "Watabou", "monster_id": "109"},
-            dwm1["report"]["special_cases"],
-        )
+        self.assertTrue(any(
+            row["name"] == "Watabou" and row["monster_id"] == "109"
+            for row in dwm1["report"]["special_cases"]
+        ))
 
 
 if __name__ == "__main__":
