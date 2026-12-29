@@ -102,20 +102,19 @@ class TestIterativeTiering(unittest.TestCase):
             {"name": "Isolated", "monster_id": "7"},
             result["report"]["no_breeding_pairs"],
         )
-        self.assertIn(
-            {"name": "Isolated", "monster_id": "7", "reason": "no offspring recipe"},
-            result["report"]["unassigned_monsters"],
-        )
+        isolated = next(row for row in result["monster_rows"] if row["name"] == "Isolated")
+        self.assertEqual(isolated["tier"], "0")
+        self.assertEqual(isolated["status"], "starting_stock_tier_zero")
 
     def test_unproduced_monsters_are_seeded_and_boss_family_is_not_generic(self):
         (self.data_dir / "monsters_dwm1.csv").write_text(
-            "name,monster_id,family\\n"
-            "Starting,1,Slime\\nBossChild,2,Slime\\n",
+            "name,monster_id,family\n"
+            "Starting,1,Slime\nBossChild,2,Slime\n",
             encoding="utf-8",
         )
         (self.data_dir / "breeding_recipes_dwm1.csv").write_text(
-            "pedigree,pedigree_id,mate,mate_id,offspring,offspring_id,rule_type\\n"
-            "SlimeFamily,,BossFamily,,BossChild,2,default_table\\n",
+            "pedigree,pedigree_id,mate,mate_id,offspring,offspring_id,rule_type\n"
+            "SlimeFamily,,BossFamily,,BossChild,2,default_table\n",
             encoding="utf-8",
         )
         result = analyze_game("dwm1", self.data_dir)
