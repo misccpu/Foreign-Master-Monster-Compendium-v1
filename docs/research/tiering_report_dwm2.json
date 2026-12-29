@@ -1,0 +1,924 @@
+{
+  "game": "DWM2",
+  "monster_count": 312,
+  "recipe_count": 1273,
+  "tiered_monster_count": 312,
+  "unassigned_monster_count": 0,
+  "pass_count": 12,
+  "family_x_family_recipe_count": 90,
+  "no_parent_recipe": [
+    {
+      "name": "Antbear",
+      "monster_id": "80"
+    },
+    {
+      "name": "Aquadon",
+      "monster_id": "342"
+    },
+    {
+      "name": "AquaHawk",
+      "monster_id": "114"
+    },
+    {
+      "name": "ArmyAnt",
+      "monster_id": "185"
+    },
+    {
+      "name": "Beavern",
+      "monster_id": "79"
+    },
+    {
+      "name": "Belzebub",
+      "monster_id": "194"
+    },
+    {
+      "name": "CactiBall",
+      "monster_id": "145"
+    },
+    {
+      "name": "Chamelgon",
+      "monster_id": "49"
+    },
+    {
+      "name": "CloudKing",
+      "monster_id": "312"
+    },
+    {
+      "name": "CurseLamp",
+      "monster_id": "295"
+    },
+    {
+      "name": "Darck",
+      "monster_id": "372"
+    },
+    {
+      "name": "Darkdrium",
+      "monster_id": "369"
+    },
+    {
+      "name": "Devipine",
+      "monster_id": "154"
+    },
+    {
+      "name": "Egdracil",
+      "monster_id": "163"
+    },
+    {
+      "name": "EvilPot",
+      "monster_id": "299"
+    },
+    {
+      "name": "EvilWell",
+      "monster_id": "233"
+    },
+    {
+      "name": "Exaucers",
+      "monster_id": "304"
+    },
+    {
+      "name": "FairyDrak",
+      "monster_id": "40"
+    },
+    {
+      "name": "Florajay",
+      "monster_id": "109"
+    },
+    {
+      "name": "Genosidoh",
+      "monster_id": "356"
+    },
+    {
+      "name": "HaloSlime",
+      "monster_id": "22"
+    },
+    {
+      "name": "Inverzon",
+      "monster_id": "260"
+    },
+    {
+      "name": "Lazamanus",
+      "monster_id": "268"
+    },
+    {
+      "name": "MiniDrak",
+      "monster_id": "46"
+    },
+    {
+      "name": "Oniono",
+      "monster_id": "151"
+    },
+    {
+      "name": "Orgodemir",
+      "monster_id": "371"
+    },
+    {
+      "name": "PearlGel",
+      "monster_id": "9"
+    },
+    {
+      "name": "ProtoMech",
+      "monster_id": "311"
+    },
+    {
+      "name": "Pumpoise",
+      "monster_id": "346"
+    },
+    {
+      "name": "PutreFish",
+      "monster_id": "324"
+    },
+    {
+      "name": "SeaHorse",
+      "monster_id": "334"
+    },
+    {
+      "name": "Skularach",
+      "monster_id": "200"
+    },
+    {
+      "name": "Slabbit",
+      "monster_id": "15"
+    },
+    {
+      "name": "Starfish",
+      "monster_id": "347"
+    },
+    {
+      "name": "Toadstool",
+      "monster_id": "147"
+    },
+    {
+      "name": "WindMerge",
+      "monster_id": "258"
+    },
+    {
+      "name": "WingSnake",
+      "monster_id": "58"
+    }
+  ],
+  "no_offspring_recipe": [
+    {
+      "name": "BigRoost",
+      "monster_id": "117"
+    },
+    {
+      "name": "Copycat",
+      "monster_id": "269"
+    },
+    {
+      "name": "Darck",
+      "monster_id": "372"
+    },
+    {
+      "name": "GoHopper",
+      "monster_id": "186"
+    },
+    {
+      "name": "Slime",
+      "monster_id": "10"
+    },
+    {
+      "name": "Warubou",
+      "monster_id": "164"
+    }
+  ],
+  "no_breeding_pairs": [
+    {
+      "name": "Darck",
+      "monster_id": "372"
+    }
+  ],
+  "unassigned_monsters": [],
+  "special_cases": [
+    {
+      "name": "Darck",
+      "monster_id": "372",
+      "tier": "1.5",
+      "status": "derived_question_family_baseline",
+      "notes": "never_used_as_parent;never_produced_as_offspring;no_breeding_recipe_involvement"
+    },
+    {
+      "name": "Warubou",
+      "monster_id": "164",
+      "tier": "5",
+      "status": "manual_high_tier_seed",
+      "notes": "never_produced_as_offspring"
+    },
+    {
+      "name": "Watabou",
+      "monster_id": "165",
+      "tier": "5",
+      "status": "manual_high_tier_seed",
+      "notes": "special_case_review"
+    },
+    {
+      "name": "WonderEgg",
+      "monster_id": "26",
+      "tier": "5",
+      "status": "manual_high_tier_seed",
+      "notes": "special_case_review"
+    }
+  ],
+  "seeded_tier_zero": [
+    {
+      "name": "BigRoost",
+      "monster_id": "117"
+    },
+    {
+      "name": "Copycat",
+      "monster_id": "269"
+    },
+    {
+      "name": "GoHopper",
+      "monster_id": "186"
+    },
+    {
+      "name": "Slime",
+      "monster_id": "10"
+    }
+  ],
+  "manually_seeded_high_tier": [
+    {
+      "name": "Warubou",
+      "monster_id": "164",
+      "tier": "5"
+    },
+    {
+      "name": "Watabou",
+      "monster_id": "165",
+      "tier": "5"
+    },
+    {
+      "name": "WonderEgg",
+      "monster_id": "26",
+      "tier": "5"
+    }
+  ],
+  "question_family_baseline": 1.5,
+  "unusual_recipe_tier_spreads": [
+    {
+      "name": "Akubar",
+      "monster_id": "231",
+      "lowest_recipe_tier": "1",
+      "highest_recipe_tier": "2",
+      "recipe_tier_spread": "1",
+      "qualifying_recipe_count": 2
+    },
+    {
+      "name": "Andreal",
+      "monster_id": "51",
+      "lowest_recipe_tier": "0.5",
+      "highest_recipe_tier": "2.5",
+      "recipe_tier_spread": "2",
+      "qualifying_recipe_count": 45
+    },
+    {
+      "name": "Aquadon",
+      "monster_id": "342",
+      "lowest_recipe_tier": "2",
+      "highest_recipe_tier": "3",
+      "recipe_tier_spread": "1",
+      "qualifying_recipe_count": 3
+    },
+    {
+      "name": "ArcDemon",
+      "monster_id": "222",
+      "lowest_recipe_tier": "1",
+      "highest_recipe_tier": "2.5",
+      "recipe_tier_spread": "1.5",
+      "qualifying_recipe_count": 39
+    },
+    {
+      "name": "ArmorPede",
+      "monster_id": "188",
+      "lowest_recipe_tier": "0.5",
+      "highest_recipe_tier": "2",
+      "recipe_tier_spread": "1.5",
+      "qualifying_recipe_count": 6
+    },
+    {
+      "name": "ArmyCrab",
+      "monster_id": "192",
+      "lowest_recipe_tier": "0.5",
+      "highest_recipe_tier": "2",
+      "recipe_tier_spread": "1.5",
+      "qualifying_recipe_count": 2
+    },
+    {
+      "name": "Babble",
+      "monster_id": "7",
+      "lowest_recipe_tier": "0",
+      "highest_recipe_tier": "1",
+      "recipe_tier_spread": "1",
+      "qualifying_recipe_count": 3
+    },
+    {
+      "name": "BattleRex",
+      "monster_id": "61",
+      "lowest_recipe_tier": "1",
+      "highest_recipe_tier": "2.5",
+      "recipe_tier_spread": "1.5",
+      "qualifying_recipe_count": 5
+    },
+    {
+      "name": "BeanMan",
+      "monster_id": "157",
+      "lowest_recipe_tier": "0.5",
+      "highest_recipe_tier": "1.5",
+      "recipe_tier_spread": "1",
+      "qualifying_recipe_count": 3
+    },
+    {
+      "name": "Blizzardy",
+      "monster_id": "123",
+      "lowest_recipe_tier": "1",
+      "highest_recipe_tier": "2.5",
+      "recipe_tier_spread": "1.5",
+      "qualifying_recipe_count": 12
+    },
+    {
+      "name": "BombCrag",
+      "monster_id": "308",
+      "lowest_recipe_tier": "1",
+      "highest_recipe_tier": "3.5",
+      "recipe_tier_spread": "2.5",
+      "qualifying_recipe_count": 3
+    },
+    {
+      "name": "BossTroll",
+      "monster_id": "229",
+      "lowest_recipe_tier": "1.5",
+      "highest_recipe_tier": "2.5",
+      "recipe_tier_spread": "1",
+      "qualifying_recipe_count": 9
+    },
+    {
+      "name": "Brushead",
+      "monster_id": "296",
+      "lowest_recipe_tier": "0",
+      "highest_recipe_tier": "1",
+      "recipe_tier_spread": "1",
+      "qualifying_recipe_count": 3
+    },
+    {
+      "name": "CloudKing",
+      "monster_id": "312",
+      "lowest_recipe_tier": "2",
+      "highest_recipe_tier": "3",
+      "recipe_tier_spread": "1",
+      "qualifying_recipe_count": 8
+    },
+    {
+      "name": "Coatol",
+      "monster_id": "59",
+      "lowest_recipe_tier": "1",
+      "highest_recipe_tier": "3",
+      "recipe_tier_spread": "2",
+      "qualifying_recipe_count": 30
+    },
+    {
+      "name": "CragDevil",
+      "monster_id": "132",
+      "lowest_recipe_tier": "0.5",
+      "highest_recipe_tier": "1.5",
+      "recipe_tier_spread": "1",
+      "qualifying_recipe_count": 3
+    },
+    {
+      "name": "CurseLamp",
+      "monster_id": "295",
+      "lowest_recipe_tier": "0.5",
+      "highest_recipe_tier": "1.5",
+      "recipe_tier_spread": "1",
+      "qualifying_recipe_count": 3
+    },
+    {
+      "name": "DarkCrab",
+      "monster_id": "251",
+      "lowest_recipe_tier": "0",
+      "highest_recipe_tier": "2",
+      "recipe_tier_spread": "2",
+      "qualifying_recipe_count": 4
+    },
+    {
+      "name": "DeadNoble",
+      "monster_id": "263",
+      "lowest_recipe_tier": "1",
+      "highest_recipe_tier": "2",
+      "recipe_tier_spread": "1",
+      "qualifying_recipe_count": 24
+    },
+    {
+      "name": "DeathMore",
+      "monster_id": "366",
+      "lowest_recipe_tier": "4",
+      "highest_recipe_tier": "5",
+      "recipe_tier_spread": "1",
+      "qualifying_recipe_count": 5
+    },
+    {
+      "name": "Digong",
+      "monster_id": "340",
+      "lowest_recipe_tier": "1.5",
+      "highest_recipe_tier": "2.5",
+      "recipe_tier_spread": "1",
+      "qualifying_recipe_count": 5
+    },
+    {
+      "name": "Digster",
+      "monster_id": "199",
+      "lowest_recipe_tier": "1.5",
+      "highest_recipe_tier": "2.5",
+      "recipe_tier_spread": "1",
+      "qualifying_recipe_count": 2
+    },
+    {
+      "name": "EvilPot",
+      "monster_id": "299",
+      "lowest_recipe_tier": "0.5",
+      "highest_recipe_tier": "1.5",
+      "recipe_tier_spread": "1",
+      "qualifying_recipe_count": 3
+    },
+    {
+      "name": "FaceTree",
+      "monster_id": "155",
+      "lowest_recipe_tier": "1",
+      "highest_recipe_tier": "2.5",
+      "recipe_tier_spread": "1.5",
+      "qualifying_recipe_count": 3
+    },
+    {
+      "name": "FangSlime",
+      "monster_id": "12",
+      "lowest_recipe_tier": "0.5",
+      "highest_recipe_tier": "3",
+      "recipe_tier_spread": "2.5",
+      "qualifying_recipe_count": 6
+    },
+    {
+      "name": "FooHero",
+      "monster_id": "167",
+      "lowest_recipe_tier": "1",
+      "highest_recipe_tier": "2",
+      "recipe_tier_spread": "1",
+      "qualifying_recipe_count": 3
+    },
+    {
+      "name": "Garudian",
+      "monster_id": "126",
+      "lowest_recipe_tier": "1",
+      "highest_recipe_tier": "2.5",
+      "recipe_tier_spread": "1.5",
+      "qualifying_recipe_count": 4
+    },
+    {
+      "name": "GateGuard",
+      "monster_id": "227",
+      "lowest_recipe_tier": "1",
+      "highest_recipe_tier": "3",
+      "recipe_tier_spread": "2",
+      "qualifying_recipe_count": 35
+    },
+    {
+      "name": "GigaDraco",
+      "monster_id": "66",
+      "lowest_recipe_tier": "1",
+      "highest_recipe_tier": "2",
+      "recipe_tier_spread": "1",
+      "qualifying_recipe_count": 8
+    },
+    {
+      "name": "GoatHorn",
+      "monster_id": "224",
+      "lowest_recipe_tier": "1.5",
+      "highest_recipe_tier": "3",
+      "recipe_tier_spread": "1.5",
+      "qualifying_recipe_count": 2
+    },
+    {
+      "name": "GoldSlime",
+      "monster_id": "24",
+      "lowest_recipe_tier": "3",
+      "highest_recipe_tier": "5.5",
+      "recipe_tier_spread": "2.5",
+      "qualifying_recipe_count": 5
+    },
+    {
+      "name": "GranSlime",
+      "monster_id": "25",
+      "lowest_recipe_tier": "4",
+      "highest_recipe_tier": "5.5",
+      "recipe_tier_spread": "1.5",
+      "qualifying_recipe_count": 4
+    },
+    {
+      "name": "GreatDrak",
+      "monster_id": "56",
+      "lowest_recipe_tier": "1",
+      "highest_recipe_tier": "2.5",
+      "recipe_tier_spread": "1.5",
+      "qualifying_recipe_count": 11
+    },
+    {
+      "name": "Grendal",
+      "monster_id": "230",
+      "lowest_recipe_tier": "0.5",
+      "highest_recipe_tier": "2",
+      "recipe_tier_spread": "1.5",
+      "qualifying_recipe_count": 6
+    },
+    {
+      "name": "Grizzly",
+      "monster_id": "85",
+      "lowest_recipe_tier": "0",
+      "highest_recipe_tier": "2.5",
+      "recipe_tier_spread": "2.5",
+      "qualifying_recipe_count": 7
+    },
+    {
+      "name": "GulpBeast",
+      "monster_id": "76",
+      "lowest_recipe_tier": "0.5",
+      "highest_recipe_tier": "2.5",
+      "recipe_tier_spread": "2",
+      "qualifying_recipe_count": 88
+    },
+    {
+      "name": "HaloSlime",
+      "monster_id": "22",
+      "lowest_recipe_tier": "1",
+      "highest_recipe_tier": "5.5",
+      "recipe_tier_spread": "4.5",
+      "qualifying_recipe_count": 5
+    },
+    {
+      "name": "HoodSquid",
+      "monster_id": "335",
+      "lowest_recipe_tier": "2",
+      "highest_recipe_tier": "3",
+      "recipe_tier_spread": "1",
+      "qualifying_recipe_count": 2
+    },
+    {
+      "name": "HornBeet",
+      "monster_id": "196",
+      "lowest_recipe_tier": "1",
+      "highest_recipe_tier": "2",
+      "recipe_tier_spread": "1",
+      "qualifying_recipe_count": 3
+    },
+    {
+      "name": "IceMan",
+      "monster_id": "302",
+      "lowest_recipe_tier": "1.5",
+      "highest_recipe_tier": "2.5",
+      "recipe_tier_spread": "1",
+      "qualifying_recipe_count": 4
+    },
+    {
+      "name": "KingLeo",
+      "monster_id": "96",
+      "lowest_recipe_tier": "2",
+      "highest_recipe_tier": "3",
+      "recipe_tier_spread": "1",
+      "qualifying_recipe_count": 5
+    },
+    {
+      "name": "KingSlime",
+      "monster_id": "16",
+      "lowest_recipe_tier": "1",
+      "highest_recipe_tier": "2.5",
+      "recipe_tier_spread": "1.5",
+      "qualifying_recipe_count": 15
+    },
+    {
+      "name": "LandOwl",
+      "monster_id": "119",
+      "lowest_recipe_tier": "0.5",
+      "highest_recipe_tier": "1.5",
+      "recipe_tier_spread": "1",
+      "qualifying_recipe_count": 3
+    },
+    {
+      "name": "Lionex",
+      "monster_id": "223",
+      "lowest_recipe_tier": "0.5",
+      "highest_recipe_tier": "2",
+      "recipe_tier_spread": "1.5",
+      "qualifying_recipe_count": 3
+    },
+    {
+      "name": "MadHornet",
+      "monster_id": "193",
+      "lowest_recipe_tier": "0.5",
+      "highest_recipe_tier": "1.5",
+      "recipe_tier_spread": "1",
+      "qualifying_recipe_count": 5
+    },
+    {
+      "name": "MadSpirit",
+      "monster_id": "270",
+      "lowest_recipe_tier": "0",
+      "highest_recipe_tier": "1.5",
+      "recipe_tier_spread": "1.5",
+      "qualifying_recipe_count": 8
+    },
+    {
+      "name": "MedusaEye",
+      "monster_id": "212",
+      "lowest_recipe_tier": "0",
+      "highest_recipe_tier": "1",
+      "recipe_tier_spread": "1",
+      "qualifying_recipe_count": 10
+    },
+    {
+      "name": "MerTiger",
+      "monster_id": "336",
+      "lowest_recipe_tier": "1",
+      "highest_recipe_tier": "2",
+      "recipe_tier_spread": "1",
+      "qualifying_recipe_count": 2
+    },
+    {
+      "name": "Metabble",
+      "monster_id": "18",
+      "lowest_recipe_tier": "2",
+      "highest_recipe_tier": "5.5",
+      "recipe_tier_spread": "3.5",
+      "qualifying_recipe_count": 2
+    },
+    {
+      "name": "MetalDrak",
+      "monster_id": "292",
+      "lowest_recipe_tier": "1",
+      "highest_recipe_tier": "2",
+      "recipe_tier_spread": "1",
+      "qualifying_recipe_count": 5
+    },
+    {
+      "name": "MetalKing",
+      "monster_id": "23",
+      "lowest_recipe_tier": "2",
+      "highest_recipe_tier": "5.5",
+      "recipe_tier_spread": "3.5",
+      "qualifying_recipe_count": 4
+    },
+    {
+      "name": "MimeSlime",
+      "monster_id": "21",
+      "lowest_recipe_tier": "1",
+      "highest_recipe_tier": "5.5",
+      "recipe_tier_spread": "4.5",
+      "qualifying_recipe_count": 4
+    },
+    {
+      "name": "Mimic",
+      "monster_id": "303",
+      "lowest_recipe_tier": "0.5",
+      "highest_recipe_tier": "1.5",
+      "recipe_tier_spread": "1",
+      "qualifying_recipe_count": 3
+    },
+    {
+      "name": "MudDoll",
+      "monster_id": "305",
+      "lowest_recipe_tier": "1",
+      "highest_recipe_tier": "2",
+      "recipe_tier_spread": "1",
+      "qualifying_recipe_count": 2
+    },
+    {
+      "name": "Mudron",
+      "monster_id": "256",
+      "lowest_recipe_tier": "0.5",
+      "highest_recipe_tier": "1.5",
+      "recipe_tier_spread": "1",
+      "qualifying_recipe_count": 10
+    },
+    {
+      "name": "Ogre",
+      "monster_id": "226",
+      "lowest_recipe_tier": "1",
+      "highest_recipe_tier": "2",
+      "recipe_tier_spread": "1",
+      "qualifying_recipe_count": 20
+    },
+    {
+      "name": "Orochi",
+      "monster_id": "60",
+      "lowest_recipe_tier": "1",
+      "highest_recipe_tier": "2.5",
+      "recipe_tier_spread": "1.5",
+      "qualifying_recipe_count": 3
+    },
+    {
+      "name": "Phoenix",
+      "monster_id": "124",
+      "lowest_recipe_tier": "0.5",
+      "highest_recipe_tier": "2.5",
+      "recipe_tier_spread": "2",
+      "qualifying_recipe_count": 8
+    },
+    {
+      "name": "ProtoMech",
+      "monster_id": "311",
+      "lowest_recipe_tier": "0.5",
+      "highest_recipe_tier": "1.5",
+      "recipe_tier_spread": "1",
+      "qualifying_recipe_count": 4
+    },
+    {
+      "name": "Pumpoise",
+      "monster_id": "346",
+      "lowest_recipe_tier": "0.5",
+      "highest_recipe_tier": "1.5",
+      "recipe_tier_spread": "1",
+      "qualifying_recipe_count": 7
+    },
+    {
+      "name": "Rayburn",
+      "monster_id": "48",
+      "lowest_recipe_tier": "1",
+      "highest_recipe_tier": "2",
+      "recipe_tier_spread": "1",
+      "qualifying_recipe_count": 9
+    },
+    {
+      "name": "Roboster",
+      "monster_id": "297",
+      "lowest_recipe_tier": "0.5",
+      "highest_recipe_tier": "2.5",
+      "recipe_tier_spread": "2",
+      "qualifying_recipe_count": 13
+    },
+    {
+      "name": "RockSlime",
+      "monster_id": "13",
+      "lowest_recipe_tier": "0.5",
+      "highest_recipe_tier": "2.5",
+      "recipe_tier_spread": "2",
+      "qualifying_recipe_count": 4
+    },
+    {
+      "name": "SabreMan",
+      "monster_id": "294",
+      "lowest_recipe_tier": "0.5",
+      "highest_recipe_tier": "2.5",
+      "recipe_tier_spread": "2",
+      "qualifying_recipe_count": 17
+    },
+    {
+      "name": "Sickler",
+      "monster_id": "197",
+      "lowest_recipe_tier": "1",
+      "highest_recipe_tier": "2",
+      "recipe_tier_spread": "1",
+      "qualifying_recipe_count": 3
+    },
+    {
+      "name": "Skeletor",
+      "monster_id": "266",
+      "lowest_recipe_tier": "0.5",
+      "highest_recipe_tier": "2.5",
+      "recipe_tier_spread": "2",
+      "qualifying_recipe_count": 47
+    },
+    {
+      "name": "Skullgon",
+      "monster_id": "247",
+      "lowest_recipe_tier": "0.5",
+      "highest_recipe_tier": "2.5",
+      "recipe_tier_spread": "2",
+      "qualifying_recipe_count": 12
+    },
+    {
+      "name": "SlimeBorg",
+      "monster_id": "14",
+      "lowest_recipe_tier": "1",
+      "highest_recipe_tier": "2.5",
+      "recipe_tier_spread": "1.5",
+      "qualifying_recipe_count": 6
+    },
+    {
+      "name": "Spikerous",
+      "monster_id": "55",
+      "lowest_recipe_tier": "1",
+      "highest_recipe_tier": "2",
+      "recipe_tier_spread": "1",
+      "qualifying_recipe_count": 2
+    },
+    {
+      "name": "SpotKing",
+      "monster_id": "19",
+      "lowest_recipe_tier": "1",
+      "highest_recipe_tier": "3",
+      "recipe_tier_spread": "2",
+      "qualifying_recipe_count": 27
+    },
+    {
+      "name": "Starfish",
+      "monster_id": "347",
+      "lowest_recipe_tier": "1",
+      "highest_recipe_tier": "2.5",
+      "recipe_tier_spread": "1.5",
+      "qualifying_recipe_count": 4
+    },
+    {
+      "name": "StoneMan",
+      "monster_id": "307",
+      "lowest_recipe_tier": "1.5",
+      "highest_recipe_tier": "3",
+      "recipe_tier_spread": "1.5",
+      "qualifying_recipe_count": 3
+    },
+    {
+      "name": "Stubsuck",
+      "monster_id": "150",
+      "lowest_recipe_tier": "0.5",
+      "highest_recipe_tier": "2",
+      "recipe_tier_spread": "1.5",
+      "qualifying_recipe_count": 2
+    },
+    {
+      "name": "SuperTen",
+      "monster_id": "81",
+      "lowest_recipe_tier": "1",
+      "highest_recipe_tier": "2",
+      "recipe_tier_spread": "1",
+      "qualifying_recipe_count": 26
+    },
+    {
+      "name": "TreeBoy",
+      "monster_id": "153",
+      "lowest_recipe_tier": "0.5",
+      "highest_recipe_tier": "1.5",
+      "recipe_tier_spread": "1",
+      "qualifying_recipe_count": 2
+    },
+    {
+      "name": "TropicGel",
+      "monster_id": "20",
+      "lowest_recipe_tier": "0.5",
+      "highest_recipe_tier": "5.5",
+      "recipe_tier_spread": "5",
+      "qualifying_recipe_count": 4
+    },
+    {
+      "name": "Trumpeter",
+      "monster_id": "95",
+      "lowest_recipe_tier": "1",
+      "highest_recipe_tier": "2.5",
+      "recipe_tier_spread": "1.5",
+      "qualifying_recipe_count": 25
+    },
+    {
+      "name": "Unicorn",
+      "monster_id": "92",
+      "lowest_recipe_tier": "0.5",
+      "highest_recipe_tier": "1.5",
+      "recipe_tier_spread": "1",
+      "qualifying_recipe_count": 8
+    },
+    {
+      "name": "Voodoll",
+      "monster_id": "291",
+      "lowest_recipe_tier": "0.5",
+      "highest_recipe_tier": "2.5",
+      "recipe_tier_spread": "2",
+      "qualifying_recipe_count": 10
+    },
+    {
+      "name": "WhipBird",
+      "monster_id": "127",
+      "lowest_recipe_tier": "1",
+      "highest_recipe_tier": "2.5",
+      "recipe_tier_spread": "1.5",
+      "qualifying_recipe_count": 37
+    },
+    {
+      "name": "WhiteKing",
+      "monster_id": "264",
+      "lowest_recipe_tier": "1",
+      "highest_recipe_tier": "3",
+      "recipe_tier_spread": "2",
+      "qualifying_recipe_count": 22
+    },
+    {
+      "name": "Yeti",
+      "monster_id": "86",
+      "lowest_recipe_tier": "1",
+      "highest_recipe_tier": "2",
+      "recipe_tier_spread": "1",
+      "qualifying_recipe_count": 26
+    },
+    {
+      "name": "ZapBird",
+      "monster_id": "125",
+      "lowest_recipe_tier": "1.5",
+      "highest_recipe_tier": "2.5",
+      "recipe_tier_spread": "1",
+      "qualifying_recipe_count": 4
+    }
+  ]
+}
