@@ -81,7 +81,9 @@ def calculate_recipe_tier(
         if specific_tier == 0:
             return 1
     if pedigree_tier == mate_tier:
-        return pedigree_tier + 2
+        # The explicit progression is 0.5 + 0.5 -> 1, while whole-tier
+        # pairs advance a full tier (1 + 1 -> 2, 2 + 2 -> 3).
+        return pedigree_tier + (1 if pedigree_tier % 2 else 2)
     return max(pedigree_tier, mate_tier) + 1
 
 
