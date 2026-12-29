@@ -5,6 +5,7 @@ from pathlib import Path
 from scripts.generate_monster_tiers import (
     analyze_game,
     calculate_recipe_tier,
+    tier_letter,
     tier_text,
     write_outputs,
 )
@@ -40,6 +41,15 @@ class TestTierMath(unittest.TestCase):
         self.assertEqual(tier_text(2), "1")
         self.assertEqual(tier_text(5), "2.5")
         self.assertEqual(tier_text(None), "")
+
+    def test_letter_tiers_use_one_letter_per_full_numeric_tier(self):
+        expected = {0: "F", 1: "F", 2: "D", 3: "D", 4: "C", 5: "C",
+                    6: "B", 7: "B", 8: "A", 9: "A", 10: "S", 11: "S",
+                    12: "X", 13: "X"}
+        for half_tier, letter in expected.items():
+            with self.subTest(half_tier=half_tier):
+                self.assertEqual(tier_letter(half_tier), letter)
+        self.assertEqual(tier_letter(None), "")
 
 
 class TestIterativeTiering(unittest.TestCase):
@@ -83,6 +93,8 @@ class TestIterativeTiering(unittest.TestCase):
         by_offspring = {row["offspring"]: row for row in result["recipe_rows"]}
         self.assertEqual(by_offspring["TierOne"]["recipe_tier"], "1")
         self.assertEqual(by_offspring["Higher"]["recipe_tier"], "1.5")
+        numeric_tiers = [float(row["recipe_tier"]) for row in result["recipe_rows"] if row["recipe_tier"]]
+        self.assertEqual(numeric_tiers, sorted(numeric_tiers))
 
     def test_special_generic_family_selector_counts_as_tier_zero(self):
         result = analyze_game("dwm1", self.data_dir)
@@ -130,6 +142,10 @@ class TestIterativeTiering(unittest.TestCase):
         self.assertTrue((output / "breeding_recipe_tiers_dwm1.csv").exists())
         self.assertTrue((output / "monster_tiers_dwm1.csv").exists())
         self.assertTrue((output / "tiering_report_dwm1.json").exists())
+        import csv
+        with (output / "breeding_recipe_tiers_dwm1.csv").open(encoding="utf-8") as handle:
+            recipe_fields = next(csv.reader(handle))
+        self.assertIn("tier_letter", recipe_fields)
 
 
 class TestCurrentRepositoryDatasets(unittest.TestCase):
@@ -150,6 +166,12 @@ class TestCurrentRepositoryDatasets(unittest.TestCase):
         self.assertEqual(dwm2["report"]["unassigned_monster_count"], 0)
         self.assertEqual(dwm1["report"]["pass_count"], 14)
         self.assertEqual(dwm2["report"]["pass_count"], 12)
+        self.assertTrue(all(
+            result["recipe_rows"][index]["recipe_tier"] <= result["recipe_rows"][index + 1]["recipe_tier"]
+            for result in (dwm1, dwm2)
+            for index in range(len(result["recipe_rows"]) - 1)
+            if result["recipe_rows"][index]["recipe_tier"] and result["recipe_rows"][index + 1]["recipe_tier"]
+        ))
         self.assertIn(
             {"name": "Darck", "monster_id": "372"},
             dwm2["report"]["no_breeding_pairs"],
