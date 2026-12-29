@@ -396,7 +396,7 @@ def analyze_game(game: str, data_dir: Path) -> dict[str, Any]:
         "game": game.upper(),
         "monster_count": len(monsters),
         "recipe_count": len(recipes),
-        "tiered_monster_count": sum(row["status"] == "tiered" for row in monster_rows),
+        "tiered_monster_count": sum(bool(row["tier"]) for row in monster_rows),
         "unassigned_monster_count": len(unassigned),
         "pass_count": pass_number,
         "family_x_family_recipe_count": family_recipe_count,
@@ -405,6 +405,22 @@ def analyze_game(game: str, data_dir: Path) -> dict[str, Any]:
         "no_breeding_pairs": no_breeding_pairs,
         "unassigned_monsters": unassigned,
         "special_cases": special_cases,
+        "seeded_tier_zero": [
+            {"name": m.get("name", ""), "monster_id": mid}
+            for mid, m in monster_by_id.items()
+            if tiers[mid] == 0 and mid not in locked_seeds
+            and mid not in incoming_ids and m.get("name", "").strip().lower() != "darck"
+        ],
+        "manually_seeded_high_tier": [
+            {"name": m.get("name", ""), "monster_id": mid, "tier": tier_text(tiers[mid])}
+            for mid, m in monster_by_id.items() if mid in locked_seeds
+        ],
+        "question_family_baseline": min([
+            tiers[mid] for mid, m in monster_by_id.items()
+            if m.get("family", "").strip() == "???"
+            and m.get("name", "").strip().lower() != "darck"
+            and tiers[mid] is not None
+        ], default=None),
         "unusual_recipe_tier_spreads": unusual,
     }
     return {"recipe_rows": recipe_rows, "monster_rows": monster_rows, "report": report}
