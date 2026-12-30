@@ -236,7 +236,7 @@ Rayburn,48,Dragon,35,17,2,1,0,14,2,17,16,15,5,VacuSlash,DevilCut,PoisonHit,2,2,2
 RayGigas,319,Water,40,10,,,0,22,9,24,19,9,7,Firebal,MouthShut,AquaWall,2,2,1,1,0,0,1,2,0,0,0,1,0,2,0,0,2,0,0,0,0,2,2,2,1,0,2
 Reaper,259,Zombie,40,10,2,1,0,19,3,21,17,19,6,DevilCut,Curse,EerieLite,0,0,0,1,1,0,2,3,2,1,1,3,0,0,2,0,0,1,3,3,3,1,1,0,1,1,1
 Roboster,297,Material,40,13,2,0,0,12,5,21,22,24,17,BiAttack,SquallHit,RainSlash,1,1,1,1,1,2,1,2,3,0,0,0,0,0,3,0,1,2,2,2,1,2,0,0,0,0,0
-Roboster,298,Material,45,22,,,0,23,13,24,26,22,12,BoltSlash,MetalCut,GigaSlash,2,2,2,2,2,3,2,3,3,0,0,0,0,0,3,0,2,3,3,3,0,0,0,0,0,0,1
+Roboster2,298,Material,45,22,,,0,23,13,24,26,22,12,BoltSlash,MetalCut,GigaSlash,2,2,2,2,2,3,2,3,3,0,0,0,0,0,3,0,2,3,3,3,0,0,0,0,0,0,1
 RockSlime,13,Slime,45,11,2,0,0,13,10,14,23,16,14,HighJump,Ramming,StrongD,0,0,1,0,0,2,2,2,3,2,2,2,2,2,3,2,0,2,0,0,1,0,0,0,0,0,0
 RogueNite,288,Material,45,12,2,0,0,14,4,20,21,10,13,Heal,EvilSlash,MetalCut,0,0,0,0,0,2,1,1,3,0,0,1,0,0,3,0,0,2,1,1,1,0,0,0,0,0,2
 RogueWave,332,Water,40,9,,,0,11,7,18,9,24,19,Watershot,PoisonGas,AquaWall,2,2,1,1,0,0,1,2,2,0,0,1,1,2,1,0,2,1,0,1,1,1,2,2,0,1,2
