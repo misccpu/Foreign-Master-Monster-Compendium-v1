@@ -812,6 +812,7 @@ def get_skill_chart_column_widths(
         rows, scenario_groups, include_pre_branch=True, max_width=79):
     # Leave room for the longest skill-chain label, then cap the chart at
     # the document's 79-character soft limit. Long labels wrap in the body.
+    # The header is "Skill"; chain labels expand the column when needed.
     skill_width = max(
         len("Skill"),
         *(len(row["label"]) for row in rows)
