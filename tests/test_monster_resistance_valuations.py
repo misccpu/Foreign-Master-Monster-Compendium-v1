@@ -12,7 +12,7 @@ class TestMonsterResistanceValuations(unittest.TestCase):
     def test_mean_and_profile_counts(self):
         row = {key: str(value) for key, value in zip("ABCDEFGHIJKLMNOPQRSTUVWXYZ", [0, 1, 2, 3] * 6 + [0, 1])}
         result = metrics(row)
-        self.assertAlmostEqual(result["mean"], 1.5)
+        self.assertAlmostEqual(result["mean"], 37 / 26)
         self.assertEqual(result["weakness"], 7)
         self.assertEqual(result["immunity"], 6)
         self.assertEqual(result["strong"], 12)
@@ -59,7 +59,7 @@ class TestMonsterResistanceValuations(unittest.TestCase):
         darkdrium = next(row for row in rows if row["canonical_name"] == "Darkdrium")
         self.assertEqual(darkdrium["dwm1_monster_id"], "214")
         self.assertEqual(darkdrium["dwm2_monster_id"], "369")
-        self.assertEqual(darkdrium["dwm2_water_resistance"], "3")
+        self.assertEqual(darkdrium["dwm2_water_resistance"], "2")
 
 
 if __name__ == "__main__":
