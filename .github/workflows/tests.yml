@@ -72,8 +72,28 @@ jobs:
             exit 1
           fi
 
-          git fetch origin "$baseline" --depth=1
-          echo "sha=$baseline" >> "$GITHUB_OUTPUT"
+          # Fetch enough history to walk backward if the immediate pre-change
+          # commit is not a usable Python baseline (for example, a transient
+          # commit that contained a syntax error).
+          git fetch --no-tags origin "$baseline" --depth=100
+
+          selected=""
+          while IFS= read -r candidate; do
+            if git cat-file -e "$candidate:monster_block_generator.py" 2>/dev/null &&
+              git show "$candidate:monster_block_generator.py" |
+                python -c 'import sys; compile(sys.stdin.read(), "monster_block_generator.py", "exec")' 2>/dev/null; then
+              selected="$candidate"
+              break
+            fi
+          done < <(git rev-list "$baseline")
+
+          if [ -z "$selected" ]; then
+            echo "Could not find a pre-change ancestor with a syntactically valid monster_block_generator.py."
+            exit 1
+          fi
+
+          echo "Selected baseline: $selected"
+          echo "sha=$selected" >> "$GITHUB_OUTPUT"
 
       - name: Run DWM1 pre-growth impact audit
         if: github.event_name != 'workflow_dispatch'
