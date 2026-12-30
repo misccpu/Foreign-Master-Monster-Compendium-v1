@@ -1958,24 +1958,22 @@ def format_bard_boosts(monster_data, bard_entries):
             for first, last in ranges
         )
 
-    ml_width = 12
+    ml_width = 7
+    skill_width = 18
     visits_width = 6
-    prepare_width = 10
-    boundary_width = 8
-    skill_width = 32
-    prefix_width = (
-        ml_width + 1 + visits_width + 1 + prepare_width + 1
-        + boundary_width + 1
-    )
-    stat_start = prefix_width + skill_width + 2
+    prep_width = 5
+    stat_gap = "  "
+    stat_cells_width = 5
+
     lines = [
         "BARD BOOSTS",
-        "{:>{}} {:>{}} {:>{}} {:>{}} {:<{}}  Recruitment".format(
-            "ML", ml_width, "Visits", visits_width, "Prepare", prepare_width,
-            "Boundary", boundary_width, "Skills", skill_width,
-        ),
-        " " * stat_start + " ".join(
-            "{:>5}".format(stat.upper()) for stat in STATS
+        "{:>{}} {:<{}} {:>{}} {:<{}}{}{}".format(
+            "ML", ml_width,
+            "Skills", skill_width,
+            "Visits", visits_width,
+            "Prep", prep_width,
+            stat_gap,
+            " ".join("{:>{}}".format(stat.upper(), stat_cells_width) for stat in STATS),
         ),
     ]
 
@@ -1990,32 +1988,44 @@ def format_bard_boosts(monster_data, bard_entries):
 
     for row_data in merged_rows:
         stat_cells = " ".join(
-            "{:>5}".format(row_data["visible_stats"][stat])
-            if stat in row_data["visible_stats"] else " " * 5
+            "{:>{}}".format(row_data["visible_stats"][stat], stat_cells_width)
+            if stat in row_data["visible_stats"] else " " * stat_cells_width
             for stat in STATS
         )
         ml_label = format_ml_range(row_data["offsets"])
         prepare_label = format_level_range(row_data["prepare_levels"])
-        skill_chunks = textwrap.wrap(
-            ", ".join(row_data["skills"]),
-            width=skill_width,
-            break_long_words=False,
-            break_on_hyphens=False,
-        ) or [""]
-        first_line = (
-            "{:>{}} {:>{}} {:>{}} {:>{}} {:<{}}  {}".format(
-                ml_label, ml_width,
-                row_data["visits"], visits_width,
-                prepare_label, prepare_width,
-                row_data["boundary"], boundary_width,
-                skill_chunks[0], skill_width,
-                stat_cells,
-            )
+        skill_lines = list(row_data["skills"])
+
+        # The first skill shares the ML/Visits/Prep row. The second skill
+        # row is always reserved for the boundary marker and stat values.
+        # If there is only one skill, its second-skill cell stays blank.
+        first_line = "{:>{}} {:<{}} {:>{}} {:<{}}".format(
+            ml_label, ml_width,
+            skill_lines[0], skill_width,
+            row_data["visits"], visits_width,
+            "P" + prepare_label, prep_width,
         )
         lines.append(first_line)
+
+        second_skill = skill_lines[1] if len(skill_lines) > 1 else ""
+        marker = {
+            "MIN": ">=",
+            "MAX": "<=",
+            "BOTH": "--",
+        }[row_data["boundary"]]
+        second_line = "{:>{}} {:<{}} {:>{}} {:<{}}{}{}".format(
+            "", ml_width,
+            second_skill, skill_width,
+            "", visits_width,
+            marker, prep_width,
+            stat_gap,
+            stat_cells,
+        )
+        lines.append(second_line)
+
         lines.extend(
-            " " * prefix_width + chunk
-            for chunk in skill_chunks[1:]
+            "{:>{}} {:<{}}".format("", ml_width, skill, skill_width)
+            for skill in skill_lines[2:]
         )
 
     return "\n".join(lines)
