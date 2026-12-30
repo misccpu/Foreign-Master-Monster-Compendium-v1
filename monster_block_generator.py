@@ -691,6 +691,16 @@ def get_skill_chain_chart_data(
 
                     acquisition = skill_data["scenarios"][max_level][percentage]
 
+                    # Carry pre-branch acquisitions into every ML extension.
+                    # Each extension should show the complete acquisition
+                    # history for that stat-variance scenario, not only skills
+                    # learned after the scenarios split.
+                    if (
+                            acquisition is None
+                            and skill_data["pre_branch"][percentage] is not None
+                    ):
+                        acquisition = skill_data["pre_branch"][percentage]
+
                     if (
                             percentage == 80
                             and skill in threshold_skills
