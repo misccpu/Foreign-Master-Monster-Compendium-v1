@@ -53,6 +53,14 @@ jobs:
           else
             git commit -m "Generate validated Bard-only preview"
 
+            # Preserve the generated analysis files while rebasing the preview
+            # commit onto main. These files are needed later for artifact upload.
+            STASHED=0
+            if [ -n "$(git status --porcelain)" ]; then
+              git stash push --include-untracked -m "Preserve generated Bard analysis artifacts"
+              STASHED=1
+            fi
+
             # Analysis can take a while, so main may advance after checkout.
             # Rebase the generated preview commit onto the latest main and
             # retry if another commit lands between fetch and push.
@@ -60,6 +68,9 @@ jobs:
               git fetch origin main
               git rebase origin/main
               if git push origin HEAD:main; then
+                if [ "$STASHED" = "1" ]; then
+                  git stash pop
+                fi
                 exit 0
               fi
               echo "Push raced with another main update (attempt $attempt/3). Retrying..."
