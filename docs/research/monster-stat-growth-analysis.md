@@ -21,7 +21,7 @@ The source is useful but not complete enough to generate authoritative full-rost
 - Parameters 27–31: the published table is incomplete; only a short initial segment is shown.
 - The GameFAQs community thread also reports that the missing 25–31 values can be recovered from ROM data, and that DWM2's level-up values differ from DWM1's. This reinforces that the DWM1 table must not be reused.
 
-The DWM2 roster uses parameter 0 and parameters 25–31, so the incomplete portions affect real monsters. Full DWM2 growth valuation therefore remains pending a verified Cobi/Tara ROM-derived table or a complete, independently validated community transcription. Do not extrapolate missing values or silently treat them as DWM1 curves.
+The DWM2 roster uses parameter 0 and parameters 25–31, so the incomplete portions affect real monsters. In the current 312-monster roster, 76 monsters have at least one stat using parameter 0 or 25–31 (12 zero-valued stat slots and 77 stat slots using 27–31; parameters 25–26 add another 47 stat slots with published-but-caveated data). Only 236 monsters have all six parameters in the range 1–24. Full DWM2 growth valuation therefore remains pending a verified Cobi/Tara ROM-derived table or a complete, independently validated community transcription. Do not extrapolate missing values or silently treat them as DWM1 curves.
 
 ## DWM1 analysis
 
