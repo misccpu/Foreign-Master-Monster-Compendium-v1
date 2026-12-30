@@ -27,7 +27,7 @@ class TestSharedMonsterValuations(unittest.TestCase):
         self.assertEqual(pup["shared_tier"], "0.5")
         self.assertEqual(summary["shared_identity_count"], 2)
 
-    def test_repeated_names_pair_by_id_order_and_extras_are_flagged(self):
+    def test_distinct_names_and_ids_remain_separate(self):
         one = [
             {"name": "Roboster", "monster_id": "189", "family": "Material", "tier": "0.5", "tier_letter": "F"},
         ]
@@ -41,6 +41,35 @@ class TestSharedMonsterValuations(unittest.TestCase):
         self.assertEqual((shared["dwm1_monster_id"], shared["dwm2_monster_id"]), ("189", "297"))
         self.assertEqual(extra["dwm2_monster_id"], "298")
         self.assertEqual(extra["identity_status"], "dwm2_only")
+        self.assertEqual(summary["duplicate_name_review_count"], 0)
+
+
+    def test_known_boss_forms_are_distinct_and_pair_by_id_order(self):
+        one = [
+            {"name": "DracoLord", "monster_id": "200", "family": "???", "tier": "3", "tier_letter": "B"},
+            {"name": "DracoLord", "monster_id": "201", "family": "???", "tier": "4", "tier_letter": "A"},
+        ]
+        two = [
+            {"name": "DracoLord", "monster_id": "351", "family": "???", "tier": "3.5", "tier_letter": "B"},
+            {"name": "DracoLord", "monster_id": "352", "family": "???", "tier": "4.5", "tier_letter": "A"},
+        ]
+        rows, summary = build_shared_valuations(one, two)
+        forms = {row["valuation_id"]: row for row in rows}
+        self.assertEqual(forms["shared:dracolord:1"]["dwm1_monster_id"], "200")
+        self.assertEqual(forms["shared:dracolord:1"]["dwm2_monster_id"], "351")
+        self.assertEqual(forms["shared:dracolord:2"]["dwm1_monster_id"], "201")
+        self.assertEqual(forms["shared:dracolord:2"]["dwm2_monster_id"], "352")
+        self.assertEqual(summary["duplicate_name_review_count"], 0)
+
+    def test_orgodemir_forms_are_known_distinct_dwm2_only_records(self):
+        two = [
+            {"name": "Orgodemir", "monster_id": "370", "family": "???", "tier": "4.5", "tier_letter": "A"},
+            {"name": "Orgodemir", "monster_id": "371", "family": "???", "tier": "5", "tier_letter": "S"},
+        ]
+        rows, summary = build_shared_valuations([], two)
+        self.assertEqual([row["identity_status"] for row in rows], ["dwm2_only_form", "dwm2_only_form"])
+        self.assertEqual([row["dwm2_monster_id"] for row in rows], ["370", "371"])
+        self.assertEqual(summary["known_form_count"], 2)
         self.assertEqual(summary["duplicate_name_review_count"], 0)
 
     def test_shared_tier_uses_the_higher_game_specific_tier(self):
@@ -62,7 +91,6 @@ class TestSharedMonsterValuations(unittest.TestCase):
         self.assertEqual(summary["dwm2_only_count"], 95)
         self.assertEqual(summary["known_form_count"], 2)
         self.assertEqual(summary["duplicate_name_review_count"], 0)
-        self.assertEqual(summary["known_form_count"], 2)
         darkdrium = next(row for row in rows if row["canonical_name"] == "Darkdrium")
         self.assertEqual(darkdrium["shared_tier_letter"], "X")
 
