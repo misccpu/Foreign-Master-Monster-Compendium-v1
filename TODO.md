@@ -39,7 +39,7 @@ These items are outside the immediate public-release work unless explicitly brou
 - [ ] **Bard boundary neighborhood diagnostic:** If useful, conduct a bounded exhaustive neighborhood diagnostic around selected successful six-stat profiles to test coordinated stat changes. Keep separate from the validated production calculator; this is not a release requirement.
 - [ ] **DWM2 breeding tier list:** Create a visual monster tier list using the DWM2 minimum breeding tiers, with monster sprites and the X/S/A/B/C/D/F letter scale.
 - [x] **Resistance valuation baseline:** Generate continuous per-game and shared resistance means, percentile ranks, weakness/protection/immunity counts, and retain every raw resistance value. Letter bands are intentionally deferred; use the continuous scores unless a practical bot-facing need for coarse categories emerges.
-- [ ] **Stat valuation:** Develop a separate stat-ranking methodology from the monster stat data. Preserve individual stat profiles and avoid combining stat value with breeding or resistance scores until bot-specific weighting is designed.
+- [x] **Stat growth baseline:** Preserve each monster’s six growth-profile IDs and calculate DWM1 cumulative growth to maximum level plus independent per-stat percentiles. Do not combine stats with breeding or resistance scores. DWM2 growth-profile IDs are retained, but derived DWM2 growth valuation remains pending a verified DWM2 growth table.
 
 ## Completed
 
