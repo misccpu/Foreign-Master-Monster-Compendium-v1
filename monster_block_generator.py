@@ -856,7 +856,9 @@ def get_skill_chart_column_widths(
         - 3 * (len(data_widths) + 1)
         - 2
     )
-    skill_width = min(skill_width, max(1, available_skill_width))
+    # Keep the "Skill" header intact. If the data columns leave less than
+    # five characters, scenario splitting must move a group to another chart.
+    skill_width = min(skill_width, max(len("Skill"), available_skill_width))
 
     return {
         "skill": skill_width,
