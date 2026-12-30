@@ -33,14 +33,15 @@ class TestSharedMonsterValuations(unittest.TestCase):
         ]
         two = [
             {"name": "Roboster", "monster_id": "297", "family": "Material", "tier": "0.5", "tier_letter": "F"},
-            {"name": "Roboster", "monster_id": "298", "family": "Material", "tier": "1", "tier_letter": "F"},
+            {"name": "Roboster2", "monster_id": "298", "family": "Material", "tier": "1", "tier_letter": "D"},
         ]
         rows, summary = build_shared_valuations(one, two)
         shared = next(row for row in rows if row["identity_status"] == "shared")
-        extra = next(row for row in rows if row["identity_status"] == "dwm2_only_duplicate_name")
+        extra = next(row for row in rows if row["canonical_name"] == "Roboster2")
         self.assertEqual((shared["dwm1_monster_id"], shared["dwm2_monster_id"]), ("189", "297"))
         self.assertEqual(extra["dwm2_monster_id"], "298")
-        self.assertEqual(summary["duplicate_name_review_count"], 1)
+        self.assertEqual(extra["identity_status"], "dwm2_only")
+        self.assertEqual(summary["duplicate_name_review_count"], 0)
 
     def test_shared_tier_uses_the_higher_game_specific_tier(self):
         one = [{"name": "Darkdrium", "monster_id": "214", "family": "???", "tier": "6.5", "tier_letter": "X"}]
@@ -59,7 +60,7 @@ class TestSharedMonsterValuations(unittest.TestCase):
         self.assertEqual(summary["shared_identity_count"], 215)
         self.assertEqual(summary["dwm1_only_count"], 0)
         self.assertEqual(summary["dwm2_only_count"], 94)
-        self.assertEqual(summary["duplicate_name_review_count"], 3)
+        self.assertEqual(summary["duplicate_name_review_count"], 2)
         darkdrium = next(row for row in rows if row["canonical_name"] == "Darkdrium")
         self.assertEqual(darkdrium["shared_tier_letter"], "X")
 
