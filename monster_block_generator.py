@@ -1921,7 +1921,6 @@ def format_bard_boosts(monster_data, bard_entries):
             row["visits"], row["sign"], row["start"],
             tuple((stat, row["profile"][stat]) for stat in STATS
                   if stat in row["profile"]),
-        ),
         )
         tail_groups.setdefault(key, []).append((index, row))
 
@@ -1973,7 +1972,6 @@ def format_bard_boosts(monster_data, bard_entries):
             row["visits"], row["sign"], prepare_label,
             tuple((stat, row["profile"][stat]) for stat in STATS
                   if stat in row["profile"]),
-            row["skills"],
         )
         across_ml.setdefault(signature, []).extend(row["mls"])
 
