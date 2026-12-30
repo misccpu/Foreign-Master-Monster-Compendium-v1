@@ -2011,7 +2011,7 @@ def format_bard_boosts(monster_data, bard_entries):
         marker = {
             "MIN": ">=",
             "MAX": "<=",
-            "BOTH": "--",
+            "BOTH": "==",
         }[row_data["boundary"]]
         second_line = "{:>{}} {:<{}} {:>{}} {:<{}}{}{}".format(
             "", ml_width,
