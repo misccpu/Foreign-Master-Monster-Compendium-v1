@@ -2005,9 +2005,7 @@ def format_bard_boosts(monster_data, bard_entries):
     ))
 
     lines = [
-        "BARD BOOSTS",
-        "ML {}".format(format_ml_range(mls)),
-        "",
+        "BARD BOOST:",
         *skill_lines,
         "",
         "  ML     VISITS  PREP  SIGN  HP  MP  ATK DEF AGL INT",
