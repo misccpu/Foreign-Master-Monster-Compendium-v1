@@ -1049,12 +1049,37 @@ def build_skill_chart(rows, scenario_groups, include_pre_branch=True):
     ])
 
 
+def build_innate_skill_chart(rows):
+    # Shows only the recruitment-time skill state when no level-ups are possible.
+    skill_width = max(
+        len("Skill -> Upgrade"),
+        *(len(row["label"]) for row in rows)
+    )
+    value_width = max(
+        len("Innate"),
+        *(len(row["pre_branch"][100]) for row in rows)
+    )
+
+    border = "-" * (skill_width + value_width + 5)
+    header = (
+        "|  " + "Skill -> Upgrade".center(skill_width)
+        + " | " + "Innate".center(value_width) + " |"
+    )
+    body = [
+        "|  " + row["label"].center(skill_width)
+        + " | " + row["pre_branch"][100].center(value_width) + " |"
+        for row in rows
+    ]
+
+    return "\n".join([border, header, border, *body, border])
+
+
 def build_skill_charts(rows, scenario_groups, max_width=74, include_pre_branch=True):
     # Builds self-contained ML charts without redundant pre-branch columns.
     # Monsters with no valid ML scenarios retain a compact recruitment chart
     # so their innate skills remain visible and all other skills show "-".
     if not scenario_groups:
-        return build_skill_chart(rows, [], include_pre_branch=True)
+        return build_innate_skill_chart(rows)
 
     scenario_batches = split_skill_chart_scenarios(
         rows, scenario_groups, max_width
