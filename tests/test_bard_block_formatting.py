@@ -217,7 +217,7 @@ class TestBardBlockFormatting(unittest.TestCase):
 
         self.assertIn("SkillA (guaranteed ML 22)", block)
         self.assertEqual(block.count("SkillB"), 1)
-        self.assertNotIn("guaranteed ML", block.split("SkillB", 1)[1].split("\\n", 1)[0])
+        self.assertNotIn("guaranteed ML", block.split("SkillB", 1)[1].split("\n", 1)[0])
 
     def test_no_matching_bard_data_omits_section(self):
         self.assertEqual(mbg.format_bard_boosts(self.monster_data, []), "")
@@ -236,8 +236,8 @@ class TestBardBlockFormatting(unittest.TestCase):
         )
         with self.assertRaisesRegex(
             ValueError,
-            r"TestMon \\| pool 1-18 \\| recruitment level 10 \\| ML 40 "
-            r"\\| positive Bard visits but no Bard-attributable skills",
+            r"TestMon \\| pool 1-18 \\| recruitment level 10 \\| ML 40: "
+            r"positive Bard visits but no Bard-attributable skills",
         ):
             mbg.format_bard_boosts(self.monster_data, [entry])
 
