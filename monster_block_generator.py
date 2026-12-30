@@ -62,7 +62,7 @@ def format_resistances(resistances):
     labels = " ".join(
         "{:^2}".format(letter)
         for letter in letters
-    )
+    ).rstrip()
 
     return "Resistances:\n{}\n{}\n{}\n {}".format(
         rows[0], rows[1], rows[2], labels
@@ -516,12 +516,13 @@ def format_skill_minimum(threshold):
 
     max_levels = format_level_range(threshold.max_levels)
 
-    return "- {}: {} at recruitment to guarantee acquisition by Lv. {} (ML {})".format(
+    line = "- {}: {} at recruitment to guarantee acquisition by Lv. {} (ML {})".format(
         threshold.skill,
         stats,
         threshold.acquisition_level,
         max_levels
     )
+    return textwrap.fill(line, width=79, subsequent_indent="  ")
 
 
 def get_skill_chart_data(analysis):
@@ -807,8 +808,10 @@ def group_matching_scenarios(rows):
     ]
 
 
-def get_skill_chart_column_widths(rows, scenario_groups, include_pre_branch=True):
-    # Leave enough room for the longest skill-chain label.
+def get_skill_chart_column_widths(
+        rows, scenario_groups, include_pre_branch=True, max_width=79):
+    # Leave room for the longest skill-chain label, then cap the chart at
+    # the document's 79-character soft limit. Long labels wrap in the body.
     skill_width = max(
         len("Skill -> Upgrade"),
         *(len(row["label"]) for row in rows)
@@ -846,13 +849,21 @@ def get_skill_chart_column_widths(rows, scenario_groups, include_pre_branch=True
             *(len(row["pre_branch"][80]) for row in rows)
         )
 
+    available_skill_width = (
+        max_width
+        - sum(data_widths)
+        - 3 * (len(data_widths) + 1)
+        - 2
+    )
+    skill_width = min(skill_width, max(1, available_skill_width))
+
     return {
         "skill": skill_width,
         "data": data_widths
     }
 
 
-def split_skill_chart_scenarios(rows, scenario_groups, max_width=74):
+def split_skill_chart_scenarios(rows, scenario_groups, max_width=79):
     # Divides consecutive ML scenario groups into charts that fit the width.
     # ML charts are self-contained, so pre-branch columns are never included.
     batches = []
@@ -868,6 +879,7 @@ def split_skill_chart_scenarios(rows, scenario_groups, max_width=74):
             widths["skill"]
             + sum(widths["data"])
             + 3 * (len(widths["data"]) + 1)
+            + 2
         )
 
         if total_width <= max_width:
@@ -963,6 +975,33 @@ def build_skill_chart_header(widths, scenario_groups, include_pre_branch=True):
     return "\n".join([row_1, row_2, row_3])
 
 
+def wrap_skill_chain_label(label, width):
+    """Wrap a skill chain at upgrade boundaries without changing its text."""
+    parts = label.split(" -> ")
+    wrapped = []
+    current = ""
+
+    for part in parts:
+        candidate = part if not current else current + " -> " + part
+        if current and len(candidate) > width:
+            wrapped.append(current)
+            current = part
+        else:
+            current = candidate
+
+        if len(current) > width:
+            wrapped.extend(textwrap.wrap(
+                current, width=width, break_long_words=True,
+                break_on_hyphens=False
+            ))
+            current = ""
+
+    if current:
+        wrapped.append(current)
+
+    return wrapped or [""]
+
+
 def build_skill_chart_body(rows, scenario_groups, widths, include_pre_branch=True):
     skill_width = widths["skill"]
     data_widths = widths["data"]
@@ -973,35 +1012,43 @@ def build_skill_chart_body(rows, scenario_groups, widths, include_pre_branch=Tru
     lines = []
 
     for row in rows:
-        line = cell(row["label"], skill_width)
+        label_lines = wrap_skill_chain_label(row["label"], skill_width)
 
-        if include_pre_branch:
-            line += (
-                " | "
-                + cell(row["pre_branch"][100], data_widths[0])
-                + " | "
-                + cell(row["pre_branch"][80], data_widths[1])
-            )
+        for label_index, label in enumerate(label_lines):
+            line = cell(label, skill_width)
 
-        offset = 2 if include_pre_branch else 0
-
-        for index, group in enumerate(scenario_groups):
-            max_level = group["representative"]
-
-            line += (
-                " | "
-                + cell(
-                    row["scenarios"][max_level][100],
-                    data_widths[offset + index * 2]
+            if label_index == 0 and include_pre_branch:
+                line += (
+                    " | "
+                    + cell(row["pre_branch"][100], data_widths[0])
+                    + " | "
+                    + cell(row["pre_branch"][80], data_widths[1])
                 )
-                + " | "
-                + cell(
-                    row["scenarios"][max_level][80],
-                    data_widths[offset + index * 2 + 1]
+            elif include_pre_branch:
+                line += (
+                    " | " + cell("", data_widths[0])
+                    + " | " + cell("", data_widths[1])
                 )
-            )
 
-        lines.append(line)
+            offset = 2 if include_pre_branch else 0
+
+            for index, group in enumerate(scenario_groups):
+                max_level = group["representative"]
+                if label_index == 0:
+                    value_100 = row["scenarios"][max_level][100]
+                    value_80 = row["scenarios"][max_level][80]
+                else:
+                    value_100 = ""
+                    value_80 = ""
+
+                line += (
+                    " | "
+                    + cell(value_100, data_widths[offset + index * 2])
+                    + " | "
+                    + cell(value_80, data_widths[offset + index * 2 + 1])
+                )
+
+            lines.append(line)
 
     return "\n".join(lines)
 
@@ -1052,31 +1099,36 @@ def build_skill_chart(rows, scenario_groups, include_pre_branch=True):
 
 
 def build_innate_skill_chart(rows):
-    # Shows only the recruitment-time skill state when no level-ups are possible.
-    skill_width = max(
-        len("Skill -> Upgrade"),
-        *(len(row["label"]) for row in rows)
-    )
+    # Shows recruitment-time skills while respecting the document width.
     value_width = max(
         len("Innate"),
         *(len(row["pre_branch"][100]) for row in rows)
     )
+    skill_width = max(
+        len("Skill -> Upgrade"),
+        *(len(row["label"]) for row in rows)
+    )
+    skill_width = min(skill_width, 79 - value_width - 8)
 
-    border = "-" * (skill_width + value_width + 5)
+    border = "-" * (skill_width + value_width + 8)
     header = (
         "|  " + "Skill -> Upgrade".center(skill_width)
         + " | " + "Innate".center(value_width) + " |"
     )
-    body = [
-        "|  " + row["label"].center(skill_width)
-        + " | " + row["pre_branch"][100].center(value_width) + " |"
-        for row in rows
-    ]
+    body = []
+    for row in rows:
+        for index, label in enumerate(
+                wrap_skill_chain_label(row["label"], skill_width)):
+            value = row["pre_branch"][100] if index == 0 else ""
+            body.append(
+                "|  " + label.center(skill_width)
+                + " | " + value.center(value_width) + " |"
+            )
 
     return "\n".join([border, header, border, *body, border])
 
 
-def build_skill_charts(rows, scenario_groups, max_width=74, include_pre_branch=True):
+def build_skill_charts(rows, scenario_groups, max_width=79, include_pre_branch=True):
     # Builds self-contained ML charts without redundant pre-branch columns.
     # Monsters with no valid ML scenarios retain a compact recruitment chart
     # so their innate skills remain visible and all other skills show "-".
@@ -1744,7 +1796,7 @@ def format_header_stats(label, stats):
         for stat in STATS
     )
 
-    return f"{label} {values}"
+    return f"{label:>11} {values}"
 
 
 def build_monster_header(monster):
@@ -2146,9 +2198,11 @@ def generate_monster_block(monster_data, game_data, bard_entries=None, sections=
                 analysis, monster.possible_skills
             )
             if unavailable_skills:
-                body_sections.append(
-                    "Unavailable: " + ", ".join(unavailable_skills)
-                )
+                body_sections.append(textwrap.fill(
+                    "Unavailable: " + ", ".join(unavailable_skills),
+                    width=79,
+                    subsequent_indent="             "
+                ))
 
     if "bard" in selected:
         bard_block = format_bard_boosts(monster_data, bard_entries or [])
@@ -2176,9 +2230,9 @@ def generate_full_compendium(bard_data_path=None, monster_names=None, sections=N
             raise ValueError("Unsupported or malformed Bard block data: {}".format(bard_data_path))
         bard_entries = bard_data["entries"]
 
-    print("=" * 90)
+    print("=" * 79)
     print("DWM1 FOREIGN MASTER MONSTER COMPENDIUM")
-    print("=" * 90)
+    print("=" * 79)
 
     # Run the combo-recipe audit once before generating monsters.
     audit_messages = audit_combo_recipes(game_data)
@@ -2241,7 +2295,7 @@ def generate_full_compendium(bard_data_path=None, monster_names=None, sections=N
                 skipped += 1
                 continue
 
-            print("\n" + "=" * 90, "\n")
+            print("\n" + "=" * 79 + "\n")
             print(block)
 
             generated += 1
