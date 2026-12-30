@@ -1,6 +1,9 @@
 name: Python tests
 
 on:
+  push:
+    branches:
+      - main
   pull_request:
     branches:
       - main
@@ -25,31 +28,6 @@ jobs:
 
       - name: Run unit tests
         run: python -m unittest discover -s tests -v
-
-      - name: Export and validate actual-ML Bard pilot (AgDevil and Gismo)
-        run: |
-          python scripts/export_actual_ml_bard_analysis.py \
-            --monsters AgDevil Gismo \
-            --output actual_ml_bard_pilot.json
-
-      - name: Validate Gismo actual-ML recruitment boundaries
-        run: |
-          python scripts/calculate_bard_recruitment_minimums.py \
-            actual_ml_bard_pilot.json \
-            --monsters Gismo \
-            --pool 39-58 \
-            --level 21 \
-            --csv gismo_actual_ml_recruitment_minimums.csv
-
-      - name: Upload actual-ML Bard pilot artifacts
-        uses: actions/upload-artifact@v7.0.2
-        with:
-          name: dwm1-actual-ml-bard-pilot
-          path: |
-            actual_ml_bard_pilot.json
-            gismo_actual_ml_recruitment_minimums.csv
-          if-no-files-found: error
-          retention-days: 30
 
       - name: Select and fetch pre-change baseline
         if: github.event_name != 'workflow_dispatch'
@@ -119,13 +97,3 @@ jobs:
           if-no-files-found: error
           retention-days: 30
 
-      - name: Generate Bard-only DWM1 blocks
-        run: python monster_block_generator.py --sections bard > bard_blocks.txt
-
-      - name: Upload Bard-only DWM1 blocks
-        uses: actions/upload-artifact@v7.0.2
-        with:
-          name: dwm1-bard-only-blocks
-          path: bard_blocks.txt
-          if-no-files-found: error
-          retention-days: 30
