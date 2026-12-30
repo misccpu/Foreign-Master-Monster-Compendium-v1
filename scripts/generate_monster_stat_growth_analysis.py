@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Analyze monster stat-growth profiles without treating profile IDs as stat values."""
+"""Analyze monster stat-growth parameters without confusing them with actual stat values."""
 from __future__ import annotations
 
 import argparse
@@ -13,7 +13,7 @@ STATS = ("hp", "mp", "atk", "def", "agl", "int")
 MILESTONE_LEVELS = (10, 20, 40, 60, 80)
 FIELDS = [
     "game", "monster_id", "name", "family", "max_level", "exp_growth",
-    *[f"{stat}_growth_profile_id" for stat in STATS],
+    *[f"{stat}_growth_parameter" for stat in STATS],
     *[f"{stat}_growth_to_max_level" for stat in STATS],
     *[f"{stat}_growth_to_level_{level}" for level in MILESTONE_LEVELS for stat in STATS],
     *[f"{stat}_growth_percentile" for stat in STATS],
@@ -65,7 +65,7 @@ def build_analysis(
         for stat in STATS:
             profile_id = int(monster[stat])
             if str(profile_id) not in at_max or str(profile_id) not in level_one:
-                raise ValueError(f"Unknown growth profile {profile_id} for {monster['name']} {stat}")
+                raise ValueError(f"Unknown DWM1 growth-curve parameter {profile_id} for {monster['name']} {stat}")
             growth[stat] = int(at_max[str(profile_id)]) - int(level_one[str(profile_id)])
         dwm1_rows.append((monster, growth))
 
@@ -89,7 +89,7 @@ def build_analysis(
                 "exp_growth": monster["exp"],
             })
             for stat in STATS:
-                row[f"{stat}_growth_profile_id"] = monster[stat]
+                row[f"{stat}_growth_parameter"] = monster[stat]
             if game == "DWM1":
                 growth = next(values for source, values in dwm1_rows if source["monster_id"] == monster["monster_id"])
                 stat_ranks = []
@@ -109,7 +109,7 @@ def build_analysis(
                 row["equal_weight_growth_percentile_mean"] = fmt(sum(stat_ranks) / len(stat_ranks))
                 row["growth_data_status"] = "derived_from_dwm1_growth_table"
             else:
-                row["growth_data_status"] = "profile_ids_only_dwm2_growth_table_missing"
+                row["growth_data_status"] = "community_growth_parameters_only_increment_table_incomplete"
             output.append(row)
     output.sort(key=lambda row: (row["game"], int(row["monster_id"])))
     return output
