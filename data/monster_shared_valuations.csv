@@ -301,10 +301,10 @@ dwm2:345,Poseidon,dwm2_only,no_matching_dwm1_record,1,Water,,,,,Poseidon,345,4,A
 dwm2:361,PsychoPiz,dwm2_only,no_matching_dwm1_record,1,???,,,,,PsychoPiz,361,4,A,4,A,dwm2_only
 dwm2:359,AsuraZoma,dwm2_only,no_matching_dwm1_record,1,???,,,,,AsuraZoma,359,4.5,A,4.5,A,dwm2_only
 shared:mirudraas:1,Mirudraas,shared,case_insensitive_name_and_occurrence,1,???,Mirudraas,208,4.5,A,Mirudraas,363,4,A,4.5,A,higher_of_dwm1_and_dwm2
-dwm2:370,Orgodemir,dwm2_only_duplicate_name,unmatched_same_name_occurrence_review,1,???,,,,,Orgodemir,370,4.5,A,4.5,A,dwm2_only
+dwm2:370,Orgodemir,dwm2_only_form,known_distinct_form_without_dwm1_counterpart,1,???,,,,,Orgodemir,370,4.5,A,4.5,A,dwm2_only
 shared:deathmore:1,DeathMore,shared,case_insensitive_name_and_occurrence,1,???,DeathMore,211,5,S,DeathMore,366,4,A,5,S,higher_of_dwm1_and_dwm2
 shared:mirudraas:2,Mirudraas,shared,case_insensitive_name_and_occurrence,2,???,Mirudraas,209,5,S,Mirudraas,364,4.5,A,5,S,higher_of_dwm1_and_dwm2
-dwm2:371,Orgodemir,dwm2_only_duplicate_name,unmatched_same_name_occurrence_review,2,???,,,,,Orgodemir,371,5,S,5,S,dwm2_only
+dwm2:371,Orgodemir,dwm2_only_form,known_distinct_form_without_dwm1_counterpart,2,???,,,,,Orgodemir,371,5,S,5,S,dwm2_only
 dwm2:164,Warubou,dwm2_only,no_matching_dwm1_record,1,Plant,,,,,Warubou,164,5,S,5,S,dwm2_only
 shared:watabou,Watabou,shared,case_insensitive_name_and_occurrence,1,Plant,Watabou,109,5,S,Watabou,165,5,S,5,S,higher_of_dwm1_and_dwm2
 dwm2:26,WonderEgg,dwm2_only,no_matching_dwm1_record,1,Slime,,,,,WonderEgg,26,5,S,5,S,dwm2_only
