@@ -644,7 +644,7 @@ def get_skill_chain_chart_data(
 
     for chain in chains:
         row = {
-            "label": " -> ".join(chain),
+            "label": " > ".join(chain),
             "pre_branch": {},
             "scenarios": {}
         }
@@ -733,7 +733,7 @@ def format_skill_acquisitions(acquisitions):
         while values and values[-1] == "-":
             values.pop()
 
-    return " -> ".join(values) if values else "-"
+    return " > ".join(values) if values else "-"
 
 
 def format_skill_chain_row(row):
@@ -977,12 +977,12 @@ def build_skill_chart_header(widths, scenario_groups, include_pre_branch=True):
 
 def wrap_skill_chain_label(label, width):
     """Wrap a skill chain at upgrade boundaries without changing its text."""
-    parts = label.split(" -> ")
+    parts = label.split(" > ")
     wrapped = []
     current = ""
 
     for part in parts:
-        candidate = part if not current else current + " -> " + part
+        candidate = part if not current else current + " > " + part
         if current and len(candidate) > width:
             wrapped.append(current)
             current = part
@@ -1809,7 +1809,7 @@ def build_monster_header(monster):
     )
 
     lines.append(
-        f"{monster.data.name} Lv. {monster.level}"
+        f"~{monster.data.name} Lv. {monster.level}"
         f"/{monster.data.max_level}{over_level}"
         f" | Pool: {monster.data.pool}"
     )
@@ -1856,7 +1856,7 @@ def sort_skill_chart_rows(rows):
         has_innate = False
 
         for acquisition in acquisitions:
-            values = acquisition.split(" -> ")
+            values = acquisition.split(" > ")
 
             learned_values = [
                 value for value in values
@@ -1879,7 +1879,7 @@ def sort_skill_chart_rows(rows):
         else:
             first_level = float("inf")
 
-        starting_skill = row["label"].split(" -> ")[0].lower()
+        starting_skill = row["label"].split(" > ")[0].lower()
 
         return chain_length, first_level, starting_skill
 
@@ -2314,7 +2314,8 @@ def generate_full_compendium(bard_data_path=None, monster_names=None, sections=N
 
     print("\n" + "=" * 79)
     print("GENERATION COMPLETE")
-    print("=" * 79, "\n")
+    print("=" * 79)
+    print()
     print("Total Foreign Master entries: {}".format(total_entries))
     print("Successfully generated:       {}".format(generated))
     print("Skipped (no selected content): {}".format(skipped))
