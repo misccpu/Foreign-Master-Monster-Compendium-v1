@@ -52,7 +52,21 @@ jobs:
             echo "Bard-only preview is unchanged."
           else
             git commit -m "Generate validated Bard-only preview"
-            git push
+
+            # Analysis can take a while, so main may advance after checkout.
+            # Rebase the generated preview commit onto the latest main and
+            # retry if another commit lands between fetch and push.
+            for attempt in 1 2 3; do
+              git fetch origin main
+              git rebase origin/main
+              if git push origin HEAD:main; then
+                exit 0
+              fi
+              echo "Push raced with another main update (attempt $attempt/3). Retrying..."
+            done
+
+            echo "Unable to publish Bard preview after 3 attempts." >&2
+            exit 1
           fi
 
       - name: Upload actual-ML Bard analysis artifacts
