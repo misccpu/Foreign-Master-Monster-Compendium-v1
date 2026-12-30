@@ -852,12 +852,15 @@ def get_skill_chart_column_widths(rows, scenario_groups, include_pre_branch=True
 
 def split_skill_chart_scenarios(rows, scenario_groups, max_width=74):
     # Divides consecutive ML scenario groups into charts that fit the width.
+    # ML charts are self-contained, so pre-branch columns are never included.
     batches = []
     current_batch = []
 
     for group in scenario_groups:
         candidate = current_batch + [group]
-        widths = get_skill_chart_column_widths(rows, candidate)
+        widths = get_skill_chart_column_widths(
+            rows, candidate, include_pre_branch=False
+        )
 
         total_width = (
             widths["skill"]
@@ -1047,44 +1050,36 @@ def build_skill_chart(rows, scenario_groups, include_pre_branch=True):
 
 
 def build_skill_charts(rows, scenario_groups, max_width=74, include_pre_branch=True):
-    # Builds and stacks charts using consecutive batches of ML scenarios.
+    # Builds self-contained ML charts without redundant pre-branch columns.
+    # Monsters with no valid ML scenarios retain a compact recruitment chart
+    # so their innate skills remain visible and all other skills show "-".
+    if not scenario_groups:
+        return build_skill_chart(rows, [], include_pre_branch=True)
+
     scenario_batches = split_skill_chart_scenarios(
         rows, scenario_groups, max_width
     )
 
-    if not any(
-        any(char.isdigit() for char in row["scenarios"][group["representative"]][percentage])
-        for row in rows
-        for group in scenario_groups
-        for percentage in (100, 80)
-    ):
-        return build_skill_chart(rows, [], include_pre_branch=True)
-
-    # Preserve the complete chart when only one batch is needed.
+    # Every ML chart carries pre-branch acquisitions in its scenario values.
+    # This keeps each chart independently readable and avoids duplicate columns.
     if len(scenario_batches) <= 1:
-        return build_skill_chart(rows, scenario_groups)
+        return build_skill_chart(
+            rows, scenario_groups, include_pre_branch=False
+        )
 
     charts = []
 
-    for index, batch in enumerate(scenario_batches):
-        if index == 0:
-            # The first chart includes every chain and pre-branch result.
-            chart_rows = rows
-        else:
-            # Later charts include only chains with post-branch acquisitions.
-            chart_rows = [
-                row for row in rows
-                if any(
-                    row["scenarios"][group["representative"]][percentage]
-                    != "-"
-                    for group in batch
-                    for percentage in (100, 80)
-                )
-            ]
+    for batch in scenario_batches:
+        chart_rows = [
+            row for row in rows
+            if any(
+                row["scenarios"][group["representative"]][percentage] != "-"
+                for group in batch
+                for percentage in (100, 80)
+            )
+        ]
 
-        if index == 0:
-            charts.append(build_skill_chart(chart_rows, batch))
-        else:
+        if chart_rows:
             charts.append(
                 build_skill_chart(
                     chart_rows,
