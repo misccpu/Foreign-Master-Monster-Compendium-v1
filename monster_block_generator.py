@@ -1989,7 +1989,7 @@ def format_bard_boosts(monster_data, bard_entries):
     for row_data in merged_rows:
         stat_cells = " ".join(
             "{:>{}}".format(row_data["visible_stats"][stat], stat_cells_width)
-            if stat in row_data["visible_stats"] else " " * stat_cells_width
+            if stat in row_data["visible_stats"] else "-" * stat_cells_width
             for stat in STATS
         )
         ml_label = format_ml_range(row_data["offsets"])
@@ -2011,7 +2011,7 @@ def format_bard_boosts(monster_data, bard_entries):
         marker = {
             "MIN": ">=",
             "MAX": "<=",
-            "BOTH": "==",
+            "BOTH": "",
         }[row_data["boundary"]]
         second_line = "{:>{}} {:<{}} {:>{}} {:<{}}{}{}".format(
             "", ml_width,
