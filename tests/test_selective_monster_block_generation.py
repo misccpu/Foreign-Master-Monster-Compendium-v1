@@ -32,6 +32,7 @@ class TestSelectiveMonsterBlockGeneration(unittest.TestCase):
         self.assertEqual(default, explicit)
         self.assertIn("LizardFly", default)
         self.assertIn("Resistances:", default)
+        self.assertIn("!Minimums:", default)
 
     def test_resistance_only_includes_header_and_resistances(self):
         with patch.object(mbg, "analyze_monster") as analyze:
