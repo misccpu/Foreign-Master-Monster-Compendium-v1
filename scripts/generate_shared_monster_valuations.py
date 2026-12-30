@@ -20,6 +20,9 @@ DEFAULT_OUTPUT = DEFAULT_DATA_DIR / "monster_shared_valuations.csv"
 # changed; this map is only for cross-game identity matching.
 NAME_ALIASES = {"anteater": "antbear"}
 
+# Repeated names that identify known, distinct monster forms.
+MULTI_FORM_NAMES = {"orgodemir", "mirudraas", "dracolord", "deathmore"}
+
 FIELDS = [
     "valuation_id", "canonical_name", "identity_status", "identity_basis",
     "name_occurrence", "family",
@@ -104,7 +107,10 @@ def build_shared_valuations(
                 tier_basis = "dwm1_only"
             else:
                 assert b is not None
-                if len(right) > 1:
+                if key in MULTI_FORM_NAMES:
+                    status = "dwm2_only_form"
+                    basis = "known_distinct_form_without_dwm1_counterpart"
+                elif len(right) > 1:
                     status = "dwm2_only_duplicate_name"
                     basis = "unmatched_same_name_occurrence_review"
                     review_count += 1
@@ -150,7 +156,8 @@ def build_shared_valuations(
         "valuation_count": len(output),
         "shared_identity_count": sum(row["identity_status"] == "shared" for row in output),
         "dwm1_only_count": sum(row["identity_status"] == "dwm1_only" for row in output),
-        "dwm2_only_count": sum(row["identity_status"] == "dwm2_only" for row in output),
+        "dwm2_only_count": sum(row["identity_status"] in {"dwm2_only", "dwm2_only_form"} for row in output),
+        "known_form_count": sum(row["identity_status"] == "dwm2_only_form" for row in output),
         "duplicate_name_review_count": review_count,
     }
     return output, summary
