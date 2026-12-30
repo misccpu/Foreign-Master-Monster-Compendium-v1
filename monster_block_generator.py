@@ -813,7 +813,7 @@ def get_skill_chart_column_widths(
     # Leave room for the longest skill-chain label, then cap the chart at
     # the document's 79-character soft limit. Long labels wrap in the body.
     skill_width = max(
-        len("Skill -> Upgrade"),
+        len("Skill"),
         *(len(row["label"]) for row in rows)
     )
 
@@ -1105,7 +1105,7 @@ def build_innate_skill_chart(rows):
         *(len(row["pre_branch"][100]) for row in rows)
     )
     skill_width = max(
-        len("Skill -> Upgrade"),
+        len("Skill"),
         *(len(row["label"]) for row in rows)
     )
     skill_width = min(skill_width, 79 - value_width - 8)
