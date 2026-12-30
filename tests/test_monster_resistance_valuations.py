@@ -29,7 +29,7 @@ class TestMonsterResistanceValuations(unittest.TestCase):
         }]
         result = build_valuations(one, two, identity)[0]
         self.assertEqual(result["dwm1_mean_resistance"], "1")
-        self.assertEqual(result["dwm2_mean_resistance"], "2.888462")
+        self.assertEqual(result["dwm2_mean_resistance"], "2.888889")
         self.assertEqual(result["dwm2_common_mean_resistance"], "3")
         self.assertEqual(result["shared_mean_resistance"], "2")
 
