@@ -1037,10 +1037,10 @@ Copycat,269,Droll,191,PomPomBom,271,specific_monster,,,,mitchhymel/dwm2l:databas
 Copycat,269,Gasgon,39,PomPomBom,271,specific_monster,,,,mitchhymel/dwm2l:databaseprep/recipes.txt (community guide compilation),1040
 FoxFire,261,BeastFamily,,PomPomBom,271,family_or_special,,,,mitchhymel/dwm2l:databaseprep/recipes.txt (community guide compilation),1041
 DeadNoble,263,Octoraid,343,Niterich,272,specific_monster,,,,mitchhymel/dwm2l:databaseprep/recipes.txt (community guide compilation),1042
-DeadNoble,263,Roboster,298,Niterich,272,specific_monster,,,,mitchhymel/dwm2l:databaseprep/recipes.txt (community guide compilation),1043
+DeadNoble,263,Roboster2,298,Niterich,272,specific_monster,,,,mitchhymel/dwm2l:databaseprep/recipes.txt (community guide compilation),1043
 DeadNoble,263,Serpentia,63,Niterich,272,specific_monster,,,,mitchhymel/dwm2l:databaseprep/recipes.txt (community guide compilation),1044
 Skeletor,266,Octoraid,343,Niterich,272,specific_monster,,,,mitchhymel/dwm2l:databaseprep/recipes.txt (community guide compilation),1045
-Skeletor,266,Roboster,298,Niterich,272,specific_monster,,,,mitchhymel/dwm2l:databaseprep/recipes.txt (community guide compilation),1046
+Skeletor,266,Roboster2,298,Niterich,272,specific_monster,,,,mitchhymel/dwm2l:databaseprep/recipes.txt (community guide compilation),1046
 Skeletor,266,Serpentia,63,Niterich,272,specific_monster,,,,mitchhymel/dwm2l:databaseprep/recipes.txt (community guide compilation),1047
 MaterialFamily,,SlimeFamily,,JewelBag,281,family_or_special,,,,mitchhymel/dwm2l:databaseprep/recipes.txt (community guide compilation),1049
 MaterialFamily,,DragonFamily,,EvilWand,282,family_or_special,,,,mitchhymel/dwm2l:databaseprep/recipes.txt (community guide compilation),1050
@@ -1063,7 +1063,7 @@ StoneMan,307,RockSlime,13,Voodoll,291,specific_monster,,,,mitchhymel/dwm2l:datab
 MaterialFamily,,Lipsy,182,Voodoll,291,family_or_special,,,,mitchhymel/dwm2l:databaseprep/recipes.txt (community guide compilation),1067
 Puppetor,289,DemonFamily,,Voodoll,291,family_or_special,,,,mitchhymel/dwm2l:databaseprep/recipes.txt (community guide compilation),1068
 Roboster,297,DragonFamily,,MetalDrak,292,family_or_special,,,,mitchhymel/dwm2l:databaseprep/recipes.txt (community guide compilation),1069
-Roboster,298,DragonFamily,,MetalDrak,292,family_or_special,,,,mitchhymel/dwm2l:databaseprep/recipes.txt (community guide compilation),1070
+Roboster2,298,DragonFamily,,MetalDrak,292,family_or_special,,,,mitchhymel/dwm2l:databaseprep/recipes.txt (community guide compilation),1070
 MaterialFamily,,Andreal,51,MetalDrak,292,family_or_special,,,,mitchhymel/dwm2l:databaseprep/recipes.txt (community guide compilation),1071
 StoneMan,307,Spikerous,55,MetalDrak,292,specific_monster,,,,mitchhymel/dwm2l:databaseprep/recipes.txt (community guide compilation),1072
 StoneMan,307,GreatDrak,56,MetalDrak,292,specific_monster,,,,mitchhymel/dwm2l:databaseprep/recipes.txt (community guide compilation),1073
@@ -1088,7 +1088,7 @@ StoneMan,307,Phoenix,124,SabreMan,294,specific_monster,,,,mitchhymel/dwm2l:datab
 StoneMan,307,FunkyBird,128,SabreMan,294,specific_monster,,,,mitchhymel/dwm2l:databaseprep/recipes.txt (community guide compilation),1092
 MaterialFamily,,GiantWorm,181,SabreMan,294,family_or_special,,,,mitchhymel/dwm2l:databaseprep/recipes.txt (community guide compilation),1093
 Roboster,297,BirdFamily,,CurseLamp,295,family_or_special,,,,mitchhymel/dwm2l:databaseprep/recipes.txt (community guide compilation),1094
-Roboster,298,BirdFamily,,CurseLamp,295,family_or_special,,,,mitchhymel/dwm2l:databaseprep/recipes.txt (community guide compilation),1095
+Roboster2,298,BirdFamily,,CurseLamp,295,family_or_special,,,,mitchhymel/dwm2l:databaseprep/recipes.txt (community guide compilation),1095
 MaterialFamily,,WingTree,144,CurseLamp,295,family_or_special,,,,mitchhymel/dwm2l:databaseprep/recipes.txt (community guide compilation),1096
 MaterialFamily,,WaterFamily,,Brushead,296,family_or_special,,,,mitchhymel/dwm2l:databaseprep/recipes.txt (community guide compilation),1097
 Puppetor,289,Demonite,214,Brushead,296,specific_monster,,,,mitchhymel/dwm2l:databaseprep/recipes.txt (community guide compilation),1098
@@ -1106,7 +1106,7 @@ MaterialFamily,,Grizzly,85,Roboster,297,family_or_special,,,,mitchhymel/dwm2l:da
 MaterialFamily,,Trumpeter,95,Roboster,297,family_or_special,,,,mitchhymel/dwm2l:databaseprep/recipes.txt (community guide compilation),1110
 MaterialFamily,,KingLeo,96,Roboster,297,family_or_special,,,,mitchhymel/dwm2l:databaseprep/recipes.txt (community guide compilation),1111
 MaterialFamily,,SkulRider,217,Roboster,297,family_or_special,,,,mitchhymel/dwm2l:databaseprep/recipes.txt (community guide compilation),1112
-Roboster,297,Roboster,297,Roboster,298,specific_monster,PlusTen,,,mitchhymel/dwm2l:databaseprep/recipes.txt (community guide compilation),1113
+Roboster,297,Roboster,297,Roboster2,298,specific_monster,PlusTen,,,mitchhymel/dwm2l:databaseprep/recipes.txt (community guide compilation),1113
 Gismo,300,DemonFamily,,EvilPot,299,family_or_special,,,,mitchhymel/dwm2l:databaseprep/recipes.txt (community guide compilation),1114
 MaterialFamily,,Snaily,5,EvilPot,299,family_or_special,,,,mitchhymel/dwm2l:databaseprep/recipes.txt (community guide compilation),1115
 Mimic,303,Scallopa,333,EvilPot,299,specific_monster,,,,mitchhymel/dwm2l:databaseprep/recipes.txt (community guide compilation),1116
@@ -1140,7 +1140,7 @@ MetalDrak,292,BossTroll,229,LavaMan,301,specific_monster,,,,mitchhymel/dwm2l:dat
 MetalDrak,292,Skullgon,247,IceMan,302,specific_monster,,,,mitchhymel/dwm2l:databaseprep/recipes.txt (community guide compilation),1144
 MetalDrak,292,WhiteKing,264,IceMan,302,specific_monster,,,,mitchhymel/dwm2l:databaseprep/recipes.txt (community guide compilation),1145
 Roboster,297,KingLeo,96,IceMan,302,specific_monster,,,,mitchhymel/dwm2l:databaseprep/recipes.txt (community guide compilation),1146
-Roboster,298,KingLeo,96,IceMan,302,specific_monster,,,,mitchhymel/dwm2l:databaseprep/recipes.txt (community guide compilation),1147
+Roboster2,298,KingLeo,96,IceMan,302,specific_monster,,,,mitchhymel/dwm2l:databaseprep/recipes.txt (community guide compilation),1147
 Roboster,297,ZombieFamily,,Mimic,303,family_or_special,,,,mitchhymel/dwm2l:databaseprep/recipes.txt (community guide compilation),1148
 Roboster,297,RushFish,328,Mimic,303,specific_monster,,,,mitchhymel/dwm2l:databaseprep/recipes.txt (community guide compilation),1149
 MaterialFamily,,BoxSlime,8,Mimic,303,family_or_special,,,,mitchhymel/dwm2l:databaseprep/recipes.txt (community guide compilation),1150
@@ -1159,7 +1159,7 @@ LavaMan,301,BossTroll,229,GoldGolem,309,specific_monster,,,,mitchhymel/dwm2l:dat
 GoldGolem,309,MetalKing,23,DarkMate,310,specific_monster,,,,mitchhymel/dwm2l:databaseprep/recipes.txt (community guide compilation),1163
 MaterialFamily,,EvilArmor,236,ProtoMech,311,family_or_special,,,,mitchhymel/dwm2l:databaseprep/recipes.txt (community guide compilation),1164
 Roboster,297,SlimeFamily,,ProtoMech,311,family_or_special,,,,mitchhymel/dwm2l:databaseprep/recipes.txt (community guide compilation),1165
-Roboster,298,SlimeFamily,,ProtoMech,311,family_or_special,,,,mitchhymel/dwm2l:databaseprep/recipes.txt (community guide compilation),1166
+Roboster2,298,SlimeFamily,,ProtoMech,311,family_or_special,,,,mitchhymel/dwm2l:databaseprep/recipes.txt (community guide compilation),1166
 RogueNite,288,DemonFamily,,ProtoMech,311,family_or_special,,,,mitchhymel/dwm2l:databaseprep/recipes.txt (community guide compilation),1167
 Gismo,300,KingSlime,16,CloudKing,312,specific_monster,,,,mitchhymel/dwm2l:databaseprep/recipes.txt (community guide compilation),1168
 Gismo,300,SpotKing,19,CloudKing,312,specific_monster,,,,mitchhymel/dwm2l:databaseprep/recipes.txt (community guide compilation),1169
