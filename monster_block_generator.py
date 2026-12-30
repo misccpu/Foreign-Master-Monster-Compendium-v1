@@ -2043,8 +2043,8 @@ def format_bard_boosts(monster_data, bard_entries):
         "  ML     VISITS  PREP  SIGN  HP  MP  ATK DEF AGL INT",
     ]
     for row in merged_rows:
-        stat_cells = "  ".join(
-            "{:>2}".format(row["profile"].get(stat, "--")) for stat in STATS
+        stat_cells = " ".join(
+            "{:>3}".format(row["profile"].get(stat, "--")) for stat in STATS
         )
         lines.append(
             "  {:<6} {:>6}  {:>5}  {:>2}   {}".format(
