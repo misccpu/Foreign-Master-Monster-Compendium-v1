@@ -34,7 +34,7 @@ class TestMonsterStatGrowthAnalysis(unittest.TestCase):
         self.assertEqual(first["atk_growth_to_max_level"], "8")
         self.assertEqual(first["growth_data_status"], "derived_from_dwm1_growth_table")
         second = result[1]
-        self.assertEqual(second["growth_data_status"], "profile_ids_only_dwm2_growth_table_missing")
+        self.assertEqual(second["growth_data_status"], "community_growth_parameters_only_increment_table_incomplete")
         self.assertEqual(second["hp_growth_to_max_level"], "")
 
     def test_fixed_level_milestones_are_only_populated_when_reachable(self):
@@ -63,7 +63,7 @@ class TestMonsterStatGrowthAnalysis(unittest.TestCase):
         self.assertEqual(sum(row["game"] == "DWM1" for row in rows), 215)
         self.assertEqual(sum(row["game"] == "DWM2" for row in rows), 312)
         self.assertTrue(all(row["growth_data_status"] == "derived_from_dwm1_growth_table" for row in rows if row["game"] == "DWM1"))
-        self.assertTrue(all(row["growth_data_status"] == "profile_ids_only_dwm2_growth_table_missing" for row in rows if row["game"] == "DWM2"))
+        self.assertTrue(all(row["growth_data_status"] == "community_growth_parameters_only_increment_table_incomplete" for row in rows if row["game"] == "DWM2"))
 
 
 if __name__ == "__main__":
