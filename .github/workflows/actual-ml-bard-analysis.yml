@@ -2,18 +2,6 @@ name: Actual-ML Bard analysis
 
 on:
   workflow_dispatch:
-  push:
-    branches:
-      - main
-    paths:
-      - "bard_analysis.py"
-      - "monster_block_generator.py"
-      - "scripts/export_actual_ml_bard_analysis.py"
-      - "scripts/export_full_bard_analysis.py"
-      - "scripts/calculate_bard_recruitment_minimums.py"
-      - "scripts/export_bard_block_data.py"
-      - "data/**"
-      - ".github/workflows/actual-ml-bard-analysis.yml"
 
 jobs:
   analyze:
