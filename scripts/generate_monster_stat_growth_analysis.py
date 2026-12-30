@@ -63,10 +63,10 @@ def build_analysis(
         at_max = growth_by_level[max_level]
         growth = {}
         for stat in STATS:
-            profile_id = int(monster[stat])
-            if str(profile_id) not in at_max or str(profile_id) not in level_one:
-                raise ValueError(f"Unknown DWM1 growth-curve parameter {profile_id} for {monster['name']} {stat}")
-            growth[stat] = int(at_max[str(profile_id)]) - int(level_one[str(profile_id)])
+            growth_parameter = int(monster[stat])
+            if str(growth_parameter) not in at_max or str(growth_parameter) not in level_one:
+                raise ValueError(f"Unknown DWM1 growth-curve parameter {growth_parameter} for {monster['name']} {stat}")
+            growth[stat] = int(at_max[str(growth_parameter)]) - int(level_one[str(growth_parameter)])
         dwm1_rows.append((monster, growth))
 
     ranks = {
@@ -102,9 +102,9 @@ def build_analysis(
                     if max_level >= level:
                         milestone = growth_by_level[level]
                         for stat in STATS:
-                            profile_id = monster[stat]
+                            growth_parameter = monster[stat]
                             row[f"{stat}_growth_to_level_{level}"] = str(
-                                int(milestone[profile_id]) - int(level_one[profile_id])
+                                int(milestone[growth_parameter]) - int(level_one[growth_parameter])
                             )
                 row["equal_weight_growth_percentile_mean"] = fmt(sum(stat_ranks) / len(stat_ranks))
                 row["growth_data_status"] = "derived_from_dwm1_growth_table"
