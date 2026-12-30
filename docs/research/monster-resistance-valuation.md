@@ -29,7 +29,8 @@ The output also retains counts of weaknesses (0), strong protections (2 or 3), a
 
 ## Files
 
-- Generated output: `data/monster_resistance_valuations.csv`
+- Bot-facing native-ID profiles: `data/monster_resistance_profiles.csv` (one row per game/monster ID, with A–Z and Water where applicable).
+- Shared summary and full cross-game comparison: `data/monster_resistance_valuations.csv`
 - Generator: `scripts/generate_monster_resistance_valuations.py`
 
 ## Interpretation cautions
