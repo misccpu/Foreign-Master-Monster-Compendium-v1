@@ -8,7 +8,7 @@ class TestInnateUpgradeChains(unittest.TestCase):
 
     def test_skill_chart_border_matches_enclosed_row_width(self):
         rows = [{
-            "label": "Skill -> Upgrade",
+            "label": "Skill > Upgrade",
             "pre_branch": {100: "*", 80: "*"},
             "scenarios": {},
         }]
@@ -139,7 +139,7 @@ class TestInnateUpgradeChains(unittest.TestCase):
 
         formatted = mbg.format_skill_acquisitions(acquisitions)
 
-        self.assertEqual(formatted, "12 -> -")
+        self.assertEqual(formatted, "12 > -")
 
     def test_amberweed_innate_upgrade_chain_appears_in_generated_block(self):
         game_data = mbg.load_game_data()
@@ -207,10 +207,10 @@ class TestInnateUpgradeChains(unittest.TestCase):
         )
         row = mbg.format_skill_chain_row(rows[0])
 
-        self.assertEqual(row["pre_branch"][100], "* -> -")
-        self.assertEqual(row["pre_branch"][80], "* -> -")
-        self.assertEqual(row["scenarios"][20][100], "* -> -")
-        self.assertEqual(row["scenarios"][20][80], "* -> -")
+        self.assertEqual(row["pre_branch"][100], "* > -")
+        self.assertEqual(row["pre_branch"][80], "* > -")
+        self.assertEqual(row["scenarios"][20][100], "* > -")
+        self.assertEqual(row["scenarios"][20][80], "* > -")
 
     def test_innate_only_chain_is_preserved_without_scenarios(self):
         chains = [["Heal", "HealAll"]]
@@ -222,8 +222,8 @@ class TestInnateUpgradeChains(unittest.TestCase):
         )
         row = mbg.format_skill_chain_row(rows[0])
 
-        self.assertEqual(row["pre_branch"][100], "* -> -")
-        self.assertEqual(row["pre_branch"][80], "* -> -")
+        self.assertEqual(row["pre_branch"][100], "* > -")
+        self.assertEqual(row["pre_branch"][80], "* > -")
         self.assertEqual(row["scenarios"], {})
 
 
