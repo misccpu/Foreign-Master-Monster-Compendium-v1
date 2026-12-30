@@ -60,7 +60,7 @@ class TestBardBlockFormatting(unittest.TestCase):
         entries = [
             self.make_entry(43, "maximum", self.maximum_stats(int=66), [41],
                             ["K.O.Dance", "Imitate", "Hustle"], 64),
-            self.make_entry(44, "minimum", self.minimum_stats(int=85), [42],
+            self.make_entry(44, "minimum", self.minimum_stats(int=74), [42],
                             ["K.O.Dance", "Imitate"], 60),
             self.make_entry(45, "minimum", self.minimum_stats(int=74), [42],
                             ["Imitate"], 60),
