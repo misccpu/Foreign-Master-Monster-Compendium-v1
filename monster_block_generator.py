@@ -591,7 +591,9 @@ def get_unavailable_skills(analysis, possible_skills):
     ]
 
 
-def get_skill_chains(chart_data, upgrades, known_skills, possible_skills):
+def get_skill_chains(
+        chart_data, upgrades, known_skills, possible_skills,
+        include_all=False):
     # Groups acquired skills into their complete possible upgrade chains.
     skills = set(possible_skills)
     skills.update(chart_data)
@@ -622,7 +624,7 @@ def get_skill_chains(chart_data, upgrades, known_skills, possible_skills):
             current_skill = upgraded_skill
 
         # Include chains containing an acquired or known skill.
-        if any(
+        if include_all or any(
             skill in chart_data or skill in known_skills
             for skill in chain
         ):
@@ -2105,7 +2107,8 @@ def generate_monster_block(monster_data, game_data, bard_entries=None, sections=
                 chart_data,
                 game_data.upgrades,
                 monster.known_skills,
-                chart_possible_skills
+                chart_possible_skills,
+                include_all=not analysis.scenarios
             )
             chain_data = get_skill_chain_chart_data(
                 chart_data,
