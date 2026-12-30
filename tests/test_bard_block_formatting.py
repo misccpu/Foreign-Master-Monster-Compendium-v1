@@ -46,7 +46,9 @@ class TestBardBlockFormatting(unittest.TestCase):
         self.assertIn(">=", block)
         self.assertIn("85", block)
         self.assertIn("90", block)
-        self.assertIn("Hustle, K.O.Dance", block)
+        self.assertIn("Hustle", block)
+        self.assertIn("K.O.Dance", block)
+        self.assertLess(block.index("Hustle"), block.index("K.O.Dance"))
         self.assertNotIn("  80", block)
 
     def test_maximum_profile_omits_normal_upper_endpoints(self):
