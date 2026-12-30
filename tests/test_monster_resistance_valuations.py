@@ -1,6 +1,7 @@
 import unittest
 
 from scripts.generate_monster_resistance_valuations import (
+    build_profiles,
     build_valuations,
     metrics,
     percentile_ranks,
@@ -15,6 +16,16 @@ class TestMonsterResistanceValuations(unittest.TestCase):
         self.assertEqual(result["weakness"], 7)
         self.assertEqual(result["immunity"], 6)
         self.assertEqual(result["strong"], 12)
+
+    def test_profiles_are_keyed_by_game_and_native_id(self):
+        one = [{"name": "One", "monster_id": "1", "family": "Slime", **{key: "1" for key in "ABCDEFGHIJKLMNOPQRSTUVWXYZ"}}]
+        two = [{"name": "Two", "monster_id": "2", "family": "Dragon", **{key: "2" for key in "ABCDEFGHIJKLMNOPQRSTUVWXYZ"}, "~": "3"}]
+        rows = build_profiles(one, two)
+        self.assertEqual(len(rows), 2)
+        self.assertEqual((rows[0]["game"], rows[0]["monster_id"]), ("DWM1", "1"))
+        self.assertEqual(rows[0]["water"], "")
+        self.assertEqual((rows[1]["game"], rows[1]["monster_id"]), ("DWM2", "2"))
+        self.assertEqual(rows[1]["water"], "3")
 
     def test_percentiles_use_midrank_for_ties(self):
         ranks = percentile_ranks([0.0, 1.0, 1.0, 2.0])
