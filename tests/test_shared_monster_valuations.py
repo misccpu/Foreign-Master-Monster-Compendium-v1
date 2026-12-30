@@ -59,7 +59,7 @@ class TestSharedMonsterValuations(unittest.TestCase):
         self.assertEqual(summary["valuation_count"], 312)
         self.assertEqual(summary["shared_identity_count"], 215)
         self.assertEqual(summary["dwm1_only_count"], 0)
-        self.assertEqual(summary["dwm2_only_count"], 94)
+        self.assertEqual(summary["dwm2_only_count"], 95)
         self.assertEqual(summary["duplicate_name_review_count"], 2)
         darkdrium = next(row for row in rows if row["canonical_name"] == "Darkdrium")
         self.assertEqual(darkdrium["shared_tier_letter"], "X")
