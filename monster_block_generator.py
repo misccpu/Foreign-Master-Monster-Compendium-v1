@@ -2099,10 +2099,14 @@ def generate_monster_block(monster_data, game_data, bard_entries=None, sections=
                 analysis, monster.possible_skills
             )
             chart_data = get_skill_chart_data(analysis)
-            chart_possible_skills = [
-                skill for skill in monster.possible_skills
-                if skill not in unavailable_skills
-            ]
+            chart_possible_skills = (
+                monster.possible_skills
+                if not analysis.scenarios
+                else [
+                    skill for skill in monster.possible_skills
+                    if skill not in unavailable_skills
+                ]
+            )
             chains = get_skill_chains(
                 chart_data,
                 game_data.upgrades,
