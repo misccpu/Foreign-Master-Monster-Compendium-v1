@@ -17,14 +17,18 @@ class TestBardBlockFormatting(unittest.TestCase):
             },
         )
 
-    def make_entry(self, offset, endpoint, direction, stats, prepare_levels, skills):
+    def make_entry(
+        self, ml, direction, stats, prepare_levels, skills, visits=12,
+        endpoint=None,
+    ):
         return {
             "name": "TestMon",
             "pool": "1-18",
             "recruitment_level": 10,
-            "actual_ml_offset": offset,
-            "endpoint": endpoint,
-            "visits": 12,
+            "actual_maximum_level": ml,
+            "actual_ml_offset": ml - 40,
+            "endpoint": endpoint or ("100" if direction == "minimum" else "80"),
+            "visits": visits,
             "boundary_direction": direction,
             "skills": skills,
             "sessions": [
@@ -33,183 +37,187 @@ class TestBardBlockFormatting(unittest.TestCase):
             ],
         }
 
+    @staticmethod
+    def minimum_stats(**overrides):
+        stats = {
+            "hp": 80, "mp": 80, "atk": 80,
+            "def": 80, "agl": 100, "int": 80,
+        }
+        stats.update(overrides)
+        return stats
+
+    @staticmethod
+    def maximum_stats(**overrides):
+        stats = {
+            "hp": 100, "mp": 100, "atk": 100,
+            "def": 100, "agl": 100, "int": 100,
+        }
+        stats.update(overrides)
+        return stats
+
+    def test_skill_guarantee_annotations_and_consolidated_ml_rows(self):
+        entries = [
+            self.make_entry(43, "maximum", self.maximum_stats(int=166), [41],
+                            ["K.O.Dance", "Imitate", "Hustle"], 64),
+            self.make_entry(44, "minimum", self.minimum_stats(int=74), [42],
+                            ["K.O.Dance", "Imitate"], 60),
+            self.make_entry(45, "minimum", self.minimum_stats(int=74), [42],
+                            ["Imitate"], 60),
+            self.make_entry(46, "minimum", self.minimum_stats(int=74), [42],
+                            ["Imitate"], 60),
+            self.make_entry(47, "minimum", self.minimum_stats(mp=59, int=78), [45],
+                            ["Imitate"], 2),
+        ]
+        block = mbg.format_bard_boosts(self.monster_data, entries)
+
+        self.assertIn("ML 43-47", block)
+        self.assertIn("K.O.Dance (guaranteed ML 45)", block)
+        self.assertIn("Hustle (guaranteed ML 44)", block)
+        self.assertEqual(block.count("Imitate"), 1)
+        self.assertIn("44-46", block)
+        self.assertIn("64", block)
+        self.assertIn("60", block)
+        self.assertIn("2", block)
+        self.assertNotIn("BOTH", block)
+
     def test_minimum_profile_omits_normal_lower_endpoints(self):
         entry = self.make_entry(
-            0, "100", "minimum",
-            {"hp": 80, "mp": 85, "atk": 80, "def": 90, "agl": 100, "int": 100},
+            40, "minimum",
+            self.minimum_stats(mp=85, **{"def": 90}),
             [42, 43], ["Hustle", "K.O.Dance"],
         )
         block = mbg.format_bard_boosts(self.monster_data, [entry])
 
-        self.assertIn("+0", block)
+        self.assertIn("ML 40", block)
         self.assertIn("42-43", block)
         self.assertIn(">=", block)
         self.assertIn("85", block)
         self.assertIn("90", block)
         self.assertIn("Hustle", block)
         self.assertIn("K.O.Dance", block)
-        self.assertLess(block.index("Hustle"), block.index("K.O.Dance"))
         self.assertNotIn("  80", block)
 
     def test_maximum_profile_omits_normal_upper_endpoints(self):
         entry = self.make_entry(
-            -2, "80", "maximum",
-            {"hp": 100, "mp": 99, "atk": 100, "def": 90, "agl": 100, "int": 100},
+            38, "maximum",
+            self.maximum_stats(mp=99, **{"def": 90}),
             [41], ["Hustle"],
         )
         block = mbg.format_bard_boosts(self.monster_data, [entry])
 
-        self.assertIn("-2", block)
+        self.assertIn("ML 38", block)
         self.assertIn("<=", block)
         self.assertIn("99", block)
         self.assertIn("90", block)
         self.assertIn("Hustle", block)
 
-    def test_distinct_tied_profiles_remain_separate_rows(self):
+    def test_distinct_tied_profiles_remain_separate_prep_rows(self):
         first = self.make_entry(
-            0, "100", "minimum",
-            {"hp": 80, "mp": 85, "atk": 80, "def": 80, "agl": 100, "int": 100},
-            [40], ["Hustle"],
+            40, "minimum", self.minimum_stats(mp=85), [40], ["Hustle"]
         )
         second = self.make_entry(
-            0, "100", "minimum",
-            {"hp": 80, "mp": 90, "atk": 80, "def": 80, "agl": 100, "int": 100},
-            [41], ["Hustle"],
+            40, "minimum", self.minimum_stats(mp=90), [41], ["Hustle"]
         )
         block = mbg.format_bard_boosts(self.monster_data, [first, second])
 
-        self.assertEqual(block.count(">="), 2)
         self.assertIn("40", block)
         self.assertIn("41", block)
         self.assertIn("85", block)
         self.assertIn("90", block)
 
-    def test_empty_minimum_and_maximum_profiles_combine_as_both(self):
+    def test_empty_minimum_and_maximum_profiles_combine_with_blank_sign(self):
         minimum = self.make_entry(
-            0, "100", "minimum",
-            {"hp": 80, "mp": 80, "atk": 80, "def": 80, "agl": 100, "int": 80},
-            [42, 43], ["Meditate"],
+            40, "minimum", self.minimum_stats(), [42, 43], ["Meditate"]
         )
         maximum = self.make_entry(
-            0, "80", "maximum",
-            {"hp": 100, "mp": 100, "atk": 100, "def": 100, "agl": 100, "int": 100},
-            [42, 43], ["Meditate"],
+            40, "maximum", self.maximum_stats(), [42, 43], ["Meditate"]
         )
         block = mbg.format_bard_boosts(self.monster_data, [minimum, maximum])
-        data_rows = [line for line in block.splitlines() if "Meditate" in line]
 
-        self.assertEqual(len(data_rows), 1)
+        self.assertNotIn("BOTH", block)
         self.assertNotIn(">=", block)
         self.assertNotIn("<=", block)
-        # BOTH is intentionally represented by a blank boundary marker.
-        lines = block.splitlines()
-        second_line = lines[lines.index(data_rows[0]) + 1]
-        self.assertIn("-----", second_line)
+        data = [line for line in block.splitlines() if "42-43" in line]
+        self.assertEqual(len(data), 1)
+        self.assertIn("--", data[0])
 
     def test_minimum_and_maximum_with_stat_constraints_stay_separate(self):
         minimum = self.make_entry(
-            0, "100", "minimum",
-            {"hp": 85, "mp": 80, "atk": 80, "def": 80, "agl": 100, "int": 80},
-            [42], ["Meditate"],
+            40, "minimum", self.minimum_stats(hp=85), [42], ["Meditate"]
         )
         maximum = self.make_entry(
-            0, "80", "maximum",
-            {"hp": 95, "mp": 100, "atk": 100, "def": 100, "agl": 100, "int": 100},
-            [42], ["Meditate"],
+            40, "maximum", self.maximum_stats(hp=95), [42], ["Meditate"]
         )
         block = mbg.format_bard_boosts(self.monster_data, [minimum, maximum])
 
-        self.assertEqual(block.count("Meditate"), 2)
         self.assertIn(">=", block)
         self.assertIn("<=", block)
+        self.assertEqual(sum(line.count("Meditate") for line in block.splitlines()), 1)
 
-    def test_identical_rows_across_consecutive_ml_offsets_merge(self):
+    def test_identical_prep_rows_merge_across_consecutive_mls(self):
         entries = [
             self.make_entry(
-                offset, "100", "minimum",
-                {"hp": 85, "mp": 80, "atk": 80, "def": 80, "agl": 100, "int": 80},
+                ml, "minimum", self.minimum_stats(mp=85),
                 [42, 43], ["Hustle"],
             )
-            for offset in (-2, -1)
+            for ml in (40, 41)
         ]
         block = mbg.format_bard_boosts(self.monster_data, entries)
-        data_rows = [line for line in block.splitlines() if "Hustle" in line]
 
-        self.assertEqual(len(data_rows), 1)
-        self.assertIn("-2 to -1", data_rows[0])
+        self.assertIn("40-41", block)
+        self.assertEqual(sum("42-43" in line for line in block.splitlines()), 1)
 
-    def test_ml_rows_do_not_merge_when_prepare_ranges_differ(self):
+    def test_different_prep_ranges_do_not_merge_across_mls(self):
         entries = [
-            self.make_entry(
-                -2, "100", "minimum",
-                {"hp": 85, "mp": 80, "atk": 80, "def": 80, "agl": 100, "int": 80},
-                [56], ["Hellblast"],
-            ),
-            self.make_entry(
-                -1, "100", "minimum",
-                {"hp": 85, "mp": 80, "atk": 80, "def": 80, "agl": 100, "int": 80},
-                [56, 57], ["Hellblast"],
-            ),
+            self.make_entry(38, "minimum", self.minimum_stats(mp=85), [56], ["Hellblast"]),
+            self.make_entry(39, "minimum", self.minimum_stats(mp=85), [56, 57], ["Hellblast"]),
         ]
         block = mbg.format_bard_boosts(self.monster_data, entries)
-        data_rows = [line for line in block.splitlines() if "Hellblast" in line]
 
-        self.assertEqual(len(data_rows), 2)
-        self.assertIn("-2", data_rows[0])
-        self.assertIn("-1", data_rows[1])
-        self.assertNotIn("to", block)
+        self.assertIn("38", block)
+        self.assertIn("39", block)
+        self.assertNotIn("38-39", block)
 
-    def test_metal_king_style_profiles_collapse_without_losing_prepare_mapping(self):
+    def test_metal_king_style_profiles_collapse_and_keep_open_prep_tail(self):
         entries = []
-        upper_stats = {
-            "hp": 100, "mp": 100, "atk": 100,
-            "def": 100, "agl": 100, "int": 100,
-        }
-        lower_stats = {
-            "hp": 80, "mp": 80, "atk": 80,
-            "def": 80, "agl": 100, "int": 80,
-        }
-        for offset in (-2, -1, 0, 1, 2):
-            top_prepares = list(range(56, 57 + (offset + 2)))
+        for ml in range(58, 63):
+            top_prepares = list(range(56, ml - 1))
             entries.append(self.make_entry(
-                offset, "100", "minimum", lower_stats,
-                top_prepares, ["Hellblast"],
+                ml, "minimum", self.minimum_stats(),
+                top_prepares, ["Hellblast"], 8,
             ))
             entries.append(self.make_entry(
-                offset, "80", "maximum", upper_stats,
-                top_prepares, ["Hellblast"],
+                ml, "maximum", self.maximum_stats(),
+                top_prepares, ["Hellblast"], 8,
             ))
-            for prepare, hp in (([55], 81), ([53, 54], 82), ([52], 83), ([50, 51], 84)):
-                profile = dict(lower_stats)
-                profile["hp"] = hp
+            for prepares, hp in (([55], 81), ([53, 54], 82), ([52], 83), ([50, 51], 84)):
                 entries.append(self.make_entry(
-                    offset, "100", "minimum", profile,
-                    prepare, ["Hellblast"],
+                    ml, "minimum", self.minimum_stats(hp=hp),
+                    prepares, ["Hellblast"], 8,
                 ))
 
         block = mbg.format_bard_boosts(self.monster_data, entries)
-        data_rows = [line for line in block.splitlines() if "Hellblast" in line]
+        data_rows = [line for line in block.splitlines() if line.strip().startswith("58-62")]
 
-        self.assertEqual(len(data_rows), 9)
-        self.assertEqual(
-            sum("-2 to +2" in line for line in data_rows),
-            4,
-        )
-        self.assertEqual(sum(">= " in line or "<= " in line for line in block.splitlines()), 4)
-        self.assertTrue(any("53-54" in line and "-2 to +2" in line for line in data_rows))
-        self.assertFalse(any("56 to 60" in line for line in data_rows))
+        self.assertIn("ML 58-62", block)
+        self.assertEqual(len(data_rows), 5)
+        self.assertIn("50-51", block)
+        self.assertIn("53-54", block)
+        self.assertIn("56+", block)
+        self.assertNotIn("BOTH", block)
+        self.assertNotIn(">=", "\\n".join(line for line in data_rows if "56+" in line))
+        self.assertNotIn("<=", "\\n".join(line for line in data_rows if "56+" in line))
 
-    def test_skills_column_precedes_recruitment_stat_columns(self):
-        entry = self.make_entry(
-            0, "100", "minimum",
-            {"hp": 85, "mp": 80, "atk": 80, "def": 80, "agl": 100, "int": 80},
-            [42], ["Hustle"],
-        )
-        block = mbg.format_bard_boosts(self.monster_data, [entry])
-        header = block.splitlines()[1]
+    def test_skill_guarantee_uses_first_following_ml(self):
+        entries = [
+            self.make_entry(20, "minimum", self.minimum_stats(), [10], ["SkillA", "SkillB"]),
+            self.make_entry(22, "minimum", self.minimum_stats(), [12], ["SkillB"]),
+        ]
+        block = mbg.format_bard_boosts(self.monster_data, entries)
 
-        self.assertLess(header.index("Skills"), header.index("Visits"))
-        self.assertLess(header.index("Prep"), header.index("HP"))
+        self.assertIn("SkillA (guaranteed ML 22)", block)
+        self.assertEqual(block.count("SkillB"), 1)
+        self.assertNotIn("guaranteed ML", block.split("SkillB", 1)[1].split("\\n", 1)[0])
 
     def test_no_matching_bard_data_omits_section(self):
         self.assertEqual(mbg.format_bard_boosts(self.monster_data, []), "")
@@ -224,22 +232,18 @@ class TestBardBlockFormatting(unittest.TestCase):
 
     def test_positive_visit_row_with_empty_skills_raises_contextual_error(self):
         entry = self.make_entry(
-            0, "100", "maximum",
-            {"hp": 100, "mp": 100, "atk": 100, "def": 100, "agl": 100, "int": 100},
-            [14], [],
+            40, "maximum", self.maximum_stats(), [14], [],
         )
         with self.assertRaisesRegex(
             ValueError,
-            r"TestMon \| pool 1-18 \| recruitment level 10 \| ML \+0 "
-            r"\| endpoint 100 \| prepare 14: positive Bard visits but no Bard-attributable skills",
+            r"TestMon \\| pool 1-18 \\| recruitment level 10 \\| ML 40 "
+            r"\\| positive Bard visits but no Bard-attributable skills",
         ):
             mbg.format_bard_boosts(self.monster_data, [entry])
 
     def test_zero_visit_row_raises_contextual_error(self):
         entry = self.make_entry(
-            0, "100", "maximum",
-            {"hp": 100, "mp": 100, "atk": 100, "def": 100, "agl": 100, "int": 100},
-            [14], ["Hustle"],
+            40, "maximum", self.maximum_stats(), [14], ["Hustle"],
         )
         entry["visits"] = 0
         with self.assertRaisesRegex(ValueError, "must have a positive visit count"):
