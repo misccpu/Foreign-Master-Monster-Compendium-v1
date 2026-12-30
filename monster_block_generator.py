@@ -1803,7 +1803,7 @@ def sort_skill_chart_rows(rows):
 
 
 def format_bard_boosts(monster_data, bard_entries):
-    """Format validated Bard sessions, consolidating only equivalent rows."""
+    """Format validated Bard sessions within the fixed-width monster-block limit."""
     matching = [
         entry for entry in bard_entries
         if (
@@ -1815,16 +1815,16 @@ def format_bard_boosts(monster_data, bard_entries):
     if not matching:
         return ""
 
-    # First consolidate preparation levels within each ML and boundary.
+    # Group sessions by actual maximum level and identical Bard instructions.
     grouped = {}
     for entry in matching:
         for session in entry["sessions"]:
             context = (
-                "{} | pool {} | recruitment level {} | ML {:+d} | "
+                "{} | pool {} | recruitment level {} | ML {} | "
                 "endpoint {} | prepare {}"
             ).format(
                 entry["name"], entry["pool"], entry["recruitment_level"],
-                entry["actual_ml_offset"], entry["endpoint"],
+                entry["actual_maximum_level"], entry["endpoint"],
                 session["prepare_level"],
             )
             if int(entry["visits"]) <= 0:
@@ -1864,7 +1864,7 @@ def format_bard_boosts(monster_data, bard_entries):
                 boundary = "MAX"
 
             key = (
-                int(entry["actual_ml_offset"]),
+                int(entry["actual_maximum_level"]),
                 int(entry["visits"]),
                 boundary,
                 tuple((stat, visible_stats[stat]) for stat in STATS if stat in visible_stats),
@@ -1874,9 +1874,9 @@ def format_bard_boosts(monster_data, bard_entries):
 
     rows = []
     for key, prepare_levels in grouped.items():
-        offset, visits, boundary, visible_items, skills = key
+        ml, visits, boundary, visible_items, skills = key
         rows.append({
-            "offsets": [offset],
+            "mls": [ml],
             "visits": visits,
             "prepare_levels": sorted(set(prepare_levels)),
             "boundary": boundary,
@@ -1884,9 +1884,7 @@ def format_bard_boosts(monster_data, bard_entries):
             "skills": skills,
         })
 
-    # MIN and MAX describe opposite recruitment endpoints. When neither
-    # imposes any additional stat restriction, they are the same practical
-    # instruction and can be represented together as BOTH.
+    # Opposite endpoints can share a row only when neither adds a stat limit.
     consumed = set()
     for index, row in enumerate(rows):
         if index in consumed or row["boundary"] not in ("MIN", "MAX"):
@@ -1900,7 +1898,7 @@ def format_bard_boosts(monster_data, bard_entries):
                 other_index not in consumed
                 and other["boundary"] == counterpart
                 and not other["visible_stats"]
-                and other["offsets"] == row["offsets"]
+                and other["mls"] == row["mls"]
                 and other["visits"] == row["visits"]
                 and other["prepare_levels"] == row["prepare_levels"]
                 and other["skills"] == row["skills"]
@@ -1910,9 +1908,7 @@ def format_bard_boosts(monster_data, bard_entries):
                 break
     rows = [row for index, row in enumerate(rows) if index not in consumed]
 
-    # Merge ML offsets only when every other displayed field is identical.
-    # In particular, preparation ranges must match exactly; otherwise an
-    # ML range would imply invalid ML/preparation combinations.
+    # Combine MLs only when all remaining instructions are identical.
     across_ml = {}
     for row in rows:
         signature = (
@@ -1923,13 +1919,13 @@ def format_bard_boosts(monster_data, bard_entries):
                   if stat in row["visible_stats"]),
             row["skills"],
         )
-        across_ml.setdefault(signature, []).extend(row["offsets"])
+        across_ml.setdefault(signature, []).extend(row["mls"])
 
     merged_rows = []
-    for signature, offsets in across_ml.items():
+    for signature, mls in across_ml.items():
         visits, prepare_levels, boundary, visible_items, skills = signature
         merged_rows.append({
-            "offsets": sorted(set(offsets)),
+            "mls": sorted(set(mls)),
             "visits": visits,
             "prepare_levels": list(prepare_levels),
             "boundary": boundary,
@@ -1937,50 +1933,46 @@ def format_bard_boosts(monster_data, bard_entries):
             "skills": skills,
         })
 
-    def format_ml_range(offsets):
-        values = sorted(set(offsets))
+    def format_ml_range(mls):
+        values = sorted(set(mls))
         ranges = []
-        start = previous = values[0]
+        start_ml = previous = values[0]
         for value in values[1:]:
             if value == previous + 1:
                 previous = value
                 continue
-            ranges.append((start, previous))
-            start = previous = value
-        ranges.append((start, previous))
-
-        def label(value):
-            return "{:+d}".format(value)
-
+            ranges.append((start_ml, previous))
+            start_ml = previous = value
+        ranges.append((start_ml, previous))
         return ", ".join(
-            label(first) if first == last
-            else "{} to {}".format(label(first), label(last))
+            str(first) if first == last else "{}-{}".format(first, last)
             for first, last in ranges
         )
 
-    ml_width = 7
-    skill_width = 18
-    visits_width = 6
+    # DWM1 skill names are at most nine characters. This leaves ample room
+    # for all columns while keeping every Bard line under the 79-char target.
+    ml_width = 5
+    skill_width = 9
+    visits_width = 2
     prep_width = 5
-    stat_gap = "  "
-    stat_cells_width = 5
+    stat_width = 3
 
     lines = [
         "BARD BOOSTS",
-        "{:>{}} {:<{}} {:>{}} {:<{}}{}{}".format(
+        "{:>{}} {:<{}} {:>{}} {:>{}}{:>{}} {}".format(
             "ML", ml_width,
             "Skills", skill_width,
             "Visits", visits_width,
             "Prep", prep_width,
-            stat_gap,
-            " ".join("{:>{}}".format(stat.upper(), stat_cells_width) for stat in STATS),
+            "",
+            " ".join("{:>{}}".format(stat.upper(), stat_width) for stat in STATS),
         ),
     ]
 
-    boundary_order = {"MIN": 0, "MAX": 1, "BOTH": 2}
+    boundary_marker = {"MIN": ">=", "MAX": "<=", "BOTH": ""}
     merged_rows.sort(key=lambda row: (
-        min(row["offsets"]),
-        boundary_order[row["boundary"]],
+        min(row["mls"]),
+        boundary_marker[row["boundary"]],
         tuple(row["prepare_levels"]),
         tuple((stat, row["visible_stats"].get(stat, -1)) for stat in STATS),
         row["skills"],
@@ -1988,49 +1980,31 @@ def format_bard_boosts(monster_data, bard_entries):
 
     for row_data in merged_rows:
         stat_cells = " ".join(
-            "{:>{}}".format(row_data["visible_stats"][stat], stat_cells_width)
-            if stat in row_data["visible_stats"] else "-" * stat_cells_width
+            "{:>{}}".format(row_data["visible_stats"][stat], stat_width)
+            if stat in row_data["visible_stats"] else "{:>{}}".format("--", stat_width)
             for stat in STATS
         )
-        ml_label = format_ml_range(row_data["offsets"])
+        ml_label = format_ml_range(row_data["mls"])
         prepare_label = format_level_range(row_data["prepare_levels"])
+        marker = boundary_marker[row_data["boundary"]]
         skill_lines = list(row_data["skills"])
 
-        # The first skill shares the ML/Visits/Prep row. The second skill
-        # row is always reserved for the boundary marker and stat values.
-        # If there is only one skill, its second-skill cell stays blank.
-        first_line = "{:>{}} {:<{}} {:>{}} {:<{}}".format(
-            ml_label, ml_width,
-            skill_lines[0], skill_width,
-            row_data["visits"], visits_width,
-            "P" + prepare_label, prep_width,
+        lines.append(
+            "{:>{}} {:<{}} {:>{}} {:>{}}{:>{}} {}".format(
+                ml_label, ml_width,
+                skill_lines[0], skill_width,
+                row_data["visits"], visits_width,
+                prepare_label, prep_width,
+                marker, 2,
+                stat_cells,
+            )
         )
-        lines.append(first_line)
-
-        second_skill = skill_lines[1] if len(skill_lines) > 1 else ""
-        marker = {
-            "MIN": ">=",
-            "MAX": "<=",
-            "BOTH": "",
-        }[row_data["boundary"]]
-        second_line = "{:>{}} {:<{}} {:>{}} {:<{}}{}{}".format(
-            "", ml_width,
-            second_skill, skill_width,
-            "", visits_width,
-            marker, prep_width,
-            stat_gap,
-            stat_cells,
-        )
-        lines.append(second_line)
-
         lines.extend(
             "{:>{}} {:<{}}".format("", ml_width, skill, skill_width)
-            for skill in skill_lines[2:]
+            for skill in skill_lines[1:]
         )
 
     return "\n".join(lines)
-
-
 def build_monster_block(header, body):
     return header if not body else f"{header}\n\n{body}"
 
