@@ -2017,25 +2017,25 @@ class TestBardAnalysisLoop(unittest.TestCase):
 
         self.assertEqual(
             iteration_calls,
-            [5, 6, 7, 8, 9, 10, 11]
+            [5, 6, 7, 8, 9, 10, 11, 12]
         )
 
         self.assertEqual(
             starting_levels,
-            [4, 5, 6, 7, 8, 9, 10]
+            [4, 5, 6, 7, 8, 9, 10, 11]
         )
 
         self.assertEqual(
             [item["level_ups"] for item in result["results"]],
-            [3, 2, 2, 1, 1, 1, 1]
+            [3, 2, 2, 1, 1, 1, 1, 1]
         )
 
-        # Final iteration: T=11, X=1, final level=11.
+        # The inclusive cutoff retains the final eligible level: T=12, X=1.
         final_iteration = result["results"][-1]
 
-        self.assertEqual(final_iteration["target_level"], 11)
-        self.assertEqual(final_iteration["stopping_level"], 11)
-        self.assertEqual(final_iteration["final_level"], 11)
+        self.assertEqual(final_iteration["target_level"], 12)
+        self.assertEqual(final_iteration["stopping_level"], 12)
+        self.assertEqual(final_iteration["final_level"], 12)
 
         # The original monster remains at ML.
         self.assertEqual(monster.level, 10)
