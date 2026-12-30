@@ -118,8 +118,8 @@ class TestBardBlockFormatting(unittest.TestCase):
         block = mbg.format_bard_boosts(self.monster_data, [minimum, maximum])
 
         self.assertEqual(block.count("Meditate"), 2)
-        self.assertIn("MIN", block)
-        self.assertIn("MAX", block)
+        self.assertIn(">=", block)
+        self.assertIn("<=", block)
 
     def test_identical_rows_across_consecutive_ml_offsets_merge(self):
         entries = [
