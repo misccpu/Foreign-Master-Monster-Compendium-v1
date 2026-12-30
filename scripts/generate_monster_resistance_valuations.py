@@ -9,6 +9,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
 OUTPUT = DATA / "monster_resistance_valuations.csv"
+PROFILE_OUTPUT = DATA / "monster_resistance_profiles.csv"
 CATEGORIES = tuple("ABCDEFGHIJKLMNOPQRSTUVWXYZ")
 FIELDS = [
     "valuation_id", "canonical_name", "identity_status",
@@ -74,6 +75,40 @@ def metrics(row: dict[str, str], categories=CATEGORIES) -> dict[str, object]:
         "strong": sum(value >= 2 for value in values),
         "immunity": values.count(3),
     }
+
+
+def build_profiles(dwm1: list[dict[str, str]], dwm2: list[dict[str, str]]) -> list[dict[str, str]]:
+    """Return one bot-friendly wide profile row per native game monster ID."""
+    output = []
+    fields = ["game", "monster_id", "name", "family", *CATEGORIES, "water"]
+    for game, monsters, categories in (
+        ("DWM1", dwm1, CATEGORIES),
+        ("DWM2", dwm2, (*CATEGORIES, "~")),
+    ):
+        for monster in monsters:
+            row = {field: "" for field in fields}
+            row.update({
+                "game": game,
+                "monster_id": monster["monster_id"],
+                "name": monster["name"],
+                "family": monster["family"],
+            })
+            for category in CATEGORIES:
+                row[category] = monster[category]
+            if game == "DWM2":
+                row["water"] = monster["~"]
+            output.append(row)
+    output.sort(key=lambda row: (row["game"], int(row["monster_id"])))
+    return output
+
+
+def write_profiles(path: Path, rows: list[dict[str, str]]) -> None:
+    fields = ["game", "monster_id", "name", "family", *CATEGORIES, "water"]
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("w", encoding="utf-8", newline="") as handle:
+        writer = csv.DictWriter(handle, fieldnames=fields, lineterminator="\\n")
+        writer.writeheader()
+        writer.writerows(rows)
 
 
 def build_valuations(
@@ -157,13 +192,15 @@ def main() -> None:
     parser.add_argument("--data-dir", type=Path, default=DATA)
     parser.add_argument("--output", type=Path, default=OUTPUT)
     args = parser.parse_args()
-    rows = build_valuations(
-        read_csv(args.data_dir / "monsters_dwm1.csv"),
-        read_csv(args.data_dir / "monsters_dwm2.csv"),
-        read_csv(args.data_dir / "monster_shared_valuations.csv"),
-    )
+    dwm1 = read_csv(args.data_dir / "monsters_dwm1.csv")
+    dwm2 = read_csv(args.data_dir / "monsters_dwm2.csv")
+    rows = build_valuations(dwm1, dwm2, read_csv(args.data_dir / "monster_shared_valuations.csv"))
     write_csv(args.output, rows)
+    profile_output = args.data_dir / PROFILE_OUTPUT.name
+    profiles = build_profiles(dwm1, dwm2)
+    write_profiles(profile_output, profiles)
     print(f"Wrote {len(rows)} resistance valuations to {args.output}")
+    print(f"Wrote {len(profiles)} native resistance profiles to {profile_output}")
 
 
 if __name__ == "__main__":
