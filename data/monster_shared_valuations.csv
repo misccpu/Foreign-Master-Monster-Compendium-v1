@@ -215,7 +215,7 @@ shared:orc,Orc,shared,case_insensitive_name_and_occurrence,1,Devil,Orc,143,1,D,O
 shared:orochi,Orochi,shared,case_insensitive_name_and_occurrence,1,Dragon,Orochi,41,1,D,Orochi,60,1,D,1,D,higher_of_dwm1_and_dwm2
 dwm2:271,PomPomBom,dwm2_only,no_matching_dwm1_record,1,Zombie,,,,,PomPomBom,271,1,D,1,D,dwm2_only
 shared:rayburn,Rayburn,shared,case_insensitive_name_and_occurrence,1,Dragon,Rayburn,31,1,D,Rayburn,48,1,D,1,D,higher_of_dwm1_and_dwm2
-dwm2:298,Roboster,dwm2_only_duplicate_name,unmatched_same_name_occurrence_review,2,Material,,,,,Roboster,298,1,D,1,D,dwm2_only
+dwm2:298,Roboster2,dwm2_only,no_matching_dwm1_record,1,Material,,,,,Roboster2,298,1,D,1,D,dwm2_only
 dwm2:328,RushFish,dwm2_only,no_matching_dwm1_record,1,Water,,,,,RushFish,328,1,D,1,D,dwm2_only
 dwm2:333,Scallopa,dwm2_only,no_matching_dwm1_record,1,Water,,,,,Scallopa,333,1,D,1,D,dwm2_only
 shared:servant,Servant,shared,case_insensitive_name_and_occurrence,1,Zombie,Servant,173,1,D,Servant,267,1,D,1,D,higher_of_dwm1_and_dwm2
