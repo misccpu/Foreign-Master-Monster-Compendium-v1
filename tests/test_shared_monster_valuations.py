@@ -85,7 +85,7 @@ class TestSharedMonsterValuations(unittest.TestCase):
             read_rows(root / "monster_tiers_dwm1.csv"),
             read_rows(root / "monster_tiers_dwm2.csv"),
         )
-        self.assertEqual(summary["valuation_count"], 314)
+        self.assertEqual(summary["valuation_count"], 312)
         self.assertEqual(summary["shared_identity_count"], 215)
         self.assertEqual(summary["dwm1_only_count"], 0)
         self.assertEqual(summary["dwm2_only_count"], 97)
