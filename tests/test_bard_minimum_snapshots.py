@@ -351,7 +351,11 @@ class MinimumBardSnapshotTests(unittest.TestCase):
         ):
             analysis = run_bard_analysis(FakeMonster(), [["HealAll"]], 21)
 
-        self.assertEqual(len(analysis["results"]), 2)
+        self.assertEqual(
+            [item["target_level"] for item in analysis["results"]],
+            [21, 22, 23]
+        )
+        self.assertEqual(len(analysis["results"]), 3)
         self.assertEqual(
             analysis["minimum_snapshots"]["hp"]["target_level"], 22
         )
