@@ -2111,7 +2111,7 @@ def generate_monster_block(monster_data, game_data, bard_entries=None, sections=
                     )
                 )
             )
-            body_sections.append("Recruitment Stat Minimums:\n" + minimums)
+            body_sections.append("!Minimums:\n" + minimums)
 
     if "bard" in selected:
         bard_block = format_bard_boosts(monster_data, bard_entries or [])
