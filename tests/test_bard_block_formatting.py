@@ -56,6 +56,7 @@ class TestBardBlockFormatting(unittest.TestCase):
         return stats
 
     def test_skill_guarantee_annotations_and_consolidated_ml_rows(self):
+        self.monster_data.starting_stats["int"] = 90
         entries = [
             self.make_entry(43, "maximum", self.maximum_stats(int=66), [41],
                             ["K.O.Dance", "Imitate", "Hustle"], 64),
