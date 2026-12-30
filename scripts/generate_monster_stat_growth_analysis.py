@@ -10,10 +10,12 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
 OUTPUT = DATA / "monster_stat_growth_analysis.csv"
 STATS = ("hp", "mp", "atk", "def", "agl", "int")
+MILESTONE_LEVELS = (10, 20, 40, 60, 80)
 FIELDS = [
     "game", "monster_id", "name", "family", "max_level", "exp_growth",
     *[f"{stat}_growth_profile_id" for stat in STATS],
     *[f"{stat}_growth_to_max_level" for stat in STATS],
+    *[f"{stat}_growth_to_level_{level}" for level in MILESTONE_LEVELS for stat in STATS],
     *[f"{stat}_growth_percentile" for stat in STATS],
     "equal_weight_growth_percentile_mean", "growth_data_status",
 ]
@@ -96,6 +98,14 @@ def build_analysis(
                     rank = ranks[stat][monster["monster_id"]]
                     row[f"{stat}_growth_percentile"] = fmt(rank)
                     stat_ranks.append(rank)
+                for level in MILESTONE_LEVELS:
+                    if max_level >= level:
+                        milestone = growth_by_level[level]
+                        for stat in STATS:
+                            profile_id = monster[stat]
+                            row[f"{stat}_growth_to_level_{level}"] = str(
+                                int(milestone[profile_id]) - int(level_one[profile_id])
+                            )
                 row["equal_weight_growth_percentile_mean"] = fmt(sum(stat_ranks) / len(stat_ranks))
                 row["growth_data_status"] = "derived_from_dwm1_growth_table"
             else:
