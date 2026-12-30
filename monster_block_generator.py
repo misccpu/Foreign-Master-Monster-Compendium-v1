@@ -2129,15 +2129,6 @@ def generate_monster_block(monster_data, game_data, bard_entries=None, sections=
                 if rows else "No skill acquisitions."
             )
 
-        if "unavailable" in selected:
-            unavailable_skills = get_unavailable_skills(
-                analysis, monster.possible_skills
-            )
-            if unavailable_skills:
-                body_sections.append(
-                    "Unavailable: " + ", ".join(unavailable_skills)
-                )
-
         if "minimums" in selected and analysis.thresholds:
             minimums = "\n".join(
                 format_skill_minimum(threshold)
@@ -2149,6 +2140,15 @@ def generate_monster_block(monster_data, game_data, bard_entries=None, sections=
                 )
             )
             body_sections.append("!Minimums:\n" + minimums)
+
+        if "unavailable" in selected:
+            unavailable_skills = get_unavailable_skills(
+                analysis, monster.possible_skills
+            )
+            if unavailable_skills:
+                body_sections.append(
+                    "Unavailable: " + ", ".join(unavailable_skills)
+                )
 
     if "bard" in selected:
         bard_block = format_bard_boosts(monster_data, bard_entries or [])
