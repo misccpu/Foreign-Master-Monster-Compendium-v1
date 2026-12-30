@@ -22,6 +22,9 @@ The `data/` directory contains curated CSV datasets. Game-dependent datasets are
 | `skills_dwm1.csv`, `skills_dwm2.csv` | Game-specific skill acquisition requirements. |
 | `foreign_master_monsters_dwm1.csv` | DWM1 Foreign Master records, including pool, recruitment level, stats, and starting skills. |
 | `growths_by_level_dwm1.csv` | DWM1 level-by-level stat growth reference. |
+| `monster_stat_growth_analysis.csv` | Per-monster stat growth-profile IDs and derived DWM1 growth-to-maximum-level analysis; DWM2 derived growth awaits a verified growth table. |
+| `monster_resistance_profiles.csv` | Bot-friendly resistance profiles keyed by game and native monster ID. |
+| `monster_resistance_valuations.csv` | Per-game and shared resistance means, percentiles, profile counts, and full cross-game profile data. |
 | `upgrades_dwm1.csv` | DWM1 skill-upgrade relationships, validated against the DWM1 ROM extraction. |
 | `upgrades_dwm2.csv` | Currently confirmed DWM2 MPass upgrade links; the complete DWM2 upgrade table remains to be audited. |
 | `combo_recipes_dwm1.csv`, `combo_recipes_dwm2.csv` | Game-specific combo-skill prerequisites. |
