@@ -35,9 +35,9 @@ For a monster found in only one game, the shared tier is currently its available
 - 215 matched cross-game identities.
 - 0 DWM1-only records.
 - 95 ordinary DWM2-only identities, including Roboster2.
-- 2 additional DWM2 records with repeated Orgodemir names and no DWM1 counterpart; these remain separate and are flagged for identity review.
+- 2 DWM2 Orgodemir forms with no DWM1 counterpart; they are retained as known distinct forms, not treated as ambiguous duplicates.
 
-The two flagged records are Orgodemir IDs 370 and 371. They remain separate numbered records because they are distinct monster forms. DWM2 Roboster ID 298 is named **Roboster2** in the Library and is treated as its own monster identity, separate from DWM1 Roboster / DWM2 Roboster ID 297. Breeding recipe references to monster ID 298 use the name Roboster2; references to ID 297 remain Roboster.
+Orgodemir IDs 370 and 371 remain separate numbered records because they are distinct monster forms. The generator explicitly recognizes Orgodemir, Mirudraas, DracoLord, and DeathMore as multi-form names. Their forms are paired across games by ascending native monster ID and occurrence number where both games contain them. DWM2 Roboster ID 298 is named **Roboster2** in the Library and is treated as its own monster identity, separate from DWM1 Roboster / DWM2 Roboster ID 297. Breeding recipe references to monster ID 298 use the name Roboster2; references to ID 297 remain Roboster.
 
 ## Future valuation dimensions
 
