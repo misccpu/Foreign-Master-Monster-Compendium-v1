@@ -101,3 +101,14 @@ jobs:
           path: out.txt
           if-no-files-found: error
           retention-days: 30
+
+      - name: Generate Bard-only DWM1 blocks
+        run: python monster_block_generator.py --sections bard > bard_blocks.txt
+
+      - name: Upload Bard-only DWM1 blocks
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: dwm1-bard-only-blocks
+          path: bard_blocks.txt
+          if-no-files-found: error
+          retention-days: 30
