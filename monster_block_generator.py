@@ -1738,13 +1738,13 @@ def get_exp_label(exp_growth):
 
 
 def format_header_stats(label, stats):
-    # Formats six stats with consistent spacing and aligned labels.
+    # Formats six stats with aligned labels and right-aligned values.
     values = " | ".join(
-        f"{stat.upper()} {stats[stat]:>3}"
+        f"{stat.upper():<3} {stats[stat]:>3}"
         for stat in STATS
     )
 
-    return f"{label:>11} {values}"
+    return f"{label} {values}"
 
 
 def build_monster_header(monster):
