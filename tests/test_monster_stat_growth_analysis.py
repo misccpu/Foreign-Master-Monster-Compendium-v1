@@ -37,6 +37,21 @@ class TestMonsterStatGrowthAnalysis(unittest.TestCase):
         self.assertEqual(second["growth_data_status"], "profile_ids_only_dwm2_growth_table_missing")
         self.assertEqual(second["hp_growth_to_max_level"], "")
 
+    def test_fixed_level_milestones_are_only_populated_when_reachable(self):
+        one = [{
+            "name": "Test", "monster_id": "1", "family": "Slime",
+            "maxlevel": "10", "exp": "10",
+            "hp": "0", "mp": "1", "atk": "2", "def": "3", "agl": "0", "int": "1",
+        }]
+        growth = [
+            {"level": "1", "0": "0", "1": "0", "2": "0", "3": "0"},
+            {"level": "10", "0": "6", "1": "17", "2": "36", "3": "72"},
+        ]
+        rows = build_analysis(one, [], growth)
+        self.assertEqual(rows[0]["hp_growth_to_level_10"], "6")
+        self.assertEqual(rows[0]["mp_growth_to_level_10"], "17")
+        self.assertEqual(rows[0]["hp_growth_to_level_20"], "")
+
     def test_full_data_contains_all_native_monsters(self):
         root = Path(__file__).resolve().parents[1] / "data"
         rows = build_analysis(
