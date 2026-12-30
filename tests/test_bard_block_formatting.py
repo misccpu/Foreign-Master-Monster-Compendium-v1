@@ -43,7 +43,7 @@ class TestBardBlockFormatting(unittest.TestCase):
 
         self.assertIn("+0", block)
         self.assertIn("42-43", block)
-        self.assertIn("MIN", block)
+        self.assertIn(">=", block)
         self.assertIn("85", block)
         self.assertIn("90", block)
         self.assertIn("Hustle, K.O.Dance", block)
@@ -58,7 +58,7 @@ class TestBardBlockFormatting(unittest.TestCase):
         block = mbg.format_bard_boosts(self.monster_data, [entry])
 
         self.assertIn("-2", block)
-        self.assertIn("MAX", block)
+        self.assertIn("<=", block)
         self.assertIn("99", block)
         self.assertIn("90", block)
         self.assertIn("Hustle", block)
@@ -76,7 +76,7 @@ class TestBardBlockFormatting(unittest.TestCase):
         )
         block = mbg.format_bard_boosts(self.monster_data, [first, second])
 
-        self.assertEqual(block.count("MIN"), 2)
+        self.assertEqual(block.count(">="), 2)
         self.assertIn("40", block)
         self.assertIn("41", block)
         self.assertIn("85", block)
@@ -97,9 +97,12 @@ class TestBardBlockFormatting(unittest.TestCase):
         data_rows = [line for line in block.splitlines() if "Meditate" in line]
 
         self.assertEqual(len(data_rows), 1)
-        self.assertIn("BOTH", data_rows[0])
-        self.assertNotIn("MIN", data_rows[0])
-        self.assertNotIn("MAX", data_rows[0])
+        self.assertNotIn(">=", block)
+        self.assertNotIn("<=", block)
+        # BOTH is intentionally represented by a blank boundary marker.
+        lines = block.splitlines()
+        second_line = lines[lines.index(data_rows[0]) + 1]
+        self.assertIn("-----", second_line)
 
     def test_minimum_and_maximum_with_stat_constraints_stay_separate(self):
         minimum = self.make_entry(
@@ -190,7 +193,7 @@ class TestBardBlockFormatting(unittest.TestCase):
             sum("-2 to +2" in line for line in data_rows),
             4,
         )
-        self.assertEqual(sum("BOTH" in line for line in data_rows), 5)
+        self.assertEqual(sum(">= " in line or "<= " in line for line in block.splitlines()), 4)
         self.assertTrue(any("53-54" in line and "-2 to +2" in line for line in data_rows))
         self.assertFalse(any("56 to 60" in line for line in data_rows))
 
@@ -203,7 +206,8 @@ class TestBardBlockFormatting(unittest.TestCase):
         block = mbg.format_bard_boosts(self.monster_data, [entry])
         header = block.splitlines()[1]
 
-        self.assertLess(header.index("Skills"), header.index("Recruitment"))
+        self.assertLess(header.index("Skills"), header.index("Visits"))
+        self.assertLess(header.index("Prep"), header.index("HP"))
 
     def test_no_matching_bard_data_omits_section(self):
         self.assertEqual(mbg.format_bard_boosts(self.monster_data, []), "")
