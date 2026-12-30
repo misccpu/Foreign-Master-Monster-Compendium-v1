@@ -1858,8 +1858,7 @@ def format_bard_boosts(monster_data, bard_entries):
             )
 
         boundary = ">=" if entry["boundary_direction"] == "minimum" else "<="
-        skill_key = tuple(entry["skills"])
-        instruction_key = (ml, visits, skill_key)
+        instruction_key = (ml, visits)
         for session in entry["sessions"]:
             prepare = int(session["prepare_level"])
             max_prepare_by_instruction[instruction_key] = max(
@@ -1884,21 +1883,21 @@ def format_bard_boosts(monster_data, bard_entries):
                 (stat, visible_stats[stat])
                 for stat in STATS if stat in visible_stats
             )
-            atom_key = (ml, visits, prepare, profile, skill_key)
+            atom_key = (ml, visits, prepare, profile)
             atoms.setdefault(atom_key, set()).add(boundary)
 
     grouped_prepares = {}
-    for (ml, visits, prepare, profile, skill_key), boundaries in atoms.items():
+    for (ml, visits, prepare, profile), boundaries in atoms.items():
         if not profile and ">=" in boundaries and "<=" in boundaries:
             signs = ("",)
         else:
             signs = tuple(sorted(boundaries))
         for sign in signs:
-            key = (ml, visits, sign, profile, skill_key)
+            key = (ml, visits, sign, profile)
             grouped_prepares.setdefault(key, []).append(prepare)
 
     rows = []
-    for (ml, visits, sign, profile, skill_key), prepares in grouped_prepares.items():
+    for (ml, visits, sign, profile), prepares in grouped_prepares.items():
         prepares = sorted(set(prepares))
         start_prepare = previous = prepares[0]
         for prepare in prepares[1:] + [None]:
@@ -1908,21 +1907,21 @@ def format_bard_boosts(monster_data, bard_entries):
             rows.append({
                 "mls": [ml], "visits": visits, "sign": sign,
                 "start": start_prepare, "end": previous,
-                "profile": dict(profile), "skills": skill_key,
+                "profile": dict(profile),
             })
             if prepare is not None:
                 start_prepare = previous = prepare
 
     tail_groups = {}
     for index, row in enumerate(rows):
-        instruction_key = (row["mls"][0], row["visits"], row["skills"])
+        instruction_key = (row["mls"][0], row["visits"])
         if row["end"] != max_prepare_by_instruction[instruction_key]:
             continue
         key = (
             row["visits"], row["sign"], row["start"],
             tuple((stat, row["profile"][stat]) for stat in STATS
                   if stat in row["profile"]),
-            row["skills"],
+        ),
         )
         tail_groups.setdefault(key, []).append((index, row))
 
@@ -1980,11 +1979,10 @@ def format_bard_boosts(monster_data, bard_entries):
 
     merged_rows = []
     for signature, row_mls in across_ml.items():
-        visits, sign, prepare_label, profile, skill_key = signature
+        visits, sign, prepare_label, profile = signature
         merged_rows.append({
             "mls": sorted(set(row_mls)), "visits": visits, "sign": sign,
             "prepare": prepare_label, "profile": dict(profile),
-            "skills": skill_key,
         })
 
     def format_ml_range(values):
