@@ -52,6 +52,20 @@ class TestMonsterStatGrowthAnalysis(unittest.TestCase):
         self.assertEqual(rows[0]["mp_growth_to_level_10"], "17")
         self.assertEqual(rows[0]["hp_growth_to_level_20"], "")
 
+
+    def test_dwm2_parameters_match_community_growth_guide_example(self):
+        root = Path(__file__).resolve().parents[1] / "data"
+        rows = build_analysis(
+            read_csv(root / "monsters_dwm1.csv"),
+            read_csv(root / "monsters_dwm2.csv"),
+            read_csv(root / "growths_by_level_dwm1.csv"),
+        )
+        slime = next(row for row in rows if row["game"] == "DWM2" and row["name"] == "Slime")
+        self.assertEqual(
+            [slime[f"{stat}_growth_parameter"] for stat in ("hp", "mp", "atk", "def", "agl", "int")],
+            ["22", "11", "14", "17", "11", "13"],
+        )
+
     def test_full_data_contains_all_native_monsters(self):
         root = Path(__file__).resolve().parents[1] / "data"
         rows = build_analysis(
