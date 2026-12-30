@@ -36,7 +36,7 @@ class TestSkillChartWidths(unittest.TestCase):
             chart = mbg.build_skill_chart(
                 rows, batch, include_pre_branch=False
             )
-            self.assertIn("Skill", chart.splitlines()[1])
+            self.assertIn("Skill", chart.splitlines()[2])
             self.assertTrue(
                 all(len(line) <= 79 for line in chart.splitlines()),
                 chart,
