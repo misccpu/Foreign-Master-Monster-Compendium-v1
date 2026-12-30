@@ -242,7 +242,7 @@ monster_id,name,family,tier,tier_letter,status,recipe_count,qualifying_recipe_co
 295,CurseLamp,Material,0.5,F,tiered,3,3,false,true,never_used_as_parent
 296,Brushead,Material,0,F,tiered,3,3,true,true,
 297,Roboster,Material,0.5,F,tiered,13,13,true,true,
-298,Roboster,Material,1,D,tiered,1,1,true,true,
+298,Roboster2,Material,1,D,tiered,1,1,true,true,
 299,EvilPot,Material,0.5,F,tiered,3,3,false,true,never_used_as_parent
 300,Gismo,Material,1,D,tiered,21,21,true,true,
 301,LavaMan,Material,2,C,tiered,6,6,true,true,
