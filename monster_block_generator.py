@@ -1803,7 +1803,7 @@ def sort_skill_chart_rows(rows):
 
 
 def format_bard_boosts(monster_data, bard_entries):
-    """Format validated Bard sessions within the fixed-width monster-block limit."""
+    """Format Bard instructions with compact ML and preparation tables."""
     matching = [
         entry for entry in bard_entries
         if (
@@ -1815,126 +1815,180 @@ def format_bard_boosts(monster_data, bard_entries):
     if not matching:
         return ""
 
-    # Group sessions by actual maximum level and identical Bard instructions.
-    grouped = {}
+    mls = sorted({int(entry["actual_maximum_level"]) for entry in matching})
+    skills = []
+    skill_last_ml = {}
     for entry in matching:
-        for session in entry["sessions"]:
-            context = (
-                "{} | pool {} | recruitment level {} | ML {} | "
-                "endpoint {} | prepare {}"
-            ).format(
-                entry["name"], entry["pool"], entry["recruitment_level"],
-                entry["actual_maximum_level"], entry["endpoint"],
-                session["prepare_level"],
-            )
-            if int(entry["visits"]) <= 0:
-                raise ValueError(
-                    "{}: Bard session must have a positive visit count (got {}).".format(
-                        context, entry["visits"]
-                    )
-                )
-            if not entry["skills"]:
-                raise ValueError(
-                    "{}: positive Bard visits but no Bard-attributable skills.".format(
-                        context
-                    )
-                )
-
-            profile = {
-                stat: int(session["recruitment_stats"][stat])
-                for stat in STATS
-            }
-            if entry["boundary_direction"] == "minimum":
-                visible_stats = {
-                    stat: value
-                    for stat, value in profile.items()
-                    if value > (
-                        monster_data.starting_stats[stat]
-                        if stat == "agl"
-                        else apply_stat_variance(monster_data.starting_stats[stat], 80)
-                    )
-                }
-                boundary = "MIN"
+        ml = int(entry["actual_maximum_level"])
+        for skill in entry["skills"]:
+            if skill not in skill_last_ml:
+                skills.append(skill)
+                skill_last_ml[skill] = ml
             else:
-                visible_stats = {
-                    stat: value
-                    for stat, value in profile.items()
-                    if value < monster_data.starting_stats[stat]
-                }
-                boundary = "MAX"
+                skill_last_ml[skill] = max(skill_last_ml[skill], ml)
 
-            key = (
-                int(entry["actual_maximum_level"]),
-                int(entry["visits"]),
-                boundary,
-                tuple((stat, visible_stats[stat]) for stat in STATS if stat in visible_stats),
-                tuple(entry["skills"]),
+    skill_lines = []
+    for skill in skills:
+        guarantee_ml = next((ml for ml in mls if ml > skill_last_ml[skill]), None)
+        annotation = (
+            " (guaranteed ML {})".format(guarantee_ml)
+            if guarantee_ml is not None else ""
+        )
+        skill_lines.append("{}{}".format(skill, annotation))
+
+    atoms = {}
+    max_prepare_by_instruction = {}
+    for entry in matching:
+        ml = int(entry["actual_maximum_level"])
+        visits = int(entry["visits"])
+        if visits <= 0:
+            raise ValueError(
+                "{} | pool {} | recruitment level {} | ML {}: "
+                "Bard session must have a positive visit count (got {}).".format(
+                    entry["name"], entry["pool"], entry["recruitment_level"],
+                    ml, visits,
+                )
             )
-            grouped.setdefault(key, []).append(int(session["prepare_level"]))
+        if not entry["skills"]:
+            raise ValueError(
+                "{} | pool {} | recruitment level {} | ML {}: "
+                "positive Bard visits but no Bard-attributable skills.".format(
+                    entry["name"], entry["pool"], entry["recruitment_level"], ml,
+                )
+            )
+
+        boundary = ">=" if entry["boundary_direction"] == "minimum" else "<="
+        skill_key = tuple(entry["skills"])
+        instruction_key = (ml, visits, skill_key)
+        for session in entry["sessions"]:
+            prepare = int(session["prepare_level"])
+            max_prepare_by_instruction[instruction_key] = max(
+                prepare, max_prepare_by_instruction.get(instruction_key, prepare)
+            )
+            visible_stats = {}
+            for stat in STATS:
+                value = int(session["recruitment_stats"][stat])
+                baseline = (
+                    monster_data.starting_stats[stat]
+                    if stat == "agl"
+                    else apply_stat_variance(monster_data.starting_stats[stat], 80)
+                )
+                visible = (
+                    value > baseline
+                    if boundary == ">="
+                    else value < monster_data.starting_stats[stat]
+                )
+                if visible:
+                    visible_stats[stat] = value
+            profile = tuple(
+                (stat, visible_stats[stat])
+                for stat in STATS if stat in visible_stats
+            )
+            atom_key = (ml, visits, prepare, profile, skill_key)
+            atoms.setdefault(atom_key, set()).add(boundary)
+
+    grouped_prepares = {}
+    for (ml, visits, prepare, profile, skill_key), boundaries in atoms.items():
+        if not profile and ">=" in boundaries and "<=" in boundaries:
+            signs = ("",)
+        else:
+            signs = tuple(sorted(boundaries))
+        for sign in signs:
+            key = (ml, visits, sign, profile, skill_key)
+            grouped_prepares.setdefault(key, []).append(prepare)
 
     rows = []
-    for key, prepare_levels in grouped.items():
-        ml, visits, boundary, visible_items, skills = key
-        rows.append({
-            "mls": [ml],
-            "visits": visits,
-            "prepare_levels": sorted(set(prepare_levels)),
-            "boundary": boundary,
-            "visible_stats": dict(visible_items),
-            "skills": skills,
-        })
+    for (ml, visits, sign, profile, skill_key), prepares in grouped_prepares.items():
+        prepares = sorted(set(prepares))
+        start_prepare = previous = prepares[0]
+        for prepare in prepares[1:] + [None]:
+            if prepare is not None and prepare == previous + 1:
+                previous = prepare
+                continue
+            rows.append({
+                "mls": [ml], "visits": visits, "sign": sign,
+                "start": start_prepare, "end": previous,
+                "profile": dict(profile), "skills": skill_key,
+            })
+            if prepare is not None:
+                start_prepare = previous = prepare
 
-    # Opposite endpoints can share a row only when neither adds a stat limit.
-    consumed = set()
+    tail_groups = {}
     for index, row in enumerate(rows):
-        if index in consumed or row["boundary"] not in ("MIN", "MAX"):
+        instruction_key = (row["mls"][0], row["visits"], row["skills"])
+        if row["end"] != max_prepare_by_instruction[instruction_key]:
             continue
-        if row["visible_stats"]:
-            continue
-        counterpart = "MAX" if row["boundary"] == "MIN" else "MIN"
-        for other_index in range(index + 1, len(rows)):
-            other = rows[other_index]
-            if (
-                other_index not in consumed
-                and other["boundary"] == counterpart
-                and not other["visible_stats"]
-                and other["mls"] == row["mls"]
-                and other["visits"] == row["visits"]
-                and other["prepare_levels"] == row["prepare_levels"]
-                and other["skills"] == row["skills"]
-            ):
-                row["boundary"] = "BOTH"
-                consumed.add(other_index)
-                break
-    rows = [row for index, row in enumerate(rows) if index not in consumed]
+        key = (
+            row["visits"], row["sign"], row["start"],
+            tuple((stat, row["profile"][stat]) for stat in STATS
+                  if stat in row["profile"]),
+            row["skills"],
+        )
+        tail_groups.setdefault(key, []).append((index, row))
 
-    # Combine MLs only when all remaining instructions are identical.
+    consumed = set()
+    open_rows = []
+    for candidates in tail_groups.values():
+        candidates.sort(key=lambda item: item[1]["mls"][0])
+        sequence = []
+        for candidate in candidates:
+            if (
+                sequence
+                and candidate[1]["mls"][0] == sequence[-1][1]["mls"][0] + 1
+                and candidate[1]["end"] == sequence[-1][1]["end"] + 1
+            ):
+                sequence.append(candidate)
+            else:
+                if len(sequence) > 1:
+                    first = sequence[0][1]
+                    open_rows.append({
+                        **first,
+                        "mls": [item[1]["mls"][0] for item in sequence],
+                        "open_ended": True,
+                    })
+                    consumed.update(item[0] for item in sequence)
+                sequence = [candidate]
+        if len(sequence) > 1:
+            first = sequence[0][1]
+            open_rows.append({
+                **first,
+                "mls": [item[1]["mls"][0] for item in sequence],
+                "open_ended": True,
+            })
+            consumed.update(item[0] for item in sequence)
+
+    rows = [row for index, row in enumerate(rows) if index not in consumed] + open_rows
+
     across_ml = {}
     for row in rows:
+        prepare_label = (
+            "{}+".format(row["start"])
+            if row.get("open_ended")
+            else (
+                str(row["start"])
+                if row["start"] == row["end"]
+                else "{}-{}".format(row["start"], row["end"])
+            )
+        )
         signature = (
-            row["visits"],
-            tuple(row["prepare_levels"]),
-            row["boundary"],
-            tuple((stat, row["visible_stats"][stat]) for stat in STATS
-                  if stat in row["visible_stats"]),
+            row["visits"], row["sign"], prepare_label,
+            tuple((stat, row["profile"][stat]) for stat in STATS
+                  if stat in row["profile"]),
             row["skills"],
         )
         across_ml.setdefault(signature, []).extend(row["mls"])
 
     merged_rows = []
-    for signature, mls in across_ml.items():
-        visits, prepare_levels, boundary, visible_items, skills = signature
+    for signature, row_mls in across_ml.items():
+        visits, sign, prepare_label, profile, skill_key = signature
         merged_rows.append({
-            "mls": sorted(set(mls)),
-            "visits": visits,
-            "prepare_levels": list(prepare_levels),
-            "boundary": boundary,
-            "visible_stats": dict(visible_items),
-            "skills": skills,
+            "mls": sorted(set(row_mls)), "visits": visits, "sign": sign,
+            "prepare": prepare_label, "profile": dict(profile),
+            "skills": skill_key,
         })
 
-    def format_ml_range(mls):
-        values = sorted(set(mls))
+    def format_ml_range(values):
+        values = sorted(set(values))
         ranges = []
         start_ml = previous = values[0]
         for value in values[1:]:
@@ -1949,62 +2003,31 @@ def format_bard_boosts(monster_data, bard_entries):
             for first, last in ranges
         )
 
-    # DWM1 skill names are at most nine characters. This leaves ample room
-    # for all columns while keeping every Bard line under the 79-char target.
-    ml_width = 5
-    skill_width = 9
-    visits_width = 2
-    prep_width = 5
-    stat_width = 3
+    merged_rows.sort(key=lambda row: (
+        min(row["mls"]), row["visits"], row["prepare"], row["sign"],
+        tuple((stat, row["profile"].get(stat, -1)) for stat in STATS),
+    ))
 
     lines = [
         "BARD BOOSTS",
-        "{:>{}} {:<{}} {:>{}} {:>{}}{:>{}} {}".format(
-            "ML", ml_width,
-            "Skills", skill_width,
-            "Visits", visits_width,
-            "Prep", prep_width,
-            "",
-            " ".join("{:>{}}".format(stat.upper(), stat_width) for stat in STATS),
-        ),
+        "ML {}".format(format_ml_range(mls)),
+        "",
+        *skill_lines,
+        "",
+        "  ML     VISITS  PREP  SIGN  HP  MP  ATK DEF AGL INT",
     ]
-
-    boundary_marker = {"MIN": ">=", "MAX": "<=", "BOTH": ""}
-    merged_rows.sort(key=lambda row: (
-        min(row["mls"]),
-        boundary_marker[row["boundary"]],
-        tuple(row["prepare_levels"]),
-        tuple((stat, row["visible_stats"].get(stat, -1)) for stat in STATS),
-        row["skills"],
-    ))
-
-    for row_data in merged_rows:
-        stat_cells = " ".join(
-            "{:>{}}".format(row_data["visible_stats"][stat], stat_width)
-            if stat in row_data["visible_stats"] else "{:>{}}".format("--", stat_width)
-            for stat in STATS
+    for row in merged_rows:
+        stat_cells = "  ".join(
+            "{:>2}".format(row["profile"].get(stat, "--")) for stat in STATS
         )
-        ml_label = format_ml_range(row_data["mls"])
-        prepare_label = format_level_range(row_data["prepare_levels"])
-        marker = boundary_marker[row_data["boundary"]]
-        skill_lines = list(row_data["skills"])
-
         lines.append(
-            "{:>{}} {:<{}} {:>{}} {:>{}}{:>{}} {}".format(
-                ml_label, ml_width,
-                skill_lines[0], skill_width,
-                row_data["visits"], visits_width,
-                prepare_label, prep_width,
-                marker, 2,
-                stat_cells,
+            "  {:<6} {:>6}  {:>5}  {:>2}   {}".format(
+                format_ml_range(row["mls"]), row["visits"],
+                row["prepare"], row["sign"], stat_cells,
             )
         )
-        lines.extend(
-            "{:>{}} {:<{}}".format("", ml_width, skill, skill_width)
-            for skill in skill_lines[1:]
-        )
-
     return "\n".join(lines)
+
 def build_monster_block(header, body):
     return header if not body else f"{header}\n\n{body}"
 
