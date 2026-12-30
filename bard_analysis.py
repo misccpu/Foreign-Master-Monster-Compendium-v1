@@ -1244,7 +1244,7 @@ def run_bard_analysis(
         # cannot make another skill eligible. Examine every target level
         # through ML + 2; each iteration performs the actual level-up check.
 
-        stopping_level = maximum_level - initial_x
+        stopping_level = maximum_level - initial_x + 1
         if (
                 first_missed_level is not None
                 and target_level > stopping_level):
