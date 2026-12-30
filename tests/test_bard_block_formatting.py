@@ -71,7 +71,8 @@ class TestBardBlockFormatting(unittest.TestCase):
         ]
         block = mbg.format_bard_boosts(self.monster_data, entries)
 
-        self.assertIn("ML 43-47", block)
+        self.assertTrue(block.startswith("BARD BOOST:\n"))
+        self.assertNotIn("\nML 43-47\n", block)
         self.assertIn("K.O.Dance (guaranteed ML 45)", block)
         self.assertIn("Hustle (guaranteed ML 44)", block)
         self.assertEqual(block.count("Imitate"), 1)
@@ -89,7 +90,8 @@ class TestBardBlockFormatting(unittest.TestCase):
         )
         block = mbg.format_bard_boosts(self.monster_data, [entry])
 
-        self.assertIn("ML 40", block)
+        self.assertIn("BARD BOOST:", block)
+        self.assertIn("  40", block)
         self.assertIn("42-43", block)
         self.assertIn(">=", block)
         self.assertIn("85", block)
@@ -106,7 +108,7 @@ class TestBardBlockFormatting(unittest.TestCase):
         )
         block = mbg.format_bard_boosts(self.monster_data, [entry])
 
-        self.assertIn("ML 38", block)
+        self.assertIn("  38", block)
         self.assertIn("<=", block)
         self.assertIn("99", block)
         self.assertIn("90", block)
@@ -175,7 +177,7 @@ class TestBardBlockFormatting(unittest.TestCase):
         ]
         block = mbg.format_bard_boosts(self.monster_data, entries)
 
-        self.assertIn("ML 38-39", block)
+        self.assertIn("38-39", block)
         self.assertIn("56+", block)
 
     def test_metal_king_style_profiles_collapse_and_keep_open_prep_tail(self):
@@ -199,7 +201,7 @@ class TestBardBlockFormatting(unittest.TestCase):
         block = mbg.format_bard_boosts(self.monster_data, entries)
         data_rows = [line for line in block.splitlines() if line.strip().startswith("58-62")]
 
-        self.assertIn("ML 58-62", block)
+        self.assertIn("58-62", block)
         self.assertEqual(len(data_rows), 5)
         self.assertIn("50-51", block)
         self.assertIn("53-54", block)
