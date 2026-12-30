@@ -57,9 +57,9 @@ class TestBardBlockFormatting(unittest.TestCase):
 
     def test_skill_guarantee_annotations_and_consolidated_ml_rows(self):
         entries = [
-            self.make_entry(43, "maximum", self.maximum_stats(int=166), [41],
+            self.make_entry(43, "maximum", self.maximum_stats(int=66), [41],
                             ["K.O.Dance", "Imitate", "Hustle"], 64),
-            self.make_entry(44, "minimum", self.minimum_stats(int=74), [42],
+            self.make_entry(44, "minimum", self.minimum_stats(int=85), [42],
                             ["K.O.Dance", "Imitate"], 60),
             self.make_entry(45, "minimum", self.minimum_stats(int=74), [42],
                             ["Imitate"], 60),
@@ -174,9 +174,8 @@ class TestBardBlockFormatting(unittest.TestCase):
         ]
         block = mbg.format_bard_boosts(self.monster_data, entries)
 
-        self.assertIn("38", block)
-        self.assertIn("39", block)
-        self.assertNotIn("38-39", block)
+        self.assertIn("ML 38-39", block)
+        self.assertIn("56+", block)
 
     def test_metal_king_style_profiles_collapse_and_keep_open_prep_tail(self):
         entries = []
