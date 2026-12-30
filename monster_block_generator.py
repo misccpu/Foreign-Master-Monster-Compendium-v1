@@ -1740,7 +1740,7 @@ def get_exp_label(exp_growth):
 def format_header_stats(label, stats):
     # Formats six stats with consistent spacing and aligned labels.
     values = " | ".join(
-        f"{stat.upper()} {stats[stat]:2d}"
+        f"{stat.upper()} {stats[stat]:3d}"
         for stat in STATS
     )
 
