@@ -906,7 +906,7 @@ def build_skill_chart_header(widths, scenario_groups, include_pre_branch=True):
         return str(value).center(width)
 
     row_1 = cell("", skill_width)
-    row_2 = cell("Skill -> Upgrade", skill_width)
+    row_2 = cell("Skill", skill_width)
     row_3 = cell("", skill_width)
 
     if include_pre_branch:
@@ -1112,7 +1112,7 @@ def build_innate_skill_chart(rows):
 
     border = "-" * (skill_width + value_width + 8)
     header = (
-        "|  " + "Skill -> Upgrade".center(skill_width)
+        "|  " + "Skill".center(skill_width)
         + " | " + "Innate".center(value_width) + " |"
     )
     body = []
@@ -1792,11 +1792,11 @@ def get_exp_label(exp_growth):
 def format_header_stats(label, stats):
     # Formats six stats with aligned labels and right-aligned values.
     values = " | ".join(
-        f"{stat.upper():<3}{stats[stat]:>3}"
+        f"{stat.upper():<3} {stats[stat]:>3}"
         for stat in STATS
     )
 
-    return f"{label:>11} {values}"
+    return f"{label:>11} | {values} |"
 
 
 def build_monster_header(monster):
@@ -2312,9 +2312,9 @@ def generate_full_compendium(bard_data_path=None, monster_names=None, sections=N
             print("{}: {}".format(type(error).__name__, error))
             print("!" * 90)
 
-    print("\n" + "=" * 90)
+    print("\n" + "=" * 79)
     print("GENERATION COMPLETE")
-    print("=" * 90, "\n")
+    print("=" * 79, "\n")
     print("Total Foreign Master entries: {}".format(total_entries))
     print("Successfully generated:       {}".format(generated))
     print("Skipped (no selected content): {}".format(skipped))
