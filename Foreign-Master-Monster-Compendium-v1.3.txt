@@ -44,15 +44,16 @@
         ~3.5.3 BARD BOOSTS
 
   ~4. FOREIGN MASTER MONSTER REFERENCE
-    ~4.1 FOREIGN MASTER POOLS
-        ~4.1.1 POOL 1–18
-        ~4.1.2 POOL 19–38
-        ~4.1.3 POOL 39–58
-        ~4.1.4 POOL 59–78
-        ~4.1.5 POOL 79–98
-        ~4.1.6 POOL 99–118
-        ~4.1.7 POOL 119–138
-        ~4.1.8 POOL 139+
+    ~4.1 READING MONSTER BLOCKS
+    ~4.2 FOREIGN MASTER POOLS
+        ~4.2.1 POOL 1–18
+        ~4.2.2 POOL 19–38
+        ~4.2.3 POOL 39–58
+        ~4.2.4 POOL 59–78
+        ~4.2.5 POOL 79–98
+        ~4.2.6 POOL 99–118
+        ~4.2.7 POOL 119–138
+        ~4.2.8 POOL 139+
 
   ~5. ACKNOWLEDGEMENTS AND SOURCES
 
@@ -69,9 +70,10 @@
                            ~0. VERSION HISTORY                            
 ==========================================================================
 
-Version 1.3 - December 30, 2026
- - Replaced all Section 4.1 monster blocks with the newly generated Monster Block Generator output.
- - Preserved the surrounding guide content, pool overview, and appendices from v1.2.
+Version 1.3 - December 31, 2026
+ - Rebuilt the Section 4 monster reference using the latest Monster Block Generator output.
+ - Added a guide to reading monster blocks, including the calculated ? markers and ?Minimums entries.
+ - Preserved the pool overview and surrounding guide content from v1.2.
 
 Version 1.2 - December 11, 2026
  - Discovered through in-game testing a previously undocumented mechanic: Foreign Master monsters always have 100% of their maximum AGL upon recruitment. Recalculated the Section 4 monster data to account for this finding, including stat values and skill acquisition requirements.
@@ -128,19 +130,13 @@ There are five types of Foreign Masters: Priest, Wizard, Bard, Merchant, and War
 
 ~3.1.2 MONSTER STATS AND GROWTH
 
-Beginning in Section 4, data for every monster in each pool is presented. Each monster's displayed level is written as current level / maximum level. The generator calculates the displayed stat and growth values at the monster's recruitment level.
+Beginning in Section 4, data for every monster in each pool is presented. Each monster's displayed level is written as current level / maximum level. Two sets of stats are displayed: 100% Stats and 80% Stats. When a monster is recruited, the game randomly determines a value within that 80–100% range to assign to each stat (except for AGL, which is always 100%; see note below). This variance is very important, as we see later. HP, MP, ATK, and DEF are capped at 999; AGL is capped at 511; INT is capped at 255.
 
-Two sets of stats are displayed: 100% Stats and 80% Stats. These represent the possible starting stats when a monster is recruited. The game randomly determines a value within the 80–100% range for each stat, except for AGL, which is always 100% (see note below).
+Experience growth is shown using the monster's EXP table value (0–31): 0–7 is Fast, 8–15 is Average, 16–23 is Slow, and 24–31 is Very Slow. This provides a quick comparison of how quickly monsters gain levels. For example, a monster with Fast growth needs 2 EXP to reach level 2; a monster with Average growth needs 5, Slow growth needs 10, and Very Slow growth needs 100.
 
-HP, MP, ATK, and DEF are capped at 999; AGL is capped at 511; and INT is capped at 255.
+Growth Val shows the monster's growth rating for each individual stat: HP, MP, ATK, DEF, AGL, and INT. These values determine how quickly each stat increases as the monster gains levels. A higher value indicates faster growth in that stat. Growth Val is included as a reference for comparing monsters' long-term development and evaluating whether they can meet the stat requirements for particular skills before reaching their maximum level. The growth chart in AJackson's Strategy Guide (GBC) (see Section 5) shows how these values translate into cumulative stat gains at each level.
 
-EXP Growth shows the monster's EXP table value (0–31), which determines how much experience it needs to gain levels. The values are grouped into four categories: 0–7 is Fast, 8–15 is Average, 16–23 is Slow, and 24–31 is Very Slow. This provides a quick comparison of how quickly monsters level up. For example, a monster with Fast growth needs 2 EXP to reach level 2; a monster with Average growth needs 5, Slow growth needs 10, and Very Slow growth needs 100.
-
-Growth Val shows six individual growth values, in the order HP, MP, ATK, DEF, AGL, and INT. Each value is used to determine how much of its corresponding stat the monster gains when it levels up. For example, the HP value is used to calculate HP gains, while the AGL value is used to calculate AGL gains. These values are useful for understanding and comparing how monsters develop as they gain levels. Growth Val is separate from EXP Growth: EXP Growth describes how quickly a monster levels up, while Growth Val describes how quickly a stat grows over many level ups. The growth chart in AJackson's Strategy Guide (GBC) (see Section 5) provides exact values showing how each growth value translates into stat gains at each level.
-
-A note on AGL: Following the publication of v1.1 of this guide, further testing revealed that Foreign Master monsters always have 100% of their maximum AGL upon recruitment. This was discovered by comparing the stats of monsters recruited in-game against their known natural growth. Across ten tested monsters, their recruitment AGL matched the maximum value in every case. If AGL followed the same 80–100% random variance as the other stats, the probability of obtaining the maximum value in all ten cases would be 1 in 144,555,105,949,057,024 (approximately 1 in 144.56 quadrillion)*! This makes coincidence an extraordinarily unlikely explanation for the results. Accordingly, only HP, MP, ATK, DEF, and INT are subject to the 80–100% recruitment variance described above.
-
-*This calculation assumes 52 possible outcomes, corresponding to the actual lower bound used in-game of 205/256 = 80.078125%.
+A note on AGL: Following the publication of v1.1 of this guide, further testing revealed that Foreign Master monsters always have 100% of their maximum AGL upon recruitment. This was discovered by comparing the stats of monsters recruited in-game against their known natural growth. Across ten tested monsters, their recruitment AGL matched the maximum value in every case. If AGL followed the same 80–100% random variance as the other stats, the probability of obtaining the maximum value in all ten cases would be 1 in 16,679,880,978,201 (approximately 1 in 16.68 trillion)! This makes coincidence an extraordinarily unlikely explanation for the results. Accordingly, only HP, MP, ATK, DEF, and INT are subject to the 80–100% recruitment variance described above.
 
 Resistance immunities and weaknesses are included as a team-building reference and are not exhaustive. Comparing them can help identify weaknesses in your lineup at a glance to avoid leaving your party exposed to particular types of attacks.
 
@@ -242,57 +238,23 @@ You can recruit Gremlin in Gate of Villager and BoneSlave in Gate of Peace. If y
 
 ~3.5.3 BARD BOOSTS
 
-Each time the Bard gives his medicine to your party, he permanently increases one stat of each monster by 20 points. The boosted stat is the monster's lowest weighted stat, using the following weights:
+While hunting the Bard for general stat padding is always helpful, targeted Bard visits can also let a monster meet stat thresholds for skills or upgrades that would otherwise stay out of reach before its level cap. Each Bard reward permanently adds 20 points to the lowest weighted stat of each monster in your current party: HP, MP, ATK, and DEF count at face value, while AGL counts twice and INT four times. This weighting reflects their lower stat caps (511 for AGL and 255 for INT, compared with 999 for the other four stats). In the event of a tie, the game follows this fixed order of priority: HP → MP → ATK → DEF → AGL → INT.
 
-- HP, MP, ATK, and DEF are counted at face value.
-- AGL is counted twice.
-- INT is counted four times.
+The stat selected for a boost is determined after the battle. Consequently, it's possible that a level-up during the fight can change which stat is lowest by the time the reward is given. You can also use acquired stat seeds to influence which stat receives the increase.
 
-These weights reflect the different stat caps: HP, MP, ATK, and DEF cap at 999, AGL at 511, and INT at 255. If multiple stats are tied for the lowest weighted value, the Bard prioritizes them in this order: HP, MP, ATK, DEF, AGL, then INT.
+It is technically possible to cap all stats through Bard visits alone, although doing so would require an impractical number of visits, to say the least. When you see a monster in the Section 4 data with a "Bard Boosts:" line, it shows an estimate of the number of Bard visits needed under a structured schedule to unlock the listed target skill(s).
 
-The stat selected for a boost is determined after the battle. Consequently, a level-up during the battle can change which stat is lowest when the Bard's boost is applied. Stat seeds can also influence which stat is selected.
+Some entries also include minimum recruitment-stat benchmarks for individual stats, such as "(min. 118 INT)." This is the minimum value that stat must have at recruitment to achieve the lower of the two listed Bard visit counts, assuming the four other variable starting stats are at their 100% values. These benchmarks are especially helpful for Dragon, Ogre, SuperTen, Goategon, and BigEye, where there are particularly wide gaps between the 80% and 100% visit counts. They illustrate how favorable a recruit's starting stats need to be to achieve the more favorable visit count without a heavy Bard grind. Each benchmark was initially identified independently, then retested alongside the others to establish the recorded sets of starting stats.
 
-Targeted Bard boosts can help a monster meet the stat requirements for skills and upgrades that it would otherwise be unable to acquire through natural growth. The BARD BOOST blocks in Section 4 identify the boosts needed for these skills and upgrades.
+Visit counts are grouped by assumed stats at recruitment, written as "80% / 100%", representing two endpoint scenarios where every starting stat is at its 80% roll or its 100% roll (except for AGL, which is always 100%). Because each variable stat rolls between 80% and 100% upon recruitment, a real monster can fall anywhere in between. Its starting stats determine which stat the Bard boosts at each visit, so the exact sequence of boosts cannot be reliably predicted without knowing the monster's exact starting stats. Consequently, actual visit counts may differ from the estimates, but the two scenarios provide useful reference points for understanding the range of results.
 
-Reading the Bard Boost tables
+Key assumptions behind these numbers:
+ - Natural stat growth from earlier level-ups is applied first. The monster is leveled to the highest level that still leaves enough level-ups to learn and upgrade all of its skills. Bard visits are scheduled immediately before the level-up at which the target skill's requirements are checked; natural stat gains from that level-up are applied before the check. This prioritizes natural growth—which can raise all six stats at once—over Bard visits, each of which raises only one stat, minimizing the number of visits needed to make up any remaining deficits.
+ - Bard visits fix stat deficits only; they do not add extra level-ups or directly teach skills, so skill upgrades blocked by a lack of remaining level-ups cannot be solved this way.
+ - Visits are counted strictly for the target skill(s) listed, without spending extra visits on skills or upgrades that are already guaranteed. Of course, the resulting higher stats may also allow other skills or upgrades to be acquired earlier.
+ - Visit counts represent the minimum under this structured schedule, not necessarily the absolute minimum across every possible Bard schedule. The goal was to simulate using the Bard at times the player would choose to do so to close the stat gap and ensure certain skills.
 
-Each row describes a preparation scenario for a particular maximum level (ML). The columns are:
-
-- ML: The monster's maximum level for that row. A range means the same result applies to every ML in that range.
-- VISITS: The total number of Bard visits required for that row. This is the total, not an additional number to add to another row.
-- PREP: The level at which the listed Bard visits are intended to be completed. Afterward, the monster can be leveled normally to acquire its remaining skills.
-- SIGN: The direction of the recruitment-stat requirement. >= indicates a minimum; <= indicates a maximum.
-- HP–INT: The recruitment-stat benchmark for the corresponding stat. Dashes indicate that no benchmark is specified.
-
-The recruitment-stat minimums and maximums define the range within which the listed visit count is guaranteed. If a monster's recruitment stats fall outside the provided range, the listed number of visits is not guaranteed and additional visits may be necessary.
-
-Some rows have blank SIGN and stat fields. In these cases, the same number of visits works across the recruitment-stat range. This occurs because the boost sequence crosses a theoretical threshold at which the 100% and 80% starting-stat scenarios would otherwise produce different results.
-
-Recruitment-stat scenarios
-
-The calculations account for the variation in a monster's starting stats when recruited. The two endpoint scenarios assume either 100% or 80% of the monster's maximum possible starting value for each variable stat. AGL is always at 100%.
-
-Actual recruitment stats can fall anywhere between these endpoints. The recruitment-stat ranges in the tables indicate when the listed visit count is guaranteed; they should be checked against the individual monster's starting stats rather than treated as a general guarantee for every recruited monster.
-
-Calculation assumptions
-
-The Bard Boost calculations use the following assumptions:
-
-- Natural stat growth is prioritized over Bard visits. Level-up stat gains that occur before the preparation level are applied first.
-- The monster is prepared at the listed PREP level, and all required Bard visits are completed before it levels further.
-- Natural stat gains from a level-up are applied before checking whether the monster meets a skill or upgrade requirement at that level.
-- Bard visits only address stat deficits. They do not provide level-ups or teach skills, and cannot compensate for a monster having too few remaining level-ups to complete a skill progression.
-- Visit counts represent the minimum number of visits required under the stated preparation strategy and recruitment-stat assumptions.
-
-The calculations focus on completing the boosts at the preparation level. In some cases, interspersing boosts with additional level-ups could produce a similar or slightly lower visit count, but accounting for those sequences would add considerable complexity for little practical benefit.
-
-Hunting strategy
-
-When a monster is close to its maximum level, it can be helpful to take only that monster into the gate while hunting the Bard. This lowers the combined party level and therefore the Foreign Master pool, reducing the experience gained from battles.
-
-However, this does not guarantee that the monster can complete all its required Bard visits without leveling up, particularly when the visit target is high. Only the player can know how much experience their monster currently has and how much it needs to reach the next level. Check the monster's experience requirements and plan accordingly before beginning a long series of Bard visits. The calculations assume that all visits can be completed at the specified PREP level without an intervening level-up; whether that is feasible depends on the individual monster's experience situation.
-
-Once the visits are complete, level the monster normally to acquire its remaining skills. For practical instructions on finding the Bard, see Section 3.5.2.
+Note: To keep the monster entries practical, "Bard Boosts:" lines are only included when a monster needs eight or fewer visits in at least one endpoint scenario. Monsters that require more than eight visits in both scenarios are left out. Many other monsters may be able to overcome stat-based Unavailable entries with enough Bard visits; however, I doubt anyone would want to make 50 or even 100 consecutive Bard hunts!
 
 
 ==========================================================================
@@ -314,7 +276,34 @@ BigBang, EerieLite, UltraDown, and RockThrow do not appear in the data below, bu
 Note: Two types of exceptions are marked with a dagger (†). First, BombCrag appears twice in pool 99–118 because two distinct variants can be encountered, each with different recruitment levels, starting stats, and innate skills. Second, EvilArmor and the Metaly entry in the 79–98 pool in the data have recruitment levels above their natural maximum levels. These over-level entries are intentional, not mistakes. Since these monsters are already above their natural level caps, they cannot gain any additional levels or learn any natural skills, severely limiting their potential.
 
 
-~4.1 FOREIGN MASTER POOLS
+~4.1 READING MONSTER BLOCKS
+
+Each monster entry follows the same layout. The information is generated from the monster's data and is grouped by the pool in which it appears.
+
+Monster heading: The level is shown as current level / maximum level, followed by the Foreign Master pool. The same monster may appear in more than one pool with different starting levels, stats, or skills.
+
+EXP Growth: The number is the monster's EXP growth table value, followed by its growth category. Lower values mean the monster levels more quickly. The categories are explained in Section 3.1.2.
+
+Growth Val: The six values show the monster's growth rating for HP, MP, ATK, DEF, AGL, and INT. Higher values indicate faster growth in that stat.
+
+100% Stats and 80% Stats: These show the upper and lower recruitment-stat scenarios. The game rolls each variable stat within this range when the monster is recruited. AGL is always at 100%, so its value is identical in both rows.
+
+Skill tables: Each table shows the monster's skills for one maximum-level scenario or range of scenarios. The columns compare the 100% and 80% recruitment-stat endpoints. A monster may have more than one table when its skill results differ across maximum levels.
+
+ - A skill chain is shown from its base skill through each available upgrade. Numbers show the level at which the skill is learned or upgraded.
+ - An asterisk (*) means the skill is already known when the monster is recruited.
+ - A dash (-) means that the skill or upgrade cannot be acquired within that maximum-level scenario.
+ - A question mark (?) after an acquisition level marks a calculated recruitment-stat minimum. The level remains the calculated acquisition level; the marker indicates that the low-end 80% scenario needs to meet the corresponding stat threshold listed below.
+
+?Minimums section: This appears when a skill can be guaranteed by meeting a calculated recruitment-stat threshold. Each entry identifies the skill, the stat and minimum value required at recruitment, and the level by which the skill is guaranteed for the listed maximum level or range. Match these entries to the question-marked levels in the 80% column. The threshold is a recruitment stat, not a stat that must be reached later through leveling.
+
+Unavailable: These are skills that cannot be acquired through natural stat growth and ordinary level-ups for the monster's listed maximum level. Some may still be obtainable with targeted Bard Boosts; others may be blocked by the number of level-ups remaining. See Section 3.1.3 for the full explanation.
+
+BARD BOOST: This section identifies skills and upgrades that require targeted Bard Boosts. The table below it gives the preparation and visit requirements for the listed maximum-level scenarios. See Section 3.5.3 for how to read and use these tables.
+
+Resistances: The resistance pattern is shown beneath the skill and Bard information. The A–Z key labels the resistance types; the three rows show the monster's resistance values for those types. Shortened resistance names are explained above and in Section 3.1.2.
+
+~4.2 FOREIGN MASTER POOLS
 
 The pool is determined by the combined level of your three active monsters. I've included a rough party level average to help determine which pool will be used whenever you're looking at your current party. You can access a new one every six levels or so. Some monsters appear in more than one pool, but their attributes are different. In total, 19 monsters appear in multiple pools: 15 appear in two pools, three appear in three, and one appears in four. Use Ctrl+F on Windows or Command+F on Mac to find its name quickly.
 
@@ -344,9 +333,9 @@ Balzak, BombCrag, ChopClown, DeadNoble, GateGuard, GreatDrak, HornBeet, MetalDra
 
 
 ==========================================================================
-~4.1.1 POOL 1–18
-==========================================================================
 
+
+~4.2.1 POOL 1–18
 ~AgDevil Lv. 5/35 | Pool: 1-18
 EXP Growth: 16 (slow)
 Growth Val: | HP   16 | MP   11 | ATK  18 | DEF  12 | AGL  16 | INT  19 |
@@ -559,24 +548,24 @@ Growth Val: | HP   11 | MP   11 | ATK  17 | DEF  17 | AGL  13 | INT   5 |
 -------------------------------------------------------------------------------
 |        WindBeast        |     -      |     -      |     29     |     29     |
 |    Firebal > Firebane   |   7 > 13   |   7 > 14   |   7 > 13   |   7 > 14   |
-|    FireAir > BlazeAir   | * > 18 > - | * > 20 > ! | * > 18 > - | * > 20 > ! |
+|    FireAir > BlazeAir   | * > 18 > - | * > 20 > - | * > 18 > - | * > 20 > - |
 |        Scorching        |            |            |            |            |
-|    FrigidAir > IceAir   | * > 18 > - | * > 20 > ! | * > 18 > - | * > 20 > ! |
+|    FrigidAir > IceAir   | * > 18 > - | * > 20 > - | * > 18 > - | * > 20 > - |
 |         IceStorm        |            |            |            |            |
 -------------------------------------------------------------------------------
 
---------------------------------------------------------------
-|                                 |             |            |
-|              Skill              |           ML 32          |
-|                                 |     100%    |    80%     |
---------------------------------------------------------------
-|            WindBeast            |      29     |     29     |
-|        Firebal > Firebane       |    7 > 13   |   7 > 14   |
-|  FireAir > BlazeAir > Scorching | * > 18 > 32 | * > 20 > ! |
-|  FrigidAir > IceAir > IceStorm  | * > 18 > 32 | * > 20 > ! |
---------------------------------------------------------------
+----------------------------------------------------------------
+|                                 |             |              |
+|              Skill              |            ML 32           |
+|                                 |     100%    |     80%      |
+----------------------------------------------------------------
+|            WindBeast            |      29     |      29      |
+|        Firebal > Firebane       |    7 > 13   |    7 > 14    |
+|  FireAir > BlazeAir > Scorching | * > 18 > 32 | * > 20 > 32? |
+|  FrigidAir > IceAir > IceStorm  | * > 18 > 32 | * > 20 > 32? |
+----------------------------------------------------------------
 
-!Minimums:
+?Minimums:
 - IceStorm: HP 34 at recruitment to guarantee acquisition by Lv. 32 (ML 32)
 - Scorching: HP 34 at recruitment to guarantee acquisition by Lv. 32 (ML 32)
 
@@ -751,22 +740,22 @@ Growth Val: | HP   13 | MP    7 | ATK  16 | DEF  20 | AGL   9 | INT   7 |
 |                VacuSlash                |        *        |        *        |
 |             Sleep > SleepAll            |     10 > 19     |     11 > 19     |
 |            LegSweep > BigTrip           |     18 > 20     |     18 > 20     |
-|      FireAir > BlazeAir > Scorching     | 6 > 15 > 38 > - | 6 > 16 > 38 > ! |
+|      FireAir > BlazeAir > Scorching     | 6 > 15 > 38 > - | 6 > 16 > 38 > - |
 |                WhiteFire                |                 |                 |
 -------------------------------------------------------------------------------
 
 -------------------------------------------------------------------------------
-|                                        |                  |                 |
-|                  Skill                 |                ML 46               |
-|                                        |       100%       |       80%       |
+|                                      |                  |                   |
+|                 Skill                |                 ML 46                |
+|                                      |       100%       |        80%        |
 -------------------------------------------------------------------------------
-|                 IceSlash               |        *         |        *        |
-|                 MetalCut               |        *         |        *        |
-|                VacuSlash               |        *         |        *        |
-|             Sleep > SleepAll           |     10 > 19      |     11 > 19     |
-|            LegSweep > BigTrip          |     18 > 20      |     18 > 20     |
-|      FireAir > BlazeAir > Scorching    | 6 > 15 > 38 > 46 | 6 > 16 > 38 > ! |
-|                WhiteFire               |                  |                 |
+|                IceSlash              |        *         |         *         |
+|                MetalCut              |        *         |         *         |
+|               VacuSlash              |        *         |         *         |
+|            Sleep > SleepAll          |     10 > 19      |      11 > 19      |
+|           LegSweep > BigTrip         |     18 > 20      |      18 > 20      |
+|     FireAir > BlazeAir > Scorching   | 6 > 15 > 38 > 46 | 6 > 16 > 38 > 46? |
+|               WhiteFire              |                  |                   |
 -------------------------------------------------------------------------------
 
 -------------------------------------------------------------------------------
@@ -783,7 +772,7 @@ Growth Val: | HP   13 | MP    7 | ATK  16 | DEF  20 | AGL   9 | INT   7 |
 |               WhiteFire               |                  |                  |
 -------------------------------------------------------------------------------
 
-!Minimums:
+?Minimums:
 - WhiteFire: HP 25 at recruitment to guarantee acquisition by Lv. 46 (ML 46-47)
 
 BARD BOOST:
@@ -853,9 +842,7 @@ Resistances:
 
 ===============================================================================
 
-~4.1.2 POOL 19–38
-==========================================================================
-
+~4.2.2 POOL 19–38
 ~AmberWeed Lv. 13/50 | Pool: 19-38
 EXP Growth: 12 (average)
 Growth Val: | HP   12 | MP   24 | ATK   8 | DEF  17 | AGL  12 | INT  10 |
@@ -926,22 +913,22 @@ Growth Val: | HP   16 | MP    8 | ATK  14 | DEF  19 | AGL   5 | INT   1 |
  80% Stats: | HP   36 | MP   24 | ATK  40 | DEF  28 | AGL  28 | INT  40 |
 
 -------------------------------------------------------------------------------
-|                 |         |         |         |         |         |         |
-|      Skill      |      ML 38-39     |       ML 40       |      ML 41-42     |
-|                 |   100%  |   80%   |   100%  |   80%   |   100%  |   80%   |
+|                |         |         |         |          |         |         |
+|      Skill     |      ML 38-39     |        ML 40       |      ML 41-42     |
+|                |   100%  |   80%   |   100%  |   80%    |   100%  |   80%   |
 -------------------------------------------------------------------------------
-|      Curse      |    *    |    *    |    *    |    *    |    *    |    *    |
-|    Sheldodge    |    *    |    *    |    *    |    *    |    *    |    *    |
-|     MetalCut    |    27   |    27   |    27   |    27   |    27   |    27   |
-|      Upper      | 13 > 14 | 13 > 14 | 13 > 14 | 13 > 14 | 13 > 14 | 13 > 14 |
-|     Increase    |         |         |         |         |         |         |
-|     CallHelp    |  30 > - |  33 > ! | 30 > 40 |  33 > ! | 30 > 40 | 33 > 41 |
-|     YellHelp    |         |         |         |         |         |         |
-|     OddDance    |  * > 37 |  * > 37 |  * > 37 |  * > 37 |  * > 37 |  * > 37 |
-|     RobDance    |         |         |         |         |         |         |
+|      Curse     |    *    |    *    |    *    |    *     |    *    |    *    |
+|    Sheldodge   |    *    |    *    |    *    |    *     |    *    |    *    |
+|     MetalCut   |    27   |    27   |    27   |    27    |    27   |    27   |
+|      Upper     | 13 > 14 | 13 > 14 | 13 > 14 | 13 > 14  | 13 > 14 | 13 > 14 |
+|     Increase   |         |         |         |          |         |         |
+|     CallHelp   |  30 > - |  33 > - | 30 > 40 | 33 > 40? | 30 > 40 | 33 > 41 |
+|     YellHelp   |         |         |         |          |         |         |
+|     OddDance   |  * > 37 |  * > 37 |  * > 37 |  * > 37  |  * > 37 |  * > 37 |
+|     RobDance   |         |         |         |          |         |         |
 -------------------------------------------------------------------------------
 
-!Minimums:
+?Minimums:
 - YellHelp: HP 38 at recruitment to guarantee acquisition by Lv. 40 (ML 40-42)
 
 BARD BOOST:
@@ -1092,23 +1079,23 @@ Growth Val: | HP   16 | MP    6 | ATK  18 | DEF  24 | AGL   4 | INT   7 |
  80% Stats: | HP   30 | MP   32 | ATK  37 | DEF  32 | AGL  21 | INT  40 |
 
 -------------------------------------------------------------------------------
-|                 |              |              |              |              |
-|      Skill      |           ML 38-41          |            ML 42            |
-|                 |     100%     |     80%      |     100%     |     80%      |
+|                |              |              |              |               |
+|      Skill     |           ML 38-41          |             ML 42            |
+|                |     100%     |     80%      |     100%     |      80%      |
 -------------------------------------------------------------------------------
-|    Branching    |      *       |      *       |      *       |      *       |
-|     Massacre    |      *       |      *       |      *       |      *       |
-|    SquallHit    |      *       |      *       |      *       |      *       |
-|     StrongD     |      37      |      38      |      37      |      38      |
-|    FrigidAir    | 13 > 25 > -  | 13 > 30 > !  | 13 > 25 > 42 | 13 > 30 > !  |
-|      IceAir     |              |              |              |              |
-|     IceStorm    |              |              |              |              |
-|     IceBolt     | 13 > 17 > 33 | 13 > 19 > 37 | 13 > 17 > 33 | 13 > 19 > 37 |
-|    SnowStorm    |              |              |              |              |
-|     Blizzard    |              |              |              |              |
+|    Branching   |      *       |      *       |      *       |       *       |
+|     Massacre   |      *       |      *       |      *       |       *       |
+|    SquallHit   |      *       |      *       |      *       |       *       |
+|     StrongD    |      37      |      38      |      37      |       38      |
+|    FrigidAir   | 13 > 25 > -  | 13 > 30 > -  | 13 > 25 > 42 | 13 > 30 > 42? |
+|      IceAir    |              |              |              |               |
+|     IceStorm   |              |              |              |               |
+|     IceBolt    | 13 > 17 > 33 | 13 > 19 > 37 | 13 > 17 > 33 |  13 > 19 > 37 |
+|    SnowStorm   |              |              |              |               |
+|     Blizzard   |              |              |              |               |
 -------------------------------------------------------------------------------
 
-!Minimums:
+?Minimums:
 - IceStorm: HP 32 at recruitment to guarantee acquisition by Lv. 42 (ML 42)
 
 Unavailable: WhiteAir
@@ -1172,19 +1159,19 @@ Growth Val: | HP   20 | MP    5 | ATK  19 | DEF  13 | AGL  20 | INT   4 |
 100% Stats: | HP   60 | MP   37 | ATK  54 | DEF  31 | AGL  54 | INT  55 |
  80% Stats: | HP   48 | MP   29 | ATK  43 | DEF  24 | AGL  54 | INT  44 |
 
-----------------------------------------------------------------------------
-|                       |       |       |        |       |        |        |
-|         Skill         |    ML 38-39   |      ML 40     |     ML 41-42    |
-|                       |  100% |  80%  |  100%  |  80%  |  100%  |  80%   |
-----------------------------------------------------------------------------
-|         Curse         |   *   |   *   |   *    |   *   |   *    |   *    |
-|       SandStorm       |   *   |   *   |   *    |   *   |   *    |   *    |
-|       PoisonHit       |   14  |   14  |   14   |   14  |   14   |   14   |
-|        Paralyze       |   15  |   18  |   15   |   18  |   15   |   18   |
-|  TailWind > StormWind | * > - | * > ! | * > 40 | * > ! | * > 40 | * > 41 |
-----------------------------------------------------------------------------
+------------------------------------------------------------------------------
+|                       |       |       |        |         |        |        |
+|         Skill         |    ML 38-39   |       ML 40      |     ML 41-42    |
+|                       |  100% |  80%  |  100%  |   80%   |  100%  |  80%   |
+------------------------------------------------------------------------------
+|         Curse         |   *   |   *   |   *    |    *    |   *    |   *    |
+|       SandStorm       |   *   |   *   |   *    |    *    |   *    |   *    |
+|       PoisonHit       |   14  |   14  |   14   |    14   |   14   |   14   |
+|        Paralyze       |   15  |   18  |   15   |    18   |   15   |   18   |
+|  TailWind > StormWind | * > - | * > - | * > 40 | * > 40? | * > 40 | * > 41 |
+------------------------------------------------------------------------------
 
-!Minimums:
+?Minimums:
 - StormWind: DEF 30 at recruitment to guarantee acquisition by Lv. 40 (ML
   40-42)
 
@@ -1250,15 +1237,15 @@ Growth Val: | HP   16 | MP   13 | ATK  19 | DEF   8 | AGL  19 | INT  12 |
  80% Stats: | HP   40 | MP   37 | ATK  42 | DEF  21 | AGL  41 | INT  37 |
 
 -------------------------------------------------------------------------------
-|                                        |                  |                 |
-|                  Skill                 |                ML 48               |
-|                                        |       100%       |       80%       |
+|                                      |                  |                   |
+|                 Skill                |                 ML 48                |
+|                                      |       100%       |        80%        |
 -------------------------------------------------------------------------------
-|                SquallHit               |        22        |        25       |
-|           TailWind > StormWind         |      * > 40      |      * > 42     |
-|        Heal > HealMore > HealAll       |   * > 14 > 24    |   * > 18 > 29   |
-|      FireAir > BlazeAir > Scorching    | 13 > * > 40 > 48 | 13 > * > 42 > ! |
-|                WhiteFire               |                  |                 |
+|               SquallHit              |        22        |         25        |
+|          TailWind > StormWind        |      * > 40      |       * > 42      |
+|       Heal > HealMore > HealAll      |   * > 14 > 24    |    * > 18 > 29    |
+|     FireAir > BlazeAir > Scorching   | 13 > * > 40 > 48 | 13 > * > 42 > 48? |
+|               WhiteFire              |                  |                   |
 -------------------------------------------------------------------------------
 
 -------------------------------------------------------------------------------
@@ -1273,7 +1260,7 @@ Growth Val: | HP   16 | MP   13 | ATK  19 | DEF   8 | AGL  19 | INT  12 |
 |               WhiteFire               |                  |                  |
 -------------------------------------------------------------------------------
 
-!Minimums:
+?Minimums:
 - WhiteFire: HP 48 at recruitment to guarantee acquisition by Lv. 48 (ML 48-52)
 
 Resistances:
@@ -1389,18 +1376,18 @@ Growth Val: | HP   17 | MP   13 | ATK  19 | DEF  11 | AGL  16 | INT  20 |
  80% Stats: | HP   36 | MP   25 | ATK  41 | DEF  22 | AGL  48 | INT  67 |
 
 -------------------------------------------------------------------------------
-|                                      |                   |                  |
-|                 Skill                |                 ML 43                |
-|                                      |        100%       |       80%        |
+|                                    |                   |                    |
+|                Skill               |                  ML 43                 |
+|                                    |        100%       |        80%         |
 -------------------------------------------------------------------------------
-|               SquallHit              |         *         |        *         |
-|               RainSlash              |         33        |        33        |
-|            Sleep > SleepAll          |      13 > 18      |     13 > 20      |
-|          BiAttack > QuadHits         |       * > 40      |      * > 40      |
-|           WindBeast > Vacuum         |       * > 40      |      * > 40      |
-|       Heal > HealMore > HealAll      |    13 > 18 > 31   |   13 > 20 > 33   |
-|     FrigidAir > IceAir > IceStorm    | 13 > 18 > 33 > 43 | 13 > 21 > 36 > ! |
-|                WhiteAir              |                   |                  |
+|              SquallHit             |         *         |         *          |
+|              RainSlash             |         33        |         33         |
+|           Sleep > SleepAll         |      13 > 18      |      13 > 20       |
+|         BiAttack > QuadHits        |       * > 40      |       * > 40       |
+|          WindBeast > Vacuum        |       * > 40      |       * > 40       |
+|      Heal > HealMore > HealAll     |    13 > 18 > 31   |    13 > 20 > 33    |
+|    FrigidAir > IceAir > IceStorm   | 13 > 18 > 33 > 43 | 13 > 21 > 36 > 43? |
+|               WhiteAir             |                   |                    |
 -------------------------------------------------------------------------------
 
 -------------------------------------------------------------------------------
@@ -1418,7 +1405,7 @@ Growth Val: | HP   17 | MP   13 | ATK  19 | DEF  11 | AGL  16 | INT  20 |
 |               WhiteAir              |                   |                   |
 -------------------------------------------------------------------------------
 
-!Minimums:
+?Minimums:
 - WhiteAir: HP 37 at recruitment to guarantee acquisition by Lv. 43 (ML 43-47)
 
 Resistances:
@@ -1429,9 +1416,7 @@ Resistances:
 
 ===============================================================================
 
-~4.1.3 POOL 39–58
-==========================================================================
-
+~4.2.3 POOL 39–58
 ~Blizzardy Lv. 20/50 | Pool: 39-58
 EXP Growth: 7 (fast)
 Growth Val: | HP   20 | MP    7 | ATK  11 | DEF  17 | AGL  19 | INT  11 |
@@ -1530,7 +1515,7 @@ Growth Val: | HP   17 | MP    1 | ATK  20 | DEF  16 | AGL   7 | INT   4 |
 |            Cover > Guardian           |      * > 30      |      * > 32      |
 |            Heal > HealMore            |      * > 30      |      * > 33      |
 |          CallHelp > YellHelp          |      * > 35      |      * > -       |
-|     FireAir > BlazeAir > Scorching    | 22 > 23 > 29 > - | 22 > 23 > 34 > ! |
+|     FireAir > BlazeAir > Scorching    | 22 > 23 > 29 > - | 22 > 23 > 34 > - |
 |               WhiteFire               |                  |                  |
 -------------------------------------------------------------------------------
 
@@ -1544,25 +1529,25 @@ Growth Val: | HP   17 | MP    1 | ATK  20 | DEF  16 | AGL   7 | INT   4 |
 |            Cover > Guardian           |      * > 30      |      * > 32      |
 |            Heal > HealMore            |      * > 30      |      * > 33      |
 |          CallHelp > YellHelp          |      * > 35      |      * > 40      |
-|     FireAir > BlazeAir > Scorching    | 22 > 23 > 29 > - | 22 > 23 > 34 > ! |
+|     FireAir > BlazeAir > Scorching    | 22 > 23 > 29 > - | 22 > 23 > 34 > - |
 |               WhiteFire               |                  |                  |
 -------------------------------------------------------------------------------
 
 -------------------------------------------------------------------------------
-|                                      |                   |                  |
-|                 Skill                |               ML 41-42               |
-|                                      |        100%       |       80%        |
+|                                    |                   |                    |
+|                Skill               |                ML 41-42                |
+|                                    |        100%       |        80%         |
 -------------------------------------------------------------------------------
-|               FireSlash              |         22        |        25        |
-|                SuckAll               |         30        |        35        |
-|            Cover > Guardian          |       * > 30      |      * > 32      |
-|            Heal > HealMore           |       * > 30      |      * > 33      |
-|          CallHelp > YellHelp         |       * > 35      |      * > 40      |
-|     FireAir > BlazeAir > Scorching   | 22 > 23 > 29 > 41 | 22 > 23 > 34 > ! |
-|               WhiteFire              |                   |                  |
+|              FireSlash             |         22        |         25         |
+|               SuckAll              |         30        |         35         |
+|           Cover > Guardian         |       * > 30      |       * > 32       |
+|           Heal > HealMore          |       * > 30      |       * > 33       |
+|         CallHelp > YellHelp        |       * > 35      |       * > 40       |
+|    FireAir > BlazeAir > Scorching  | 22 > 23 > 29 > 41 | 22 > 23 > 34 > 41? |
+|              WhiteFire             |                   |                    |
 -------------------------------------------------------------------------------
 
-!Minimums:
+?Minimums:
 - WhiteFire: HP 98 at recruitment to guarantee acquisition by Lv. 41 (ML 41-42)
 
 Unavailable: HealAll
@@ -1670,30 +1655,31 @@ Growth Val: | HP   13 | MP   15 | ATK  11 | DEF  14 | AGL  20 | INT  18 |
 |      PoisonAir      |      *      |      *      |      *      |      *      |
 |       SleepAll      |      *      |      *      |      *      |      *      |
 |       SlowAll       |      *      |      *      |      *      |      *      |
-|       SuckAir       |      -      |      !      |      39     |      !      |
-|  FireAir > BlazeAir | 22 > 27 > - | 22 > 32 > ! | 22 > 27 > - | 22 > 32 > ! |
+|       SuckAir       |      -      |      -      |      39     |     39?     |
+|  FireAir > BlazeAir | 22 > 27 > - | 22 > 32 > - | 22 > 27 > - | 22 > 32 > - |
 |      Scorching      |             |             |             |             |
-|  FrigidAir > IceAir | 22 > 27 > - | 22 > 32 > ! | 22 > 27 > - | 22 > 32 > ! |
+|  FrigidAir > IceAir | 22 > 27 > - | 22 > 32 > - | 22 > 27 > - | 22 > 32 > - |
 |       IceStorm      |             |             |             |             |
 -------------------------------------------------------------------------------
 
 -------------------------------------------------------------------------------
-|                    |             |             |              |             |
-|        Skill       |           ML 41           |            ML 42           |
-|                    |     100%    |     80%     |     100%     |     80%     |
+|                  |             |             |              |               |
+|       Skill      |           ML 41           |             ML 42            |
+|                  |     100%    |     80%     |     100%     |      80%      |
 -------------------------------------------------------------------------------
-|      PoisonAir     |      *      |      *      |      *       |      *      |
-|       SleepAll     |      *      |      *      |      *       |      *      |
-|       SlowAll      |      *      |      *      |      *       |      *      |
-|       SuckAir      |      39     |      41     |      39      |      41     |
-|       FireAir      | 22 > 27 > - | 22 > 32 > ! | 22 > 27 > 42 | 22 > 32 > ! |
-|       BlazeAir     |             |             |              |             |
-|      Scorching     |             |             |              |             |
-|      FrigidAir     | 22 > 27 > - | 22 > 32 > ! | 22 > 27 > 42 | 22 > 32 > ! |
-|  IceAir > IceStorm |             |             |              |             |
+|     PoisonAir    |      *      |      *      |      *       |       *       |
+|      SleepAll    |      *      |      *      |      *       |       *       |
+|      SlowAll     |      *      |      *      |      *       |       *       |
+|      SuckAir     |      39     |      41     |      39      |       41      |
+|      FireAir     | 22 > 27 > - | 22 > 32 > - | 22 > 27 > 42 | 22 > 32 > 42? |
+|      BlazeAir    |             |             |              |               |
+|     Scorching    |             |             |              |               |
+|     FrigidAir    | 22 > 27 > - | 22 > 32 > - | 22 > 27 > 42 | 22 > 32 > 42? |
+|       IceAir     |             |             |              |               |
+|      IceStorm    |             |             |              |               |
 -------------------------------------------------------------------------------
 
-!Minimums:
+?Minimums:
 - SuckAir: HP 56 at recruitment to guarantee acquisition by Lv. 39 (ML 39-42)
 - IceStorm: HP 52 at recruitment to guarantee acquisition by Lv. 42 (ML 42)
 - Scorching: HP 52 at recruitment to guarantee acquisition by Lv. 42 (ML 42)
@@ -1763,25 +1749,25 @@ Growth Val: | HP   15 | MP   10 | ATK  21 | DEF  13 | AGL  11 | INT  18 |
 |        SideStep      |      23     |     23     |      23     |      23     |
 |    Heal > HealMore   | * > 22 > 30 | * > 24 > - | * > 22 > 30 | * > 24 > 34 |
 |        HealAll       |             |            |             |             |
-|        Infernos      |  22 > * > - | 22 > * > ! |  22 > * > - |  22 > * > ! |
+|        Infernos      |  22 > * > - | 22 > * > - |  22 > * > - |  22 > * > - |
 |       Infermore      |             |            |             |             |
 |       Infermost      |             |            |             |             |
 -------------------------------------------------------------------------------
 
------------------------------------------------------------------
-|                                   |             |             |
-|               Skill               |           ML 37           |
-|                                   |     100%    |     80%     |
------------------------------------------------------------------
-|               Surge               |      *      |      *      |
-|             BoltSlash             |      22     |      23     |
-|              SideStep             |      23     |      23     |
-|               Hustle              |      37     |      37     |
-|     Heal > HealMore > HealAll     | * > 22 > 30 | * > 24 > 34 |
-|  Infernos > Infermore > Infermost | 22 > * > 37 |  22 > * > ! |
------------------------------------------------------------------
+------------------------------------------------------------------
+|                                   |             |              |
+|               Skill               |            ML 37           |
+|                                   |     100%    |     80%      |
+------------------------------------------------------------------
+|               Surge               |      *      |      *       |
+|             BoltSlash             |      22     |      23      |
+|              SideStep             |      23     |      23      |
+|               Hustle              |      37     |      37      |
+|     Heal > HealMore > HealAll     | * > 22 > 30 | * > 24 > 34  |
+|  Infernos > Infermore > Infermost | 22 > * > 37 | 22 > * > 37? |
+------------------------------------------------------------------
 
-!Minimums:
+?Minimums:
 - Infermost: MP 49 at recruitment to guarantee acquisition by Lv. 37 (ML 37)
 
 BARD BOOST:
@@ -1815,21 +1801,21 @@ Growth Val: | HP   18 | MP   12 | ATK  17 | DEF  24 | AGL   4 | INT   7 |
 |                MetalCut               |        *         |        *         |
 |           Blaze > Blazemore           |      22 > *      |      22 > *      |
 |            Cover > Guardian           |     22 > 30      |     22 > 30      |
-|     FireAir > BlazeAir > Scorching    | 22 > 23 > 30 > - | 22 > 23 > 33 > ! |
+|     FireAir > BlazeAir > Scorching    | 22 > 23 > 30 > - | 22 > 23 > 33 > - |
 |               WhiteFire               |                  |                  |
 -------------------------------------------------------------------------------
 
 -------------------------------------------------------------------------------
-|                                      |                   |                  |
-|                 Skill                |                 ML 39                |
-|                                      |        100%       |       80%        |
+|                                    |                   |                    |
+|                Skill               |                  ML 39                 |
+|                                    |        100%       |        80%         |
 -------------------------------------------------------------------------------
-|               FireSlash              |         *         |        *         |
-|                MetalCut              |         *         |        *         |
-|           Blaze > Blazemore          |       22 > *      |      22 > *      |
-|            Cover > Guardian          |      22 > 30      |     22 > 30      |
-|     FireAir > BlazeAir > Scorching   | 22 > 23 > 30 > 39 | 22 > 23 > 33 > ! |
-|               WhiteFire              |                   |                  |
+|              FireSlash             |         *         |         *          |
+|               MetalCut             |         *         |         *          |
+|          Blaze > Blazemore         |       22 > *      |       22 > *       |
+|           Cover > Guardian         |      22 > 30      |      22 > 30       |
+|    FireAir > BlazeAir > Scorching  | 22 > 23 > 30 > 39 | 22 > 23 > 33 > 39? |
+|              WhiteFire             |                   |                    |
 -------------------------------------------------------------------------------
 
 -------------------------------------------------------------------------------
@@ -1845,7 +1831,7 @@ Growth Val: | HP   18 | MP   12 | ATK  17 | DEF  24 | AGL   4 | INT   7 |
 |              WhiteFire              |                   |                   |
 -------------------------------------------------------------------------------
 
-!Minimums:
+?Minimums:
 - WhiteFire: HP 73 at recruitment to guarantee acquisition by Lv. 39 (ML 39-42)
 
 Unavailable: Blazemost
@@ -1940,19 +1926,19 @@ Growth Val: | HP    0 | MP   30 | ATK  11 | DEF  30 | AGL  31 | INT  13 |
 100% Stats: | HP   10 | MP  200 | ATK  45 | DEF 300 | AGL 250 | INT  66 |
  80% Stats: | HP    8 | MP  160 | ATK  36 | DEF 240 | AGL 250 | INT  52 |
 
--------------------------------------------------------------
-|                      |        |        |         |        |
-|         Skill        |      ML 21      |       ML 22      |
-|                      |  100%  |  80%   |   100%  |  80%   |
--------------------------------------------------------------
-|        Guardian      |   *    |   *    |    *    |   *    |
-|        Massacre      |   *    |   *    |    *    |   *    |
-|   Blaze > Blazemore  | 21 > - | 21 > ! | 21 > 22 | 21 > ! |
-|    Heal > HealMore   | * > 21 | * > 21 |  * > 21 | * > 21 |
-|  IceBolt > SnowStorm | 21 > - | 21 > ! | 21 > 22 | 21 > ! |
--------------------------------------------------------------
+---------------------------------------------------------------
+|                      |        |        |         |          |
+|         Skill        |      ML 21      |        ML 22       |
+|                      |  100%  |  80%   |   100%  |   80%    |
+---------------------------------------------------------------
+|        Guardian      |   *    |   *    |    *    |    *     |
+|        Massacre      |   *    |   *    |    *    |    *     |
+|   Blaze > Blazemore  | 21 > - | 21 > - | 21 > 22 | 21 > 22? |
+|    Heal > HealMore   | * > 21 | * > 21 |  * > 21 |  * > 21  |
+|  IceBolt > SnowStorm | 21 > - | 21 > - | 21 > 22 | 21 > 22? |
+---------------------------------------------------------------
 
-!Minimums:
+?Minimums:
 - Blazemore: INT 64 at recruitment to guarantee acquisition by Lv. 22 (ML 22)
 - SnowStorm: INT 60 at recruitment to guarantee acquisition by Lv. 22 (ML 22)
 
@@ -1973,17 +1959,17 @@ Growth Val: | HP   16 | MP   13 | ATK  19 | DEF   8 | AGL  19 | INT  12 |
  80% Stats: | HP   64 | MP   36 | ATK  61 | DEF  40 | AGL  66 | INT  32 |
 
 -------------------------------------------------------------------------------
-|                                      |                   |                  |
-|                 Skill                |                 ML 48                |
-|                                      |        100%       |       80%        |
+|                                    |                   |                    |
+|                Skill               |                  ML 48                 |
+|                                    |        100%       |        80%         |
 -------------------------------------------------------------------------------
-|               MagicWall              |         *         |        *         |
-|               VacuSlash              |         *         |        *         |
-|               SquallHit              |         24        |        25        |
-|          TailWind > StormWind        |      26 > 40      |     28 > 42      |
-|       Heal > HealMore > HealAll      |    * > 24 > 36    |   * > 29 > 38    |
-|     FireAir > BlazeAir > Scorching   | 21 > 22 > 40 > 48 | 21 > 25 > 42 > ! |
-|               WhiteFire              |                   |                  |
+|              MagicWall             |         *         |         *          |
+|              VacuSlash             |         *         |         *          |
+|              SquallHit             |         24        |         25         |
+|         TailWind > StormWind       |      26 > 40      |      28 > 42       |
+|      Heal > HealMore > HealAll     |    * > 24 > 36    |    * > 29 > 38     |
+|    FireAir > BlazeAir > Scorching  | 21 > 22 > 40 > 48 | 21 > 25 > 42 > 48? |
+|              WhiteFire             |                   |                    |
 -------------------------------------------------------------------------------
 
 -------------------------------------------------------------------------------
@@ -2000,7 +1986,7 @@ Growth Val: | HP   16 | MP   13 | ATK  19 | DEF   8 | AGL  19 | INT  12 |
 |              WhiteFire              |                   |                   |
 -------------------------------------------------------------------------------
 
-!Minimums:
+?Minimums:
 - WhiteFire: HP 72 at recruitment to guarantee acquisition by Lv. 48 (ML 48-52)
 
 Resistances:
@@ -2077,9 +2063,7 @@ Resistances:
 
 ===============================================================================
 
-~4.1.4 POOL 59–78
-==========================================================================
-
+~4.2.4 POOL 59–78
 ~Copycat Lv. 26/40 | Pool: 59-78
 EXP Growth: 1 (fast)
 Growth Val: | HP   11 | MP   20 | ATK   1 | DEF   2 | AGL  21 | INT   5 |
@@ -2094,11 +2078,11 @@ Growth Val: | HP   11 | MP   20 | ATK   1 | DEF   2 | AGL  21 | INT   5 |
 |        Imitate       |    *    |    *    |    *    |    *    |
 |       MagicWall      |    *    |    *    |    *    |    *    |
 |        ThickFog      |    *    |    *    |    *    |    *    |
-|       Transform      |    -    |    !    |    42   |    !    |
+|       Transform      |    -    |    -    |    42   |   42?   |
 |  OddDance > RobDance | 27 > 30 | 30 > 35 | 27 > 30 | 30 > 35 |
 ----------------------------------------------------------------
 
-!Minimums:
+?Minimums:
 - Transform: INT 57 at recruitment to guarantee acquisition by Lv. 42 (ML 42)
 
 BARD BOOST:
@@ -2159,10 +2143,10 @@ Growth Val: | HP   12 | MP    8 | ATK  15 | DEF  20 | AGL   1 | INT  11 |
 |  StopSpell |   *   |  *   |   *   |  *   |   *   |  *   |
 |   Ironize  |   26  |  28  |   26  |  28  |   26  |  28  |
 |  StepGuard |   26  |  26  |   26  |  26  |   26  |  26  |
-|  MagicWall |   -   |  !   |   29  |  !   |   29  |  31  |
+|  MagicWall |   -   |  -   |   29  | 29?  |   29  |  31  |
 -----------------------------------------------------------
 
-!Minimums:
+?Minimums:
 - MagicWall: MP 62 and INT 58 at recruitment to guarantee acquisition by Lv. 29
   (ML 29-32)
 
@@ -2280,11 +2264,11 @@ Growth Val: | HP   18 | MP    5 | ATK  17 | DEF  23 | AGL   2 | INT  11 |
 |     Guardian    |         |         |         |         |         |         |
 |    MagicBack    | 31 > 39 |  37 > - | 31 > 39 | 37 > 44 | 31 > 39 | 37 > 44 |
 |      Bounce     |         |         |         |         |         |         |
-|    TatsuCall    |  * > -  |  * > !  |  * > -  |  * > !  |  * > 46 |  * > !  |
+|    TatsuCall    |  * > -  |  * > -  |  * > -  |  * > -  |  * > 46 | * > 46? |
 |    DiagoCall    |         |         |         |         |         |         |
 -------------------------------------------------------------------------------
 
-!Minimums:
+?Minimums:
 - DiagoCall: MP 60 at recruitment to guarantee acquisition by Lv. 46 (ML 46-47)
 
 Unavailable: SamsiCall, BazooCall
@@ -2324,7 +2308,7 @@ Growth Val: | HP   13 | MP   11 | ATK   9 | DEF  18 | AGL  17 | INT  15 |
 |     Firebal     | 26 > 27 > 30 | 26 > 27 > 34 | 26 > 27 > 30 | 26 > 27 > 34 |
 |     Firebane    |              |              |              |              |
 |     Firebolt    |              |              |              |              |
-|    DiagoCall    |  * > 37 > -  |  * > 38 > !  | * > 37 > 40  |  * > 38 > !  |
+|    DiagoCall    |  * > 37 > -  |  * > 38 > -  | * > 37 > 40  | * > 38 > 40? |
 |    SamsiCall    |              |              |              |              |
 |    BazooCall    |              |              |              |              |
 -------------------------------------------------------------------------------
@@ -2342,7 +2326,7 @@ Growth Val: | HP   13 | MP   11 | ATK   9 | DEF  18 | AGL  17 | INT  15 |
 |  DiagoCall > SamsiCall > BazooCall | * > 37 > 40  | * > 38 > 41  |
 --------------------------------------------------------------------
 
-!Minimums:
+?Minimums:
 - BazooCall: MP 66 at recruitment to guarantee acquisition by Lv. 40 (ML 40-42)
 
 Unavailable: HealUsAll
@@ -2380,7 +2364,7 @@ Growth Val: | HP   15 | MP   11 | ATK  14 | DEF  15 | AGL  12 | INT  19 |
 |    VacuSlash    |      27      |      27      |      27      |      27      |
 |     Firebane    |    * > 32    |    * > 35    |    * > 32    |    * > 35    |
 |     Firebolt    |              |              |              |              |
-|      HealUs     |    39 > -    |    40 > !    |   39 > 44    |    40 > !    |
+|      HealUs     |    39 > -    |    40 > -    |   39 > 44    |   40 > 44?   |
 |    HealUsAll    |              |              |              |              |
 |    Scorching    |    * > 40    |    * > 42    |    * > 40    |    * > 42    |
 |    WhiteFire    |              |              |              |              |
@@ -2402,7 +2386,7 @@ Growth Val: | HP   15 | MP   11 | ATK  14 | DEF  15 | AGL  12 | INT  19 |
 |  Infernos > Infermore > Infermost | 27 > 28 > 34 | 27 > 28 > 38 |
 -------------------------------------------------------------------
 
-!Minimums:
+?Minimums:
 - HealUsAll: MP 69 and INT 94 at recruitment to guarantee acquisition by Lv. 44
   (ML 44-47)
 
@@ -2648,9 +2632,7 @@ Resistances:
 
 ===============================================================================
 
-~4.1.5 POOL 79–98
-==========================================================================
-
+~4.2.5 POOL 79–98
 ~BigEye Lv. 33/40 | Pool: 79-98
 EXP Growth: 11 (average)
 Growth Val: | HP   14 | MP    8 | ATK  14 | DEF  11 | AGL   7 | INT   9 |
@@ -2664,42 +2646,42 @@ Growth Val: | HP   14 | MP    8 | ATK  14 | DEF  11 | AGL   7 | INT   9 |
 -------------------------------------------------------------------------------
 |                Farewell               |        *         |        *         |
 |                HighJump               |        *         |        *         |
-|           HealUs > HealUsAll          |      * > -       |      * > !       |
+|           HealUs > HealUsAll          |      * > -       |      * > -       |
 |       Heal > HealMore > HealAll       |   34 > 35 > 36   |   34 > 35 > 36   |
 |     IceBolt > SnowStorm > Blizzard    |   34 > 35 > 36   |   34 > 35 > 37   |
-|     FrigidAir > IceAir > IceStorm     | 34 > 35 > 36 > - | 34 > 35 > 37 > ! |
+|     FrigidAir > IceAir > IceStorm     | 34 > 35 > 36 > - | 34 > 35 > 37 > - |
 |                WhiteAir               |                  |                  |
 -------------------------------------------------------------------------------
 
 -------------------------------------------------------------------------------
-|                                      |                   |                  |
-|                 Skill                |                 ML 41                |
-|                                      |        100%       |       80%        |
+|                                    |                   |                    |
+|                Skill               |                  ML 41                 |
+|                                    |        100%       |        80%         |
 -------------------------------------------------------------------------------
-|                Farewell              |         *         |        *         |
-|                HighJump              |         *         |        *         |
-|           HealUs > HealUsAll         |       * > -       |      * > !       |
-|       Heal > HealMore > HealAll      |    34 > 35 > 36   |   34 > 35 > 36   |
-|     IceBolt > SnowStorm > Blizzard   |    34 > 35 > 36   |   34 > 35 > 37   |
-|     FrigidAir > IceAir > IceStorm    | 34 > 35 > 36 > 41 | 34 > 35 > 37 > ! |
-|                WhiteAir              |                   |                  |
--------------------------------------------------------------------------------
-
--------------------------------------------------------------------------------
-|                                      |                   |                  |
-|                 Skill                |                 ML 42                |
-|                                      |        100%       |       80%        |
--------------------------------------------------------------------------------
-|                Farewell              |         *         |        *         |
-|                HighJump              |         *         |        *         |
-|           HealUs > HealUsAll         |       * > 42      |      * > !       |
-|       Heal > HealMore > HealAll      |    34 > 35 > 36   |   34 > 35 > 36   |
-|     IceBolt > SnowStorm > Blizzard   |    34 > 35 > 36   |   34 > 35 > 37   |
-|     FrigidAir > IceAir > IceStorm    | 34 > 35 > 36 > 41 | 34 > 35 > 37 > ! |
-|                WhiteAir              |                   |                  |
+|               Farewell             |         *         |         *          |
+|               HighJump             |         *         |         *          |
+|          HealUs > HealUsAll        |       * > -       |       * > -        |
+|      Heal > HealMore > HealAll     |    34 > 35 > 36   |    34 > 35 > 36    |
+|    IceBolt > SnowStorm > Blizzard  |    34 > 35 > 36   |    34 > 35 > 37    |
+|    FrigidAir > IceAir > IceStorm   | 34 > 35 > 36 > 41 | 34 > 35 > 37 > 41? |
+|               WhiteAir             |                   |                    |
 -------------------------------------------------------------------------------
 
-!Minimums:
+-------------------------------------------------------------------------------
+|                                    |                   |                    |
+|                Skill               |                  ML 42                 |
+|                                    |        100%       |        80%         |
+-------------------------------------------------------------------------------
+|               Farewell             |         *         |         *          |
+|               HighJump             |         *         |         *          |
+|          HealUs > HealUsAll        |       * > 42      |      * > 42?       |
+|      Heal > HealMore > HealAll     |    34 > 35 > 36   |    34 > 35 > 36    |
+|    IceBolt > SnowStorm > Blizzard  |    34 > 35 > 36   |    34 > 35 > 37    |
+|    FrigidAir > IceAir > IceStorm   | 34 > 35 > 36 > 41 | 34 > 35 > 37 > 41? |
+|               WhiteAir             |                   |                    |
+-------------------------------------------------------------------------------
+
+?Minimums:
 - WhiteAir: HP 152 at recruitment to guarantee acquisition by Lv. 41 (ML 41-42)
 - HealUsAll: MP 128 at recruitment to guarantee acquisition by Lv. 42 (ML 42)
 
@@ -2817,11 +2799,11 @@ Growth Val: | HP   17 | MP   15 | ATK  13 | DEF  11 | AGL   7 | INT  18 |
 |       YellHelp      |   *    |   *    |   *    |   *    |   *    |   *    |
 |      Sacrifice      |   35   |   35   |   35   |   35   |   35   |   35   |
 |       Beserker      |   38   |   40   |   38   |   40   |   38   |   40   |
-|       Farewell      |   -    |   !    |   51   |   !    |   51   |   52   |
+|       Farewell      |   -    |   -    |   51   |  51?   |   51   |   52   |
 |  HealMore > HealAll | * > 38 | * > 39 | * > 38 | * > 39 | * > 38 | * > 39 |
 -----------------------------------------------------------------------------
 
-!Minimums:
+?Minimums:
 - Farewell: MP 54 at recruitment to guarantee acquisition by Lv. 51 (ML 51-52)
 
 BARD BOOST:
@@ -2856,11 +2838,11 @@ Growth Val: | HP   27 | MP    0 | ATK  27 | DEF   7 | AGL   0 | INT   0 |
 |   Guardian |   *   |  *   |
 |   Imitate  |   *   |  *   |
 |  Smashlime |   *   |  *   |
-|   ChargeUP |   34  |  !   |
+|   ChargeUP |   34  | 34?  |
 |  EvilSlash |   34  |  34  |
 -----------------------------
 
-!Minimums:
+?Minimums:
 - ChargeUP: DEF 84 at recruitment to guarantee acquisition by Lv. 34 (ML 34-37)
 
 Unavailable: ZombieCut
@@ -2914,17 +2896,17 @@ Growth Val: | HP   18 | MP   12 | ATK  17 | DEF  24 | AGL   4 | INT   7 |
  80% Stats: | HP  144 | MP   50 | ATK 126 | DEF 143 | AGL  87 | INT  80 |
 
 -------------------------------------------------------------------------------
-|                                      |                   |                  |
-|                 Skill                |               ML 38-40               |
-|                                      |        100%       |       80%        |
+|                                    |                   |                    |
+|                Skill               |                ML 38-40                |
+|                                    |        100%       |        80%         |
 -------------------------------------------------------------------------------
-|                 Curse                |         *         |        *         |
-|               EerieLite              |         *         |        *         |
-|               SamsiCall              |         *         |        *         |
-|           Blaze > Blazemore          |      34 > 35      |     34 > 35      |
-|            Cover > Guardian          |      34 > 35      |     34 > 35      |
-|     FireAir > BlazeAir > Scorching   | 34 > 35 > 36 > 38 | 34 > 35 > 36 > ! |
-|               WhiteFire              |                   |                  |
+|                Curse               |         *         |         *          |
+|              EerieLite             |         *         |         *          |
+|              SamsiCall             |         *         |         *          |
+|          Blaze > Blazemore         |      34 > 35      |      34 > 35       |
+|           Cover > Guardian         |      34 > 35      |      34 > 35       |
+|    FireAir > BlazeAir > Scorching  | 34 > 35 > 36 > 38 | 34 > 35 > 36 > 38? |
+|              WhiteFire             |                   |                    |
 -------------------------------------------------------------------------------
 
 -------------------------------------------------------------------------------
@@ -2941,7 +2923,7 @@ Growth Val: | HP   18 | MP   12 | ATK  17 | DEF  24 | AGL   4 | INT   7 |
 |              WhiteFire              |                   |                   |
 -------------------------------------------------------------------------------
 
-!Minimums:
+?Minimums:
 - WhiteFire: HP 171 at recruitment to guarantee acquisition by Lv. 38 (ML
   38-42)
 
@@ -2979,10 +2961,10 @@ Growth Val: | HP   15 | MP    7 | ATK  18 | DEF  14 | AGL  17 | INT  11 |
 |      SquallHit      |    35   |    35   |    35   |    35   |
 |      VacuSlash      |    35   |    35   |    35   |    35   |
 |  LegSweep > BigTrip | 35 > 36 | 35 > 36 | 35 > 36 | 35 > 36 |
-|  HealMore > HealAll |  * > -  |  * > !  |  * > 41 |  * > !  |
+|  HealMore > HealAll |  * > -  |  * > -  |  * > 41 | * > 41? |
 ---------------------------------------------------------------
 
-!Minimums:
+?Minimums:
 - HealAll: MP 64 at recruitment to guarantee acquisition by Lv. 41 (ML 41-42)
 
 Resistances:
@@ -3009,10 +2991,10 @@ Growth Val: | HP   15 | MP   11 | ATK   8 | DEF   6 | AGL  11 | INT  19 |
 |       MapMagic      |    34   |    34   |    34   |    34   |
 |      Transform      |    38   |    39   |    38   |    39   |
 |  MagicBack > Bounce | 36 > 38 | 37 > 39 | 36 > 38 | 37 > 39 |
-|   Boom > Explodet   |  * > -  |  * > !  |  * > 45 |  * > !  |
+|   Boom > Explodet   |  * > -  |  * > -  |  * > 45 | * > 45? |
 ---------------------------------------------------------------
 
-!Minimums:
+?Minimums:
 - Explodet: INT 118 at recruitment to guarantee acquisition by Lv. 45 (ML
   45-47)
 
@@ -3133,10 +3115,10 @@ Growth Val: | HP   18 | MP    7 | ATK  13 | DEF  12 | AGL  11 | INT   7 |
 |  FireSlash |   *   |  *   |   *   |  *   |   *   |  *   |
 |   QuadHits |   *   |  *   |   *   |  *   |   *   |  *   |
 |    Hustle  |   41  |  -   |   41  |  44  |   41  |  44  |
-|  K.O.Dance |   -   |  !   |   -   |  !   |   45  |  !   |
+|  K.O.Dance |   -   |  -   |   -   |  -   |   45  | 45?  |
 -----------------------------------------------------------
 
-!Minimums:
+?Minimums:
 - K.O.Dance: INT 78 at recruitment to guarantee acquisition by Lv. 45 (ML
   45-47)
 
@@ -3194,21 +3176,21 @@ Growth Val: | HP   18 | MP   11 | ATK  15 | DEF   9 | AGL  10 | INT   8 |
  80% Stats: | HP  158 | MP   88 | ATK 136 | DEF 136 | AGL  80 | INT  75 |
 
 -------------------------------------------------------------------------------
-|                  |              |             |              |              |
-|       Skill      |          ML 38-39          |           ML 40-42          |
-|                  |     100%     |     80%     |     100%     |     80%      |
+|                |              |               |              |              |
+|      Skill     |           ML 38-39           |           ML 40-42          |
+|                |     100%     |      80%      |     100%     |     80%      |
 -------------------------------------------------------------------------------
-|      HighJump    |      *       |      *      |      *       |      *       |
-|     Infermost    |      *       |      *      |      *       |      *       |
-|       Vacuum     |      *       |      *      |      *       |      *       |
-|      IceSlash    |      35      |      35     |      35      |      35      |
-|       WarCry     |      35      |      35     |      35      |      35      |
-|      IceBolt     | 35 > 36 > 38 | 35 > 36 > ! | 35 > 36 > 38 | 35 > 36 > 40 |
-|     SnowStorm    |              |             |              |              |
-|      Blizzard    |              |             |              |              |
+|     HighJump   |      *       |       *       |      *       |      *       |
+|    Infermost   |      *       |       *       |      *       |      *       |
+|      Vacuum    |      *       |       *       |      *       |      *       |
+|     IceSlash   |      35      |       35      |      35      |      35      |
+|      WarCry    |      35      |       35      |      35      |      35      |
+|     IceBolt    | 35 > 36 > 38 | 35 > 36 > 38? | 35 > 36 > 38 | 35 > 36 > 40 |
+|    SnowStorm   |              |               |              |              |
+|     Blizzard   |              |               |              |              |
 -------------------------------------------------------------------------------
 
-!Minimums:
+?Minimums:
 - Blizzard: INT 86 at recruitment to guarantee acquisition by Lv. 38 (ML 38-42)
 
 Resistances:
@@ -3219,9 +3201,7 @@ Resistances:
 
 ===============================================================================
 
-~4.1.6 POOL 99–118
-==========================================================================
-
+~4.2.6 POOL 99–118
 ~BattleRex Lv. 39/60 | Pool: 99-118
 EXP Growth: 22 (slow)
 Growth Val: | HP   23 | MP   16 | ATK  26 | DEF  20 | AGL  17 | INT  16 |
@@ -3410,7 +3390,7 @@ Growth Val: | HP   18 | MP   14 | ATK  15 | DEF  14 | AGL  20 | INT  15 |
 |        Blizzard       |     *      |     *      |      *      |      *      |
 |       DrakSlash       |     *      |     *      |      *      |      *      |
 |       EvilSlash       |     *      |     *      |      *      |      *      |
-|        Barrier        |     39     |     !      |      39     |      40     |
+|        Barrier        |     39     |    39?     |      39     |      40     |
 |         Vivify        |     39     |     39     |      39     |      39     |
 |    Heal > HealMore    | 39 > - > - | 39 > - > - | 39 > 40 > - | 39 > 40 > - |
 |        HealAll        |            |            |             |             |
@@ -3429,7 +3409,7 @@ Growth Val: | HP   18 | MP   14 | ATK  15 | DEF  14 | AGL  20 | INT  15 |
 |  Heal > HealMore > HealAll | 39 > 40 > 41 | 39 > 40 > 41 |
 ------------------------------------------------------------
 
-!Minimums:
+?Minimums:
 - Barrier: MP 76 at recruitment to guarantee acquisition by Lv. 39 (ML 39-42)
 
 Unavailable: Revive
@@ -3465,7 +3445,7 @@ Growth Val: | HP   18 | MP   12 | ATK  17 | DEF  24 | AGL   4 | INT   7 |
 |                 TwinSlash                 |       *        |       *        |
 |             Blaze > Blazemore             |     39 > -     |     39 > -     |
 |              Cover > Guardian             |     39 > -     |     39 > -     |
-|       FireAir > BlazeAir > Scorching      | 39 > - > - > - | 39 > - > - > ! |
+|       FireAir > BlazeAir > Scorching      | 39 > - > - > - | 39 > - > - > - |
 |                 WhiteFire                 |                |                |
 -------------------------------------------------------------------------------
 
@@ -3479,7 +3459,7 @@ Growth Val: | HP   18 | MP   12 | ATK  17 | DEF  24 | AGL   4 | INT   7 |
 |                TwinSlash                |        *        |        *        |
 |            Blaze > Blazemore            |     39 > 40     |     39 > 40     |
 |             Cover > Guardian            |     39 > 40     |     39 > 40     |
-|      FireAir > BlazeAir > Scorching     | 39 > 40 > - > - | 39 > 40 > - > ! |
+|      FireAir > BlazeAir > Scorching     | 39 > 40 > - > - | 39 > 40 > - > - |
 |                WhiteFire                |                 |                 |
 -------------------------------------------------------------------------------
 
@@ -3493,25 +3473,25 @@ Growth Val: | HP   18 | MP   12 | ATK  17 | DEF  24 | AGL   4 | INT   7 |
 |               TwinSlash               |        *         |        *         |
 |           Blaze > Blazemore           |     39 > 40      |     39 > 40      |
 |            Cover > Guardian           |     39 > 40      |     39 > 40      |
-|     FireAir > BlazeAir > Scorching    | 39 > 40 > 41 > - | 39 > 40 > 41 > ! |
+|     FireAir > BlazeAir > Scorching    | 39 > 40 > 41 > - | 39 > 40 > 41 > - |
 |               WhiteFire               |                  |                  |
 -------------------------------------------------------------------------------
 
 -------------------------------------------------------------------------------
-|                                      |                   |                  |
-|                 Skill                |                 ML 42                |
-|                                      |        100%       |       80%        |
+|                                    |                   |                    |
+|                Skill               |                  ML 42                 |
+|                                    |        100%       |        80%         |
 -------------------------------------------------------------------------------
-|               SquallHit              |         *         |        *         |
-|                Thordain              |         *         |        *         |
-|               TwinSlash              |         *         |        *         |
-|           Blaze > Blazemore          |      39 > 40      |     39 > 40      |
-|            Cover > Guardian          |      39 > 40      |     39 > 40      |
-|     FireAir > BlazeAir > Scorching   | 39 > 40 > 41 > 42 | 39 > 40 > 41 > ! |
-|               WhiteFire              |                   |                  |
+|              SquallHit             |         *         |         *          |
+|               Thordain             |         *         |         *          |
+|              TwinSlash             |         *         |         *          |
+|          Blaze > Blazemore         |      39 > 40      |      39 > 40       |
+|           Cover > Guardian         |      39 > 40      |      39 > 40       |
+|    FireAir > BlazeAir > Scorching  | 39 > 40 > 41 > 42 | 39 > 40 > 41 > 42? |
+|              WhiteFire             |                   |                    |
 -------------------------------------------------------------------------------
 
-!Minimums:
+?Minimums:
 - WhiteFire: HP 180 at recruitment to guarantee acquisition by Lv. 42 (ML 42)
 
 Unavailable: Blazemost
@@ -3786,9 +3766,7 @@ Resistances:
 
 ===============================================================================
 
-~4.1.7 POOL 119–138
-==========================================================================
-
+~4.2.7 POOL 119–138
 ~Andreal Lv. 45/50 | Pool: 119-138
 EXP Growth: 22 (slow)
 Growth Val: | HP   21 | MP   15 | ATK  19 | DEF  17 | AGL  19 | INT  12 |
@@ -3830,27 +3808,27 @@ Growth Val: | HP   21 | MP   11 | ATK  23 | DEF  21 | AGL  18 | INT  19 |
 |       LureDance       |     *      |     *      |      *      |      *      |
 |        Paralyze       |     *      |     *      |      *      |      *      |
 |        SleepAll       |     *      |     *      |      *      |      *      |
-|        MultiCut       |     34     |     !      |      34     |      !      |
-|      Bang > Boom      | 34 > - > - | 34 > - > ! | 34 > 35 > - | 34 > 35 > ! |
+|        MultiCut       |     34     |    34?     |      34     |     34?     |
+|      Bang > Boom      | 34 > - > - | 34 > - > - | 34 > 35 > - | 34 > 35 > - |
 |        Explodet       |            |            |             |             |
-|       Bolt > Zap      | 34 > - > - | 34 > - > ! | 34 > 35 > - | 34 > 35 > ! |
+|       Bolt > Zap      | 34 > - > - | 34 > - > - | 34 > 35 > - | 34 > 35 > - |
 |        Thordain       |            |            |             |             |
 -------------------------------------------------------------------------------
 
---------------------------------------------------------
-|                         |              |             |
-|          Skill          |          ML 36-37          |
-|                         |     100%     |     80%     |
---------------------------------------------------------
-|        LureDance        |      *       |      *      |
-|         Paralyze        |      *       |      *      |
-|         SleepAll        |      *       |      *      |
-|         MultiCut        |      34      |      36     |
-|  Bang > Boom > Explodet | 34 > 35 > 36 | 34 > 35 > ! |
-|  Bolt > Zap > Thordain  | 34 > 35 > 36 | 34 > 35 > ! |
---------------------------------------------------------
+----------------------------------------------------------
+|                         |              |               |
+|          Skill          |           ML 36-37           |
+|                         |     100%     |      80%      |
+----------------------------------------------------------
+|        LureDance        |      *       |       *       |
+|         Paralyze        |      *       |       *       |
+|         SleepAll        |      *       |       *       |
+|         MultiCut        |      34      |       36      |
+|  Bang > Boom > Explodet | 34 > 35 > 36 | 34 > 35 > 36? |
+|  Bolt > Zap > Thordain  | 34 > 35 > 36 | 34 > 35 > 36? |
+----------------------------------------------------------
 
-!Minimums:
+?Minimums:
 - MultiCut: MP 140 and INT 148 at recruitment to guarantee acquisition by Lv.
   34 (ML 34-37)
 - Explodet: INT 153 at recruitment to guarantee acquisition by Lv. 36 (ML
@@ -3880,12 +3858,12 @@ Growth Val: | HP   11 | MP   20 | ATK   1 | DEF   2 | AGL  21 | INT   5 |
 |      Kamikaze     |   *    |   *    |    *    |    *    |    *    |    *    |
 |     Transform     |   *    |   *    |    *    |    *    |    *    |    *    |
 |      WhiteAir     |   *    |   *    |    *    |    *    |    *    |    *    |
-|      Imitate      |   -    |   !    |    -    |    !    |    42   |    !    |
+|      Imitate      |   -    |   -    |    -    |    -    |    42   |   42?   |
 |      OddDance     | 39 > - | 39 > - | 39 > 40 | 39 > 40 | 39 > 40 | 39 > 40 |
 |      RobDance     |        |        |         |         |         |         |
 -------------------------------------------------------------------------------
 
-!Minimums:
+?Minimums:
 - Imitate: ATK 119 at recruitment to guarantee acquisition by Lv. 42 (ML 42)
 
 BARD BOOST:
@@ -3918,7 +3896,7 @@ Growth Val: | HP   21 | MP    2 | ATK  26 | DEF  19 | AGL  15 | INT  13 |
 |                FireSlash                |        *        |        *        |
 |                 HealAll                 |        *        |        *        |
 |              Beat > Defeat              |     47 > 48     |     47 > 48     |
-|            HealUs > HealUsAll           |     47 > 48     |      47 > !     |
+|            HealUs > HealUsAll           |     47 > 48     |     47 > 48?    |
 |    TatsuCall > DiagoCall > SamsiCall    | 47 > 48 > - > - | 47 > 48 > - > - |
 |                BazooCall                |                 |                 |
 -------------------------------------------------------------------------------
@@ -3932,7 +3910,7 @@ Growth Val: | HP   21 | MP    2 | ATK  26 | DEF  19 | AGL  15 | INT  13 |
 |               FireSlash               |        *         |        *         |
 |                HealAll                |        *         |        *         |
 |             Beat > Defeat             |     47 > 48      |     47 > 48      |
-|           HealUs > HealUsAll          |     47 > 48      |      47 > !      |
+|           HealUs > HealUsAll          |     47 > 48      |     47 > 48?     |
 |   TatsuCall > DiagoCall > SamsiCall   | 47 > 48 > 49 > - | 47 > 48 > 49 > - |
 |               BazooCall               |                  |                  |
 -------------------------------------------------------------------------------
@@ -3946,12 +3924,12 @@ Growth Val: | HP   21 | MP    2 | ATK  26 | DEF  19 | AGL  15 | INT  13 |
 |              FireSlash              |         *         |         *         |
 |               HealAll               |         *         |         *         |
 |            Beat > Defeat            |      47 > 48      |      47 > 48      |
-|          HealUs > HealUsAll         |      47 > 48      |       47 > !      |
+|          HealUs > HealUsAll         |      47 > 48      |      47 > 48?     |
 |  TatsuCall > DiagoCall > SamsiCall  | 47 > 48 > 49 > 50 | 47 > 48 > 49 > 50 |
 |              BazooCall              |                   |                   |
 -------------------------------------------------------------------------------
 
-!Minimums:
+?Minimums:
 - HealUsAll: MP 196 at recruitment to guarantee acquisition by Lv. 48 (ML
   48-52)
 
@@ -4342,9 +4320,7 @@ Resistances:
 
 ===============================================================================
 
-~4.1.8 POOL 139+
-==========================================================================
-
+~4.2.8 POOL 139+
 ~Balzak Lv. 33/35 | Pool: 139+
 EXP Growth: 13 (average)
 Growth Val: | HP   21 | MP   11 | ATK  23 | DEF  21 | AGL  18 | INT  19 |
@@ -4358,7 +4334,7 @@ Growth Val: | HP   21 | MP   11 | ATK  23 | DEF  21 | AGL  18 | INT  19 |
 -------------------------------------------------------------------------------
 |        ThickFog       |     *      |     *      |      *      |      *      |
 |        MultiCut       |     34     |     34     |      34     |      34     |
-|   HealUs > HealUsAll  |   * > -    |   * > !    |    * > -    |    * > !    |
+|   HealUs > HealUsAll  |   * > -    |   * > -    |    * > -    |    * > -    |
 |      Bang > Boom      | 34 > - > - | 34 > - > - | 34 > 35 > - | 34 > 35 > - |
 |        Explodet       |            |            |             |             |
 |       Bolt > Zap      | 34 > - > * | 34 > - > * | 34 > 35 > * | 34 > 35 > * |
@@ -4372,12 +4348,12 @@ Growth Val: | HP   21 | MP   11 | ATK  23 | DEF  21 | AGL  18 | INT  19 |
 ---------------------------------------------------------
 |         ThickFog        |      *       |      *       |
 |         MultiCut        |      34      |      34      |
-|    HealUs > HealUsAll   |    * > 36    |    * > !     |
+|    HealUs > HealUsAll   |    * > 36    |   * > 36?    |
 |  Bang > Boom > Explodet | 34 > 35 > 36 | 34 > 35 > 36 |
 |  Bolt > Zap > Thordain  | 34 > 35 > *  | 34 > 35 > *  |
 ---------------------------------------------------------
 
-!Minimums:
+?Minimums:
 - HealUsAll: MP 185 at recruitment to guarantee acquisition by Lv. 36 (ML
   36-37)
 
@@ -4404,10 +4380,10 @@ Growth Val: | HP   15 | MP   11 | ATK  17 | DEF  20 | AGL   0 | INT  13 |
 |   Imitate  |   *   |  *   |   *   |  *   |
 |  RainSlash |   *   |  *   |   *   |  *   |
 |  Sacrifice |   49  |  49  |   49  |  49  |
-|   Meditate |   -   |  !   |   50  |  !   |
+|   Meditate |   -   |  -   |   50  | 50?  |
 --------------------------------------------
 
-!Minimums:
+?Minimums:
 - Meditate: INT 148 at recruitment to guarantee acquisition by Lv. 50 (ML
   50-52)
 
@@ -4876,7 +4852,7 @@ Resistances:
 ===============================================================================
 
 
-                        ~5. ACKNOWLEDGEMENTS AND SOURCES                        
+~5. ACKNOWLEDGEMENTS AND SOURCES                        
 ==========================================================================
 
 SPECIAL ACKNOWLEDGEMENT
@@ -4941,219 +4917,219 @@ HP – INT  : Minimum stat threshold(s) required
 +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
       | Skill         | Lv |  HP |  MP | ATK | DEF | AGL | INT |
       +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
-      | ~Ahhh          | 10 |   – |   – |  60 |   – |  60 |   – |
-      | ~Antidote      |  5 |   – |  21 |   – |   – |   – |  20 |
+      | Ahhh          | 10 |   – |   – |  60 |   – |  60 |   – |
+      | Antidote      |  5 |   – |  21 |   – |   – |   – |  20 |
       +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
-      | ~Bang          |  4 |   – |  13 |   – |   – |   – |  26 |
-      | → ~Boom        | 14 |   – |  50 |   – |   – |   – |  68 |
-      | → ~Explodet    | 29 |   – | 120 |   – |   – |   – | 158 |
+      | Bang          |  4 |   – |  13 |   – |   – |   – |  26 |
+      | → Boom        | 14 |   – |  50 |   – |   – |   – |  68 |
+      | → Explodet    | 29 |   – | 120 |   – |   – |   – | 158 |
       +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
-      | ~Barrier       | 18 |   – |  76 |   – |   – |   – |  70 |
-      | ~BeastCut      | 12 |  62 |   – |  68 |   – |  72 |   – |
+      | Barrier       | 18 |   – |  76 |   – |   – |   – |  70 |
+      | BeastCut      | 12 |  62 |   – |  68 |   – |  72 |   – |
       +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
-      | ~Beat          | 16 |   – |  58 |   – |   – |   – |  76 |
-      | → ~Defeat      | 24 |   – |  80 |   – |   – |   – |  98 |
+      | Beat          | 16 |   – |  58 |   – |   – |   – |  76 |
+      | → Defeat      | 24 |   – |  80 |   – |   – |   – |  98 |
       +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
-      | ~BeDragon      | 28 |   – | 124 |   – |   – |   – | 160 |
-      | ~Berserker     | 14 |  98 |   – |  84 |  84 |   – |   – |
+      | BeDragon      | 28 |   – | 124 |   – |   – |   – | 160 |
+      | Berserker     | 14 |  98 |   – |  84 |  84 |   – |   – |
       +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
-      | ~BiAttack      | 19 |  88 |   – |  98 |   – | 112 |   – |
-      | → ~QuadHits    | 24 | 124 |   – | 112 |   – | 136 |   – |
+      | BiAttack      | 19 |  88 |   – |  98 |   – | 112 |   – |
+      | → QuadHits    | 24 | 124 |   – | 112 |   – | 136 |   – |
       +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
-      | ~BigBang       | 36 | 196 | 196 |   – |   – |   – | 208 |
-      | ~BirdBlow      | 12 |  62 |   – |  68 |   – |  72 |   – |
-      | ~BladeD        | 14 |  98 |   – |  84 |  84 |  84 |   – |
+      | BigBang       | 36 | 196 | 196 |   – |   – |   – | 208 |
+      | BirdBlow      | 12 |  62 |   – |  68 |   – |  72 |   – |
+      | BladeD        | 14 |  98 |   – |  84 |  84 |  84 |   – |
       +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
-      | ~Blaze         |  1 |   – |   7 |   – |   – |   – |  20 |
-      | → ~Blazemore   | 13 |   – |  46 |   – |   – |   – |  64 |
-      | → ~Blazemost   | 28 |   – | 112 |   – |   – |   – | 146 |
+      | Blaze         |  1 |   – |   7 |   – |   – |   – |  20 |
+      | → Blazemore   | 13 |   – |  46 |   – |   – |   – |  64 |
+      | → Blazemost   | 28 |   – | 112 |   – |   – |   – | 146 |
       +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
-      | ~Bolt          |  6 |   – |  20 |   – |   – |   – |  35 |
-      | → ~Zap         | 15 |   – |  54 |   – |   – |   – |  72 |
-      | → ~Thordain    | 30 |   – | 128 |   – |   – |   – | 174 |
+      | Bolt          |  6 |   – |  20 |   – |   – |   – |  35 |
+      | → Zap         | 15 |   – |  54 |   – |   – |   – |  72 |
+      | → Thordain    | 30 |   – | 128 |   – |   – |   – | 174 |
       +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
-      | ~BoltSlash     | 11 |  77 |  34 |  66 |   – |   – |  42 |
-      | ~Bounce        | 20 |   – |  84 |   – |   – |   – |  78 |
-      | ~Branching     | 12 |  62 |   – |  68 |   – |  72 |   – |
-      +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
-      | Skill         | Lv |  HP |  MP | ATK | DEF | AGL | INT |
-      +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
-      | ~CallHelp      | 17 |  84 |  42 |   – |   – |  68 |  54 |
-      | → ~YellHelp    | 23 | 128 |  64 |   – |   – |  82 |  74 |
-      +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
-      | ~Chance        | 40 |   – | 224 |   – |   – |   – | 236 |
-      | ~ChargeUP      | 14 |  98 |   – |   – |  84 |   – |   – |
-      | ~CleanCut      | 12 |  62 |   – |  68 |   – |  72 |   – |
-      +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
-      | ~Cover         |  5 |  35 |   – |   – |  30 |  30 |   – |
-      | → ~Guardian    | 12 |  84 |   – |   – |  72 |  72 |   – |
-      +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
-      | ~Curse         | 15 |   – |  65 |   – |   – |  82 |  82 |
-      | ~CurseOff      |  7 |   – |  27 |   – |   – |   – |  24 |
-      | ~DanceShut     | 16 | 100 |   – |   – |   – | 120 |   – |
-      | ~DeChaos       |  6 |   – |  24 |   – |   – |   – |  22 |
-      | ~DeMagic       | 20 |   – | 100 |   – |   – |   – | 140 |
-      | ~DevilCut      | 12 |  64 |   – |  58 |   – |  62 |  48 |
-      | ~Dodge         | 18 | 126 |   – | 108 | 108 | 108 |   – |
-      | ~DrakSlash     | 12 |  68 |   – |  72 |   – |  62 |   – |
-      | ~EerieLite     | 14 |   – |  65 |   – |   – |  84 |  84 |
-      | ~EvilSlash     | 15 | 106 |   – |  90 |   – |   – |   – |
-      | ~Farewell      | 32 |   – | 188 |   – |   – |   – | 176 |
-      +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
-      | ~FireAir       |  3 |  21 |   – |   – |   – |   – |   – |
-      | → ~BlazeAir    | 10 |  70 |   – |   – |   – |   – |   – |
-      | → ~Scorching   | 20 | 140 |   – |   – |   – |   – |   – |
-      | → ~WhiteFire   | 30 | 210 |   – |   – |   – |   – |   – |
-      +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
-      | ~Firebal       |  3 |   – |  11 |   – |   – |   – |  23 |
-      | → ~Firebane    | 10 |   – |  34 |   – |   – |   – |  52 |
-      | → ~Firebolt    | 26 |   – |  96 |   – |   – |   – | 122 |
-      +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
-      | ~FireSlash     | 11 |  77 |  34 |  66 |   – |   – |  42 |
-      | ~Focus         | 18 | 126 |   – |   – | 108 | 108 | 108 |
+      | BoltSlash     | 11 |  77 |  34 |  66 |   – |   – |  42 |
+      | Bounce        | 20 |   – |  84 |   – |   – |   – |  78 |
+      | Branching     | 12 |  62 |   – |  68 |   – |  72 |   – |
       +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
       | Skill         | Lv |  HP |  MP | ATK | DEF | AGL | INT |
       +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
-      | ~FrigidAir     |  3 |  21 |   – |   – |   – |   – |   – |
-      | → ~IceAir      | 10 |  70 |   – |   – |   – |   – |   – |
-      | → ~IceStorm    | 20 | 140 |   – |   – |   – |   – |   – |
-      | → ~WhiteAir    | 30 | 210 |   – |   – |   – |   – |   – |
+      | CallHelp      | 17 |  84 |  42 |   – |   – |  68 |  54 |
+      | → YellHelp    | 23 | 128 |  64 |   – |   – |  82 |  74 |
       +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
-      | ~GigaSlash     | 33 | 231 | 164 | 198 |   – | 198 | 198 |
+      | Chance        | 40 |   – | 224 |   – |   – |   – | 236 |
+      | ChargeUP      | 14 |  98 |   – |   – |  84 |   – |   – |
+      | CleanCut      | 12 |  62 |   – |  68 |   – |  72 |   – |
       +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
-      | ~Heal          |  1 |   – |   7 |   – |   – |   – |   6 |
-      | → ~HealMore    | 10 |   – |  52 |   – |   – |   – |  48 |
-      | → ~HealAll     | 16 |   – |  82 |   – |   – |   – |  80 |
+      | Cover         |  5 |  35 |   – |   – |  30 |  30 |   – |
+      | → Guardian    | 12 |  84 |   – |   – |  72 |  72 |   – |
       +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
-      | ~HealUs        | 20 |   – | 140 |   – |   – |   – | 120 |
-      | → ~HealUsAll   | 28 |   – | 196 |   – |   – |   – | 160 |
+      | Curse         | 15 |   – |  65 |   – |   – |  82 |  82 |
+      | CurseOff      |  7 |   – |  27 |   – |   – |   – |  24 |
+      | DanceShut     | 16 | 100 |   – |   – |   – | 120 |   – |
+      | DeChaos       |  6 |   – |  24 |   – |   – |   – |  22 |
+      | DeMagic       | 20 |   – | 100 |   – |   – |   – | 140 |
+      | DevilCut      | 12 |  64 |   – |  58 |   – |  62 |  48 |
+      | Dodge         | 18 | 126 |   – | 108 | 108 | 108 |   – |
+      | DrakSlash     | 12 |  68 |   – |  72 |   – |  62 |   – |
+      | EerieLite     | 14 |   – |  65 |   – |   – |  84 |  84 |
+      | EvilSlash     | 15 | 106 |   – |  90 |   – |   – |   – |
+      | Farewell      | 32 |   – | 188 |   – |   – |   – | 176 |
       +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
-      | ~Hellblast     | 34 | 184 | 184 |   – |   – |   – | 196 |
-      | ~HighJump      | 20 | 140 |   – | 120 |   – | 120 |   – |
-      | ~Hustle        | 18 | 114 |   – |   – |   – | 130 |  96 |
+      | FireAir       |  3 |  21 |   – |   – |   – |   – |   – |
+      | → BlazeAir    | 10 |  70 |   – |   – |   – |   – |   – |
+      | → Scorching   | 20 | 140 |   – |   – |   – |   – |   – |
+      | → WhiteFire   | 30 | 210 |   – |   – |   – |   – |   – |
       +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
-      | ~IceBolt       |  5 |   – |  16 |   – |   – |   – |  30 |
-      | → ~SnowStorm   | 12 |   – |  42 |   – |   – |   – |  60 |
-      | → ~Blizzard    | 25 |   – |  88 |   – |   – |   – | 110 |
+      | Firebal       |  3 |   – |  11 |   – |   – |   – |  23 |
+      | → Firebane    | 10 |   – |  34 |   – |   – |   – |  52 |
+      | → Firebolt    | 26 |   – |  96 |   – |   – |   – | 122 |
       +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
-      | ~IceSlash      | 11 |  77 |  34 |  66 |   – |  60 |  42 |
-      | ~Imitate       | 21 | 147 | 147 | 126 | 126 | 126 | 126 |
+      | FireSlash     | 11 |  77 |  34 |  66 |   – |   – |  42 |
+      | Focus         | 18 | 126 |   – |   – | 108 | 108 | 108 |
       +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
-      | ~Infernos      |  2 |   – |  10 |   – |   – |   – |  21 |
-      | → ~Infermore   | 11 |   – |  38 |   – |   – |   – |  56 |
-      | → ~Infermost   | 27 |   – | 104 |   – |   – |   – | 134 |
+      | Skill         | Lv |  HP |  MP | ATK | DEF | AGL | INT |
       +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
-      | ~Ironize       | 15 |   – |  62 |   – |   – |   – |  58 |
+      | FrigidAir     |  3 |  21 |   – |   – |   – |   – |   – |
+      | → IceAir      | 10 |  70 |   – |   – |   – |   – |   – |
+      | → IceStorm    | 20 | 140 |   – |   – |   – |   – |   – |
+      | → WhiteAir    | 30 | 210 |   – |   – |   – |   – |   – |
+      +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
+      | GigaSlash     | 33 | 231 | 164 | 198 |   – | 198 | 198 |
+      +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
+      | Heal          |  1 |   – |   7 |   – |   – |   – |   6 |
+      | → HealMore    | 10 |   – |  52 |   – |   – |   – |  48 |
+      | → HealAll     | 16 |   – |  82 |   – |   – |   – |  80 |
+      +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
+      | HealUs        | 20 |   – | 140 |   – |   – |   – | 120 |
+      | → HealUsAll   | 28 |   – | 196 |   – |   – |   – | 160 |
+      +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
+      | Hellblast     | 34 | 184 | 184 |   – |   – |   – | 196 |
+      | HighJump      | 20 | 140 |   – | 120 |   – | 120 |   – |
+      | Hustle        | 18 | 114 |   – |   – |   – | 130 |  96 |
+      +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
+      | IceBolt       |  5 |   – |  16 |   – |   – |   – |  30 |
+      | → SnowStorm   | 12 |   – |  42 |   – |   – |   – |  60 |
+      | → Blizzard    | 25 |   – |  88 |   – |   – |   – | 110 |
+      +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
+      | IceSlash      | 11 |  77 |  34 |  66 |   – |  60 |  42 |
+      | Imitate       | 21 | 147 | 147 | 126 | 126 | 126 | 126 |
+      +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
+      | Infernos      |  2 |   – |  10 |   – |   – |   – |  21 |
+      | → Infermore   | 11 |   – |  38 |   – |   – |   – |  56 |
+      | → Infermost   | 27 |   – | 104 |   – |   – |   – | 134 |
+      +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
+      | Ironize       | 15 |   – |  62 |   – |   – |   – |  58 |
       | K.O.Dance     | 20 | 140 |  72 |   – |   – | 120 | 120 |
-      | ~Kamikaze      | 18 | 126 |   – | 108 | 108 |   – |   – |
+      | Kamikaze      | 18 | 126 |   – | 108 | 108 |   – |   – |
       +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
       | Skill         | Lv |  HP |  MP | ATK | DEF | AGL | INT |
       +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
-      | ~LegSweep      |  6 |  32 |   – |  31 |   – |  48 |   – |
-      | → ~BigTrip     | 12 |  66 |   – |  63 |   – |  48 |   – |
+      | LegSweep      |  6 |  32 |   – |  31 |   – |  48 |   – |
+      | → BigTrip     | 12 |  66 |   – |  63 |   – |  48 |   – |
       +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
-      | ~LifeDance     | 30 | 210 |   – |   – |   – | 180 | 180 |
-      | ~LifeSong      | 27 | 198 |  94 |   – |   – | 145 | 162 |
-      | ~Lightning     | 10 |  65 |   – |  90 |   – |  52 |   – |
-      | ~LureDance     | 14 |  84 |   – |   – |   – |  98 |   – |
+      | LifeDance     | 30 | 210 |   – |   – |   – | 180 | 180 |
+      | LifeSong      | 27 | 198 |  94 |   – |   – | 145 | 162 |
+      | Lightning     | 10 |  65 |   – |  90 |   – |  52 |   – |
+      | LureDance     | 14 |  84 |   – |   – |   – |  98 |   – |
       +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
-      | ~LushLicks     |  7 |  55 |   – |   – |   – |  67 |   – |
-      | → ~SickLick    | 13 |  81 |   – |   – |   – |  94 |   – |
+      | LushLicks     |  7 |  55 |   – |   – |   – |  67 |   – |
+      | → SickLick    | 13 |  81 |   – |   – |   – |  94 |   – |
       +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
-      | ~MagicBack     | 16 |   – |  68 |   – |   – |   – |  62 |
-      | ~MagicWall     | 19 |   – |  80 |   – |   – |   – |  74 |
-      | ~MapMagic      | 10 |   – |  40 |   – |   – |   – |  34 |
-      | ~Massacre      | 12 |  84 |   – |  72 |   – |  72 |   – |
-      | ~Meditate      | 26 | 182 |   – |   – | 156 |   – | 156 |
-      | ~MegaMagic     | 38 |   – | 210 |   – |   – |   – | 224 |
-      | ~MetalCut      | 12 |  68 |   – |  72 |   – |  62 |   – |
-      | ~MouthShut     | 17 | 120 |   – | 100 |   – | 140 |   – |
-      | ~MultiCut      | 28 | 154 | 140 | 168 |   – | 168 | 148 |
-      | ~NapAttack     |  7 |  49 |   – |  42 |   – |   – |  42 |
-      | ~NumbOff       |  8 |   – |  30 |   – |   – |   – |  26 |
+      | MagicBack     | 16 |   – |  68 |   – |   – |   – |  62 |
+      | MagicWall     | 19 |   – |  80 |   – |   – |   – |  74 |
+      | MapMagic      | 10 |   – |  40 |   – |   – |   – |  34 |
+      | Massacre      | 12 |  84 |   – |  72 |   – |  72 |   – |
+      | Meditate      | 26 | 182 |   – |   – | 156 |   – | 156 |
+      | MegaMagic     | 38 |   – | 210 |   – |   – |   – | 224 |
+      | MetalCut      | 12 |  68 |   – |  72 |   – |  62 |   – |
+      | MouthShut     | 17 | 120 |   – | 100 |   – | 140 |   – |
+      | MultiCut      | 28 | 154 | 140 | 168 |   – | 168 | 148 |
+      | NapAttack     |  7 |  49 |   – |  42 |   – |   – |  42 |
+      | NumbOff       |  8 |   – |  30 |   – |   – |   – |  26 |
       +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
-      | ~OddDance      | 10 |  54 |  27 |   – |   – |  63 |  49 |
-      | → ~RobDance    | 12 |  68 |  39 |   – |   – |  85 |  56 |
+      | OddDance      | 10 |  54 |  27 |   – |   – |  63 |  49 |
+      | → RobDance    | 12 |  68 |  39 |   – |   – |  85 |  56 |
       +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
-      | ~PalsyAir      | 16 | 112 |   – |   – |   – |   – |  96 |
-      | ~PanicAll      | 12 |   – |  56 |   – |   – |   – |  49 |
-      | ~PaniDance     | 13 |  74 |   – |   – |   – |  78 |  78 |
-      | ~Paralyze      |  9 |  63 |   – |  54 |   – |   – |  54 |
+      | PalsyAir      | 16 | 112 |   – |   – |   – |   – |  96 |
+      | PanicAll      | 12 |   – |  56 |   – |   – |   – |  49 |
+      | PaniDance     | 13 |  74 |   – |   – |   – |  78 |  78 |
+      | Paralyze      |  9 |  63 |   – |  54 |   – |   – |  54 |
       +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
-      | ~PoisonGas     |  9 |  63 |   – |   – |   – |   – |  54 |
-      | → ~PoisonAir   | 14 |  98 |   – |   – |   – |   – |  84 |
+      | PoisonGas     |  9 |  63 |   – |   – |   – |   – |  54 |
+      | → PoisonAir   | 14 |  98 |   – |   – |   – |   – |  84 |
       +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
-      | ~PoisonHit     |  5 |  35 |   – |  30 |   – |   – |  30 |
-      | ~PsycheUp      | 12 |  72 |   – |  82 |  68 |   – |   – |
-      | ~Radiant       | 12 |   – |  42 |   – |   – |  72 |  72 |
-      | ~RainSlash     | 15 |  92 |   – |  90 |   – |  96 |   – |
-      | ~Ramming       | 12 |  70 |   – |   – |   – |  70 |   – |
-      +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
-      | Skill         | Lv |  HP |  MP | ATK | DEF | AGL | INT |
-      +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
-      | ~RobMagic      |  7 |   – |  32 |   – |   – |   – |  28 |
-      | → ~TakeMagic   | 13 |   – |  58 |   – |   – |   – |  52 |
-      +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
-      | ~RockThrow     | 16 | 124 |   – | 102 |   – |   – |   – |
-      | ~Sacrifice     |  1 |   – |   7 |   – |   – |   – |   6 |
-      | ~SandStorm     | 10 |  70 |   – |   – |   – |  70 |   – |
-      +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
-      | ~Sap           |  4 |   – |  18 |   – |   – |   – |  15 |
-      | → ~Defence     |  8 |   – |  36 |   – |   – |   – |  32 |
-      +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
-      | ~Sheldodge     |  5 |   – |  21 |   – |   – |   – |  20 |
-      | ~SideStep      |  9 |  63 |   – |   – |   – |  54 |   – |
-      +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
-      | ~Sleep         |  4 |   – |  24 |   – |   – |   – |  16 |
-      | → ~SleepAll    | 11 |   – |  52 |   – |   – |   – |  46 |
-      +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
-      | ~SleepAir      | 10 |  70 |   – |   – |   – |   – |  60 |
-      | ~Slow          |  3 |   – |  16 |   – |   – |   – |  14 |
-      | → ~SlowAll     |  7 |   – |  32 |   – |   – |   – |  28 |
-      +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
-      | ~Smashlime     | 12 |  62 |   – |  68 |   – |  72 |   – |
-      +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
-      | ~Speed         |  1 |   – |  10 |   – |   – |   – |   – |
-      | → ~SpeedUp     |  5 |   – |  24 |   – |   – |   – |  20 |
-      +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
-      | ~SquallHit     | 12 |  72 |   – |  68 |   – |  82 |   – |
-      | ~StepGuard     | 10 |   – |  40 |   – |   – |   – |  34 |
-      | ~StopSpell     |  9 |   – |  44 |   – |   – |   – |  38 |
-      | ~StrongD       | 14 |  98 |   – |   – |  84 |   – |   – |
-      | ~SuckAir       | 17 | 119 |   – |   – | 102 |   – |   – |
-      | ~SuckAll       | 13 |  91 |   – |   – |  78 |   – |   – |
-      | ~Surge         | 23 |   – | 130 |   – |   – |   – | 170 |
-      | ~Surround      | 10 |   – |  47 |   – |   – |   – |  41 |
-      +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
-      | ~TailWind      | 11 |  75 |   – |   – |  84 |  70 |   – |
-      | → ~StormWind   | 19 | 140 |   – |   – | 126 | 140 |   – |
+      | PoisonHit     |  5 |  35 |   – |  30 |   – |   – |  30 |
+      | PsycheUp      | 12 |  72 |   – |  82 |  68 |   – |   – |
+      | Radiant       | 12 |   – |  42 |   – |   – |  72 |  72 |
+      | RainSlash     | 15 |  92 |   – |  90 |   – |  96 |   – |
+      | Ramming       | 12 |  70 |   – |   – |   – |  70 |   – |
       +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
       | Skill         | Lv |  HP |  MP | ATK | DEF | AGL | INT |
       +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
-      | ~TatsuCall     | 20 |   – |  70 |   – |   – |   – |  90 |
-      | → ~DiagoCall   | 25 |   – | 100 |   – |   – |   – | 120 |
-      | → ~SamsiCall   | 30 |   – | 130 |   – |   – |   – | 150 |
-      | → ~BazooCall   | 35 |   – | 160 |   – |   – |   – | 180 |
+      | RobMagic      |  7 |   – |  32 |   – |   – |   – |  28 |
+      | → TakeMagic   | 13 |   – |  58 |   – |   – |   – |  52 |
       +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
-      | ~ThickFog      | 22 | 120 |   – |  60 |   – |   – | 160 |
-      | ~Transform     | 21 |   – |  92 |   – |   – |   – |  88 |
-      | ~TwinHits      | 17 |   – |  72 |   – |   – |   – |  66 |
-      | ~TwinSlash     |  8 |  80 |   – |  80 |   – |   – |   – |
-      | ~UltraDown     | 21 |   – | 110 |   – |   – |   – | 150 |
+      | RockThrow     | 16 | 124 |   – | 102 |   – |   – |   – |
+      | Sacrifice     |  1 |   – |   7 |   – |   – |   – |   6 |
+      | SandStorm     | 10 |  70 |   – |   – |   – |  70 |   – |
       +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
-      | ~Upper         |  2 |   – |  14 |   – |   – |   – |  12 |
-      | → ~Increase    |  6 |   – |  27 |   – |   – |   – |  12 |
+      | Sap           |  4 |   – |  18 |   – |   – |   – |  15 |
+      | → Defence     |  8 |   – |  36 |   – |   – |   – |  32 |
       +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
-      | ~VacuSlash     | 11 |  77 |  34 |  66 |   – |   – |  42 |
-      | ~Vacuum        | 19 | 112 |   – | 114 |   – | 132 |   – |
+      | Sheldodge     |  5 |   – |  21 |   – |   – |   – |  20 |
+      | SideStep      |  9 |  63 |   – |   – |   – |  54 |   – |
       +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
-      | ~Vivify        | 14 |   – |  63 |   – |   – |   – |  54 |
-      | → ~Revive      | 27 |   – | 174 |   – |   – |   – | 152 |
+      | Sleep         |  4 |   – |  24 |   – |   – |   – |  16 |
+      | → SleepAll    | 11 |   – |  52 |   – |   – |   – |  46 |
       +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
-      | ~WarCry        | 14 | 120 |   – |   – |   – |   – |   – |
-      | ~Whistle       |  4 |   – |  28 |   – |   – |   – |  24 |
-      | ~WindBeast     | 13 |  74 |   – |  60 |   – |  84 |   – |
-      | ~ZombieCut     | 12 |  64 |   – |  58 |   – |  62 |  48 |
+      | SleepAir      | 10 |  70 |   – |   – |   – |   – |  60 |
+      | Slow          |  3 |   – |  16 |   – |   – |   – |  14 |
+      | → SlowAll     |  7 |   – |  32 |   – |   – |   – |  28 |
+      +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
+      | Smashlime     | 12 |  62 |   – |  68 |   – |  72 |   – |
+      +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
+      | Speed         |  1 |   – |  10 |   – |   – |   – |   – |
+      | → SpeedUp     |  5 |   – |  24 |   – |   – |   – |  20 |
+      +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
+      | SquallHit     | 12 |  72 |   – |  68 |   – |  82 |   – |
+      | StepGuard     | 10 |   – |  40 |   – |   – |   – |  34 |
+      | StopSpell     |  9 |   – |  44 |   – |   – |   – |  38 |
+      | StrongD       | 14 |  98 |   – |   – |  84 |   – |   – |
+      | SuckAir       | 17 | 119 |   – |   – | 102 |   – |   – |
+      | SuckAll       | 13 |  91 |   – |   – |  78 |   – |   – |
+      | Surge         | 23 |   – | 130 |   – |   – |   – | 170 |
+      | Surround      | 10 |   – |  47 |   – |   – |   – |  41 |
+      +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
+      | TailWind      | 11 |  75 |   – |   – |  84 |  70 |   – |
+      | → StormWind   | 19 | 140 |   – |   – | 126 | 140 |   – |
+      +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
+      | Skill         | Lv |  HP |  MP | ATK | DEF | AGL | INT |
+      +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
+      | TatsuCall     | 20 |   – |  70 |   – |   – |   – |  90 |
+      | → DiagoCall   | 25 |   – | 100 |   – |   – |   – | 120 |
+      | → SamsiCall   | 30 |   – | 130 |   – |   – |   – | 150 |
+      | → BazooCall   | 35 |   – | 160 |   – |   – |   – | 180 |
+      +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
+      | ThickFog      | 22 | 120 |   – |  60 |   – |   – | 160 |
+      | Transform     | 21 |   – |  92 |   – |   – |   – |  88 |
+      | TwinHits      | 17 |   – |  72 |   – |   – |   – |  66 |
+      | TwinSlash     |  8 |  80 |   – |  80 |   – |   – |   – |
+      | UltraDown     | 21 |   – | 110 |   – |   – |   – | 150 |
+      +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
+      | Upper         |  2 |   – |  14 |   – |   – |   – |  12 |
+      | → Increase    |  6 |   – |  27 |   – |   – |   – |  12 |
+      +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
+      | VacuSlash     | 11 |  77 |  34 |  66 |   – |   – |  42 |
+      | Vacuum        | 19 | 112 |   – | 114 |   – | 132 |   – |
+      +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
+      | Vivify        | 14 |   – |  63 |   – |   – |   – |  54 |
+      | → Revive      | 27 |   – | 174 |   – |   – |   – | 152 |
+      +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
+      | WarCry        | 14 | 120 |   – |   – |   – |   – |   – |
+      | Whistle       |  4 |   – |  28 |   – |   – |   – |  24 |
+      | WindBeast     | 13 |  74 |   – |  60 |   – |  84 |   – |
+      | ZombieCut     | 12 |  64 |   – |  58 |   – |  62 |  48 |
       +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
 
 
@@ -5171,79 +5147,79 @@ Combo     : Available skill combination
         +––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
         | Skill      | Lv |  HP |  MP | ATK | DEF | AGL | INT |
         +––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
-        | ~BigBang    | 36 | 196 | 196 |   – |   – |   – | 208 |
+        | BigBang    | 36 | 196 | 196 |   – |   – |   – | 208 |
         |  Combo: Explodet + WhiteFire + WhiteAir             |
         +––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
-        | ~BoltSlash  | 11 |  77 |  34 |  66 |   – |   – |  42 |
+        | BoltSlash  | 11 |  77 |  34 |  66 |   – |   – |  42 |
         |  Combo: ChargeUP + Lightning                        |
         +––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
-        | ~DeMagic    | 20 |   – | 100 |   – |   – |   – | 140 |
+        | DeMagic    | 20 |   – | 100 |   – |   – |   – | 140 |
         |  Combo: Surge + UltraDown                           |
         +––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
-        | ~EerieLite  | 14 |   – |  65 |   – |   – |  84 |  84 |
+        | EerieLite  | 14 |   – |  65 |   – |   – |  84 |  84 |
         |  Combo: Curse + Radiant                             |
         +––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
-        | ~Farewell   | 32 |   – | 188 |   – |   – |   – | 176 |
+        | Farewell   | 32 |   – | 188 |   – |   – |   – | 176 |
         |  Combo: Sacrifice + Revive                          |
         +––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
-        | ~FireSlash  | 11 |  77 |  34 |  66 |   – |   – |  42 |
+        | FireSlash  | 11 |  77 |  34 |  66 |   – |   – |  42 |
         |  Combo: Blazemore + ChargeUP                        |
         +––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
-        | ~Focus      | 18 | 126 |   – |   – | 108 | 108 | 108 |
+        | Focus      | 18 | 126 |   – |   – | 108 | 108 | 108 |
         |  Combo: ChargeUP + SuckAir + Meditate               |
         +––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
-        | ~GigaSlash  | 33 | 231 | 164 | 198 |   – | 198 | 198 |
+        | GigaSlash  | 33 | 231 | 164 | 198 |   – | 198 | 198 |
         |  Combo: FireSlash + BoltSlash + VacuSlash +         |
-        |         ~IceSlash                                    |
+        |         IceSlash                                    |
         +––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
-        | ~Hellblast  | 34 | 184 | 184 |   – |   – |   – | 196 |
+        | Hellblast  | 34 | 184 | 184 |   – |   – |   – | 196 |
         |  Combo: Thordain + Lightning                        |
         +––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
-        | ~Hustle     | 18 | 114 |   – |   – |   – | 130 |  96 |
+        | Hustle     | 18 | 114 |   – |   – |   – | 130 |  96 |
         |  Combo: HealAll + SideStep                          |
         +––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
-        | ~IceSlash   | 11 |  77 |  34 |  66 |   – |  60 |  42 |
+        | IceSlash   | 11 |  77 |  34 |  66 |   – |  60 |  42 |
         |  Combo: ChargeUP + SnowStorm                        |
         +––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
-        | ~Imitate    | 21 | 147 | 147 | 126 | 126 | 126 | 126 |
+        | Imitate    | 21 | 147 | 147 | 126 | 126 | 126 | 126 |
         |  Combo: Transform + Focus                           |
         +––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
-        | ~Kamikaze   | 18 | 126 |   – | 108 | 108 |   – |   – |
+        | Kamikaze   | 18 | 126 |   – | 108 | 108 |   – |   – |
         |  Combo: ChargeUP + Ramming                          |
         +––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
         | Skill      | Lv |  HP |  MP | ATK | DEF | AGL | INT |
         +––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
-        | ~LifeDance  | 30 | 210 |   – |   – |   – | 180 | 180 |
+        | LifeDance  | 30 | 210 |   – |   – |   – | 180 | 180 |
         |  Combo: Hustle + Sacrifice                          |
         +––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
-        | ~LifeSong   | 27 | 198 |  94 |   – |   – | 145 | 162 |
+        | LifeSong   | 27 | 198 |  94 |   – |   – | 145 | 162 |
         |  Combo: Revive + WarCry                             |
         +––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
-        | ~Meditate   | 26 | 182 |   – |   – | 156 |   – | 156 |
+        | Meditate   | 26 | 182 |   – |   – | 156 |   – | 156 |
         |  Combo: Guardian + StrongD                          |
         +––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
-        | ~MegaMagic  | 38 |   – | 210 |   – |   – |   – | 224 |
+        | MegaMagic  | 38 |   – | 210 |   – |   – |   – | 224 |
         |  Combo: Blazemost + Blizzard + Explodet +           |
         |         Firebolt + Infermost                        |
         +––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
-        | ~MultiCut   | 28 | 154 | 140 | 168 |   – | 168 | 148 |
+        | MultiCut   | 28 | 154 | 140 | 168 |   – | 168 | 148 |
         |  Combo: ZombieCut + Vacuum                          |
         +––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
-        | ~PalsyAir   | 16 | 112 |   – |   – |   – |   – |  96 |
+        | PalsyAir   | 16 | 112 |   – |   – |   – |   – |  96 |
         |  Combo: SleepAir + PoisonAir                        |
         +––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
-        | ~Paralyze   |  9 |  63 |   – |  54 |   – |   – |  54 |
+        | Paralyze   |  9 |  63 |   – |  54 |   – |   – |  54 |
         |  Combo: PoisonHit + NapAttack                       |
         +––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
-        | ~RainSlash  | 15 |  92 |   – |  90 |   – |  96 |   – |
+        | RainSlash  | 15 |  92 |   – |  90 |   – |  96 |   – |
         |  Combo: BiAttack + SquallHit                        |
         +––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
-        | ~Surge      | 23 |   – | 130 |   – |   – |   – | 170 |
+        | Surge      | 23 |   – | 130 |   – |   – |   – | 170 |
         |  Combo: Antidote + NumbOff + DeChaos + CurseOff     |
         +––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
-        | ~UltraDown  | 21 |   – | 110 |   – |   – |   – | 150 |
+        | UltraDown  | 21 |   – | 110 |   – |   – |   – | 150 |
         |  Combo: Surround + Defence + SlowAll                |
         +––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
-        | ~VacuSlash  | 11 |  77 |  34 |  66 |   – |   – |  42 |
+        | VacuSlash  | 11 |  77 |  34 |  66 |   – |   – |  42 |
         |  Combo: ChargeUP + WindBeast                        |
         +––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
