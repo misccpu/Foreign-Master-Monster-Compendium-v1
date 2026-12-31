@@ -121,6 +121,31 @@ class SkillThresholdSimulationTests(unittest.TestCase):
         self.assertEqual(thresholds[0].max_levels, [10, 12])
 
 
+    def test_chart_displays_calculated_threshold_level_with_question_mark(self):
+        chart_data = {
+            "TestSkill": {
+                "pre_branch": {100: None, 80: None},
+                "scenarios": {
+                    10: {100: 2, 80: None},
+                    12: {100: 2, 80: None},
+                    14: {100: 4, 80: None},
+                },
+            }
+        }
+
+        rows = mbg.get_skill_chain_chart_data(
+            chart_data,
+            [["TestSkill"]],
+            set(),
+            {"TestSkill": {10: 2, 12: 2}},
+        )
+
+        self.assertEqual(rows[0]["scenarios"][10][80], ["2?"])
+        self.assertEqual(rows[0]["scenarios"][12][80], ["2?"])
+        self.assertEqual(rows[0]["scenarios"][14][80], [None])
+
+
+
 
 
 if __name__ == "__main__":
