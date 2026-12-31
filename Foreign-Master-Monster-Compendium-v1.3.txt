@@ -242,23 +242,57 @@ You can recruit Gremlin in Gate of Villager and BoneSlave in Gate of Peace. If y
 
 ~3.5.3 BARD BOOSTS
 
-While hunting the Bard for general stat padding is always helpful, targeted Bard visits can also let a monster meet stat thresholds for skills or upgrades that would otherwise stay out of reach before its level cap. Each Bard reward permanently adds 20 points to the lowest weighted stat of each monster in your current party: HP, MP, ATK, and DEF count at face value, while AGL counts twice and INT four times. This weighting reflects their lower stat caps (511 for AGL and 255 for INT, compared with 999 for the other four stats). In the event of a tie, the game follows this fixed order of priority: HP → MP → ATK → DEF → AGL → INT.
+Each time the Bard gives his medicine to your party, he permanently increases one stat of each monster by 20 points. The boosted stat is the monster's lowest weighted stat, using the following weights:
 
-The stat selected for a boost is determined after the battle. Consequently, it's possible that a level-up during the fight can change which stat is lowest by the time the reward is given. You can also use acquired stat seeds to influence which stat receives the increase.
+- HP, MP, ATK, and DEF are counted at face value.
+- AGL is counted twice.
+- INT is counted four times.
 
-It is technically possible to cap all stats through Bard visits alone, although doing so would require an impractical number of visits, to say the least. When you see a monster in the Section 4 data with a "Bard Boosts:" line, it shows an estimate of the number of Bard visits needed under a structured schedule to unlock the listed target skill(s).
+These weights reflect the different stat caps: HP, MP, ATK, and DEF cap at 999, AGL at 511, and INT at 255. If multiple stats are tied for the lowest weighted value, the Bard prioritizes them in this order: HP, MP, ATK, DEF, AGL, then INT.
 
-Some entries also include minimum recruitment-stat benchmarks for individual stats, such as "(min. 118 INT)." This is the minimum value that stat must have at recruitment to achieve the lower of the two listed Bard visit counts, assuming the four other variable starting stats are at their 100% values. These benchmarks are especially helpful for Dragon, Ogre, SuperTen, Goategon, and BigEye, where there are particularly wide gaps between the 80% and 100% visit counts. They illustrate how favorable a recruit's starting stats need to be to achieve the more favorable visit count without a heavy Bard grind. Each benchmark was initially identified independently, then retested alongside the others to establish the recorded sets of starting stats.
+The stat selected for a boost is determined after the battle. Consequently, a level-up during the battle can change which stat is lowest when the Bard's boost is applied. Stat seeds can also influence which stat is selected.
 
-Visit counts are grouped by assumed stats at recruitment, written as "80% / 100%", representing two endpoint scenarios where every starting stat is at its 80% roll or its 100% roll (except for AGL, which is always 100%). Because each variable stat rolls between 80% and 100% upon recruitment, a real monster can fall anywhere in between. Its starting stats determine which stat the Bard boosts at each visit, so the exact sequence of boosts cannot be reliably predicted without knowing the monster's exact starting stats. Consequently, actual visit counts may differ from the estimates, but the two scenarios provide useful reference points for understanding the range of results.
+Targeted Bard boosts can help a monster meet the stat requirements for skills and upgrades that it would otherwise be unable to acquire through natural growth. The BARD BOOST blocks in Section 4 identify the boosts needed for these skills and upgrades.
 
-Key assumptions behind these numbers:
- - Natural stat growth from earlier level-ups is applied first. The monster is leveled to the highest level that still leaves enough level-ups to learn and upgrade all of its skills. Bard visits are scheduled immediately before the level-up at which the target skill's requirements are checked; natural stat gains from that level-up are applied before the check. This prioritizes natural growth—which can raise all six stats at once—over Bard visits, each of which raises only one stat, minimizing the number of visits needed to make up any remaining deficits.
- - Bard visits fix stat deficits only; they do not add extra level-ups or directly teach skills, so skill upgrades blocked by a lack of remaining level-ups cannot be solved this way.
- - Visits are counted strictly for the target skill(s) listed, without spending extra visits on skills or upgrades that are already guaranteed. Of course, the resulting higher stats may also allow other skills or upgrades to be acquired earlier.
- - Visit counts represent the minimum under this structured schedule, not necessarily the absolute minimum across every possible Bard schedule. The goal was to simulate using the Bard at times the player would choose to do so to close the stat gap and ensure certain skills.
+Reading the Bard Boost tables
 
-Note: To keep the monster entries practical, "Bard Boosts:" lines are only included when a monster needs eight or fewer visits in at least one endpoint scenario. Monsters that require more than eight visits in both scenarios are left out. Many other monsters may be able to overcome stat-based Unavailable entries with enough Bard visits; however, I doubt anyone would want to make 50 or even 100 consecutive Bard hunts!
+Each row describes a preparation scenario for a particular maximum level (ML). The columns are:
+
+- ML: The monster's maximum level for that row. A range means the same result applies to every ML in that range.
+- VISITS: The total number of Bard visits required for that row. This is the total, not an additional number to add to another row.
+- PREP: The level at which the listed Bard visits are intended to be completed. Afterward, the monster can be leveled normally to acquire its remaining skills.
+- SIGN: The direction of the recruitment-stat requirement. >= indicates a minimum; <= indicates a maximum.
+- HP–INT: The recruitment-stat benchmark for the corresponding stat. Dashes indicate that no benchmark is specified.
+
+The recruitment-stat minimums and maximums define the range within which the listed visit count is guaranteed. If a monster's recruitment stats fall outside the provided range, the listed number of visits is not guaranteed and additional visits may be necessary.
+
+Some rows have blank SIGN and stat fields. In these cases, the same number of visits works across the recruitment-stat range. This occurs because the boost sequence crosses a theoretical threshold at which the 100% and 80% starting-stat scenarios would otherwise produce different results.
+
+Recruitment-stat scenarios
+
+The calculations account for the variation in a monster's starting stats when recruited. The two endpoint scenarios assume either 100% or 80% of the monster's maximum possible starting value for each variable stat. AGL is always at 100%.
+
+Actual recruitment stats can fall anywhere between these endpoints. The recruitment-stat ranges in the tables indicate when the listed visit count is guaranteed; they should be checked against the individual monster's starting stats rather than treated as a general guarantee for every recruited monster.
+
+Calculation assumptions
+
+The Bard Boost calculations use the following assumptions:
+
+- Natural stat growth is prioritized over Bard visits. Level-up stat gains that occur before the preparation level are applied first.
+- The monster is prepared at the listed PREP level, and all required Bard visits are completed before it levels further.
+- Natural stat gains from a level-up are applied before checking whether the monster meets a skill or upgrade requirement at that level.
+- Bard visits only address stat deficits. They do not provide level-ups or teach skills, and cannot compensate for a monster having too few remaining level-ups to complete a skill progression.
+- Visit counts represent the minimum number of visits required under the stated preparation strategy and recruitment-stat assumptions.
+
+The calculations focus on completing the boosts at the preparation level. In some cases, interspersing boosts with additional level-ups could produce a similar or slightly lower visit count, but accounting for those sequences would add considerable complexity for little practical benefit.
+
+Hunting strategy
+
+When a monster is close to its maximum level, it can be helpful to take only that monster into the gate while hunting the Bard. This lowers the combined party level and therefore the Foreign Master pool, reducing the experience gained from battles.
+
+However, this does not guarantee that the monster can complete all its required Bard visits without leveling up, particularly when the visit target is high. Only the player can know how much experience their monster currently has and how much it needs to reach the next level. Check the monster's experience requirements and plan accordingly before beginning a long series of Bard visits. The calculations assume that all visits can be completed at the specified PREP level without an intervening level-up; whether that is feasible depends on the individual monster's experience situation.
+
+Once the visits are complete, level the monster normally to acquire its remaining skills. For practical instructions on finding the Bard, see Section 3.5.2.
 
 
 ==========================================================================
