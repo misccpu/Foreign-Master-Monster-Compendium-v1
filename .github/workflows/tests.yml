@@ -1,9 +1,6 @@
 name: Python tests
 
 on:
-  push:
-    branches:
-      - main
   pull_request:
     branches:
       - main
@@ -96,4 +93,3 @@ jobs:
           path: out.txt
           if-no-files-found: error
           retention-days: 30
-
