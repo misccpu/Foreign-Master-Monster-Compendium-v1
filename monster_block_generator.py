@@ -635,10 +635,12 @@ def get_skill_chains(
 
 
 def get_skill_chain_chart_data(
-        chart_data, chains, known_skills, threshold_skills=None):
+        chart_data, chains, known_skills, threshold_levels=None):
     # Combines skill acquisitions into one record per upgrade chain.
-    if threshold_skills is None:
-        threshold_skills = set()
+    # threshold_levels maps each skill to its calculated acquisition level
+    # for each maximum-level scenario where recruitment minimums apply.
+    if threshold_levels is None:
+        threshold_levels = {}
 
     chain_data = []
 
@@ -704,12 +706,16 @@ def get_skill_chain_chart_data(
                     ):
                         acquisition = skill_data["pre_branch"][percentage]
 
+                    threshold_level = threshold_levels.get(
+                        skill, {}
+                    ).get(max_level)
+
                     if (
                             percentage == 80
-                            and skill in threshold_skills
+                            and threshold_level is not None
                             and acquisition is None
                     ):
-                        acquisition = "!"
+                        acquisition = "{}?".format(threshold_level)
 
                     acquisitions.append(acquisition)
 
@@ -2173,7 +2179,13 @@ def generate_monster_block(monster_data, game_data, bard_entries=None, sections=
                 chart_data,
                 chains,
                 monster_data.innate_skills,
-                {threshold.skill for threshold in analysis.thresholds}
+                {
+                    threshold.skill: {
+                        max_level: threshold.acquisition_level
+                        for max_level in threshold.max_levels
+                    }
+                    for threshold in analysis.thresholds
+                }
             )
             rows = sort_skill_chart_rows([
                 format_skill_chain_row(row) for row in chain_data
@@ -2194,7 +2206,7 @@ def generate_monster_block(monster_data, game_data, bard_entries=None, sections=
                     )
                 )
             )
-            body_sections.append("!Minimums:\n" + minimums)
+            body_sections.append("?Minimums:\n" + minimums)
 
         if "unavailable" in selected:
             unavailable_skills = get_unavailable_skills(
