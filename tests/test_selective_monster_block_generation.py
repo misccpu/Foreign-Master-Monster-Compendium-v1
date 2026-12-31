@@ -32,7 +32,23 @@ class TestSelectiveMonsterBlockGeneration(unittest.TestCase):
         self.assertEqual(default, explicit)
         self.assertIn("LizardFly", default)
         self.assertIn("Resistances:", default)
-        self.assertIn("!Minimums:", default)
+        self.assertIn("?Minimums:", default)
+        self.assertNotIn("!Minimums:", default)
+
+    def test_lizardfly_chart_shows_calculated_minimum_levels(self):
+        block = self.generate(sections={"skills", "minimums"})
+
+        self.assertIn("?Minimums:", block)
+        self.assertIn("32?", block)
+        self.assertNotIn(" -> !", block)
+        self.assertIn(
+            "IceStorm: HP 34 at recruitment to guarantee acquisition by Lv. 32",
+            block,
+        )
+        self.assertIn(
+            "Scorching: HP 34 at recruitment to guarantee acquisition by Lv. 32",
+            block,
+        )
 
     def test_resistance_only_includes_header_and_resistances(self):
         with patch.object(mbg, "analyze_monster") as analyze:
