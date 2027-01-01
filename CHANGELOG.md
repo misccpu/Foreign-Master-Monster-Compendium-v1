@@ -1,5 +1,12 @@
 ## Unreleased
 
+### Guide v1.3 editorial refinement
+
+- Verified the multiple-pool roster counts against the 128-record DWM1 Foreign Master dataset: 19 monsters appear in multiple pools (15 twice, 3 three times, and 1 four times).
+- Added Monster Farm Trumpeter guidance so players can identify each recruited monster's actual maximum-level scenario.
+- Added tilde search markers to the Section 4 pool index and to skill names and combo ingredients in Appendices A and B.
+- Corrected DWM1 monster and skill spellings against the in-game Library transcriptions, including Copycat, Berserker, and Numboff.
+
 ### Milestone: Bard-assisted skill acquisition and full-dataset validation
 
 - Corrected Bard-assisted skill checks to use natural stats plus accumulated Bard bonuses without changing natural stats.
