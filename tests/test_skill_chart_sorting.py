@@ -43,6 +43,36 @@ class TestSkillChartSorting(unittest.TestCase):
             ["Heal", "Fire", "Wind"],
         )
 
+    def test_chart_border_matches_rendered_row_width(self):
+        rows = [
+            self.make_row(
+                "Fire > FireAir > FireVox", "10 > 14",
+                {20: {100: "18 > 22", 80: "19 > 23"}},
+            )
+        ]
+        groups = [{"start": 20, "end": 20, "representative": 20}]
+        chart = mbg.build_skill_chart(rows, groups, include_pre_branch=False)
+        lines = chart.splitlines()
+        border = lines[0]
+        rendered_rows = [line for line in lines if line.startswith("|")]
+
+        self.assertTrue(rendered_rows)
+        self.assertTrue(all(len(line) == len(border) for line in rendered_rows))
+
+    def test_long_skill_chain_is_preserved_when_wrapped(self):
+        label = "Firebal > Firebane > Firebolt"
+        rows = [
+            self.make_row(
+                label, "-",
+                {20: {100: "10 > 14 > 18", 80: "11 > 15 > 19"}},
+            )
+        ]
+        groups = [{"start": 20, "end": 20, "representative": 20}]
+        chart = mbg.build_skill_chart(rows, groups, include_pre_branch=False)
+
+        for skill in ("Firebal", "Firebane", "Firebolt"):
+            self.assertIn(skill, chart)
+
     def test_sorts_alphabetically_after_length_and_level(self):
         rows = [
             self.make_row("Wind", "10"),
