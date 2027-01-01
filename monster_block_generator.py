@@ -1071,8 +1071,9 @@ def build_skill_chart_border(widths):
         + 3 * (len(data_widths) + 1)
     )
 
-    # Match the enclosed header/body rows, which add "|  " and " |".
-    return "-" * (total_width + 4)
+    # total_width already includes the table separators; the outer wrapper
+    # contributes five characters ("|  " on the left and " |" on the right).
+    return "-" * (total_width + 2)
 
 
 def build_skill_chart(rows, scenario_groups, include_pre_branch=True):
