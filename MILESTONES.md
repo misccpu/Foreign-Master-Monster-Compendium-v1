@@ -52,16 +52,13 @@ A record of major completed phases and the current direction of the Foreign Mast
 ### Public repository and release foundation
 - Published the repository under the current licensing structure while preserving its development history.
 - Established PolyForm Noncommercial 1.0.0 for project software and CC BY-NC 4.0 for original documentation and research materials, with third-party content excluded from those grants.
-- Reviewed repository organization, data layout, source attribution, and the current workflow lineup.
-- Reduced GitHub Actions to the Python tests workflow and the manually dispatched actual-ML Bard analysis workflow.
+- Reviewed repository organization, data layout, source attribution, and release foundations.
 
 ## Current milestone: Guide v1.3 completion and final verification
 
-The core research, data, generator, and Bard-analysis foundations are in place. The remaining work is concentrated on the player-facing v1.3 content: reviewing a fresh full generator output, deciding how Bard information should appear in the monster blocks, finalizing Section 4, and reconciling the guide against v1.2.
+The core research, curated datasets, Monster Block Generator, and Bard-analysis foundations are in place. The MBG is substantially complete and is now in refinement; its generated Section 4 content provides the new technical baseline for the guide.
 
-The **Python tests** workflow is the full-report validation path. It runs on pull requests targeting `main` or by manual dispatch, runs the unit tests and focused Bard checks, generates the complete DWM1 report, and uploads it as the `dwm1-generated-compendium` artifact. It does not run automatically on ordinary pushes to `main`.
-
-The **Actual-ML Bard analysis** workflow is separately manually dispatched. It regenerates the five-scenario Bard analysis and related data, and can update the Bard-only preview on `main`. It is not a full-compendium generation workflow.
+The next major milestone is turning the current v1.3 rough draft into a finished, player-facing guide. The draft began as a copy of v1.2 with Section 4 replaced by the substantially different output from the current Monster Block Generator. The remaining work is therefore broader than proofreading: review the entire guide, identify prose and explanations that no longer match the new monster blocks, revise those sections to help players interpret and use the information, reconcile the guide's organization and references, and complete final consistency and editorial review.
 
 See [TODO.md](TODO.md) for the active task list.
 
