@@ -30,7 +30,7 @@ These items are the remaining player-facing work. Generated output is a review b
 - [ ] **Section 3.5.3:** Define the Bard Boost table columns (`ML`, `VISITS`, `PREP`, `SIGN`, and the stat columns); verify `PREP` and `SIGN` semantics against `bard_analysis.py` before writing.
 - [ ] **Section 4.1:** Explain the plus notation used in overlevel maximum-level entries.
 - [ ] Review prose, formatting, section numbering, cross-references, and table of contents.
-- [ ] Update the v1.3 version history and changelog.
+- [x] Update the v1.3 version history and changelog.
 - [ ] Perform a final consistency and proofreading pass on the complete guide.
 
 ## 3. Deferred research and mechanics
