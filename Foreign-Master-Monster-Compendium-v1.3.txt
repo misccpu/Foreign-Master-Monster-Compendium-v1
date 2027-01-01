@@ -73,6 +73,7 @@
 Version 1.3 - December 31, 2026
  - Rebuilt the Section 4 monster reference using the latest Monster Block Generator output.
  - Added a guide to reading monster blocks, including the calculated ? markers and ?Minimums entries.
+ - Revised Section 3.1.3 to explain the current skill-table notation, calculated recruitment-stat minimums, and unavailable skills.
  - Preserved the pool overview and surrounding guide content from v1.2.
 
 Version 1.2 - December 11, 2026
