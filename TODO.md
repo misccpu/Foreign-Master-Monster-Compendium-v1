@@ -26,8 +26,8 @@ These items are the remaining player-facing work. Generated output is a review b
 - [x] **Pool-frequency statement:** Verified against the current 128-record dataset: 19 monsters appear in multiple pools—15 appear twice, 3 appear three times, and 1 appears four times. The existing v1.3 figures are correct.
 - [x] **Monster-name capitalization:** Standardized the v1.3 pool index to `Copycat`, matching the DWM1 Library transcription and canonical monster data.
 - [x] **DWM1 skill spellings:** Corrected `Beserker` to `Berserker` in the DWM1 skill and monster data copies, and corrected `NumbOff` to `Numboff` in the guide, using the DWM1 Library skill-name transcription.
-- [ ] **Section 3.1.3:** Clarify that a `?Minimums` entry can require more than one recruitment stat simultaneously.
-- [ ] **Section 3.5.3:** Define the Bard Boost table columns (`ML`, `VISITS`, `PREP`, `SIGN`, and the stat columns); verify `PREP` and `SIGN` semantics against `bard_analysis.py` before writing.
+- [ ] **Sections 3.1.3 and 4.1:** Clarify that a `?Minimums` entry can require multiple recruitment stats simultaneously, and that all listed thresholds must be met.
+- [ ] **Section 3.5.3:** Replace the outdated 80%/100% visit-count description with an explanation of the current actual-ML Bard table. Define `ML`, `VISITS`, `PREP`, `SIGN`, and the stat columns; verify and explain how multiple rows act as alternative preparation/stat conditions.
 - [ ] **Section 4.1:** Explain the plus notation used in overlevel maximum-level entries.
 - [ ] Review prose, formatting, section numbering, cross-references, and table of contents.
 - [x] Update the v1.3 version history and changelog.
