@@ -76,6 +76,8 @@ Version 1.3 - December 31, 2026
  - Revised Section 3.1.3 to explain the current skill-table notation, calculated recruitment-stat minimums, and unavailable skills.
  - Preserved the pool overview and surrounding guide content from v1.2.
 
+ - Added guidance for identifying each monster's actual maximum-level scenario using the Monster Farm Trumpeter.
+ - Added Ctrl+F markers to the Section 4 pool index and both skill appendices, and corrected DWM1 spellings against the in-game Library transcriptions.
 Version 1.2 - December 11, 2026
  - Discovered through in-game testing a previously undocumented mechanic: Foreign Master monsters always have 100% of their maximum AGL upon recruitment. Recalculated the Section 4 monster data to account for this finding, including stat values and skill acquisition requirements.
  - Revised the Bard Boost section with additional explanations, refined calculations, and clearer benchmark information.
@@ -304,41 +306,43 @@ Skill tables: Each table shows the monster's skills for one maximum-level scenar
  - A dash (-) means that the skill or upgrade cannot be acquired within that maximum-level scenario.
  - A question mark (?) after an acquisition level marks a calculated recruitment-stat minimum. The level remains the calculated acquisition level; the marker indicates that the low-end 80% scenario needs to meet the corresponding stat threshold listed below.
 
+Actual maximum level: The maximum level shown in the monster heading is its base value. A monster's actual maximum level can vary by up to two levels. Once the monster is in your party, visit the Trumpeter at the Monster Farm, beside Pulio. The Trumpeter reports each party monster's actual maximum level, including its random ±2 adjustment. Use that value to choose the matching ML chart in the monster's entry.
+
 ?Minimums section: This appears when a skill can be guaranteed by meeting a calculated recruitment-stat threshold. Each entry identifies the skill, the stat and minimum value required at recruitment, and the level by which the skill is guaranteed for the listed maximum level or range. Match these entries to the question-marked levels in the 80% column. The threshold is a recruitment stat, not a stat that must be reached later through leveling.
 
 Unavailable: These are skills that cannot be acquired through natural stat growth and ordinary level-ups for the monster's listed maximum level. Some may still be obtainable with targeted Bard Boosts; others may be blocked by the number of level-ups remaining. See Section 3.1.3 for the full explanation.
 
 BARD BOOST: This section identifies skills and upgrades that require targeted Bard Boosts. The table below it gives the preparation and visit requirements for the listed maximum-level scenarios. See Section 3.5.3 for how to read and use these tables.
 
-Resistances: The resistance pattern is shown beneath the skill and Bard information. The A–Z key labels the resistance types; the three rows show the monster's resistance values for those types. Shortened resistance names are explained above and in Section 3.1.2.
+Resistances: The resistance pattern is shown beneath the skill and Bard information. The A–Z key labels the resistance types; the three rows show the monster's resistance values for those types. Shortened resistance names are explained in the notes immediately above.
 
 ~4.2 FOREIGN MASTER POOLS
 
 The pool is determined by the combined level of your three active monsters. I've included a rough party level average to help determine which pool will be used whenever you're looking at your current party. You can access a new one every six levels or so. Some monsters appear in more than one pool, but their attributes are different. In total, 19 monsters appear in multiple pools: 15 appear in two pools, three appear in three, and one appears in four. Use Ctrl+F on Windows or Command+F on Mac to find its name quickly.
 
 POOL 1–18 | Avg: 1–6
-AgDevil, CactiBall, DarkEye, DuckKite, Gasgon, Goategon, HammerMan, LizardFly, MistyWing, Reaper, SlimeNite, Snapper, SpotKing, StagBug, TailEater, TreeBoy
+~AgDevil, ~CactiBall, ~DarkEye, ~DuckKite, ~Gasgon, ~Goategon, ~HammerMan, ~LizardFly, ~MistyWing, ~Reaper, ~SlimeNite, ~Snapper, ~SpotKing, ~StagBug, ~TailEater, ~TreeBoy
 
 POOL 19–38 | Avg: 7–12
-AmberWeed, ArcDemon, ArmyCrab, Droll, FireWeed, GiantMoth, Grizzly, IceMan, LizardMan, MadHornet, Orc, Phoenix, Shadow, SlimeBorg, WindMerge, Wyvern
+~AmberWeed, ~ArcDemon, ~ArmyCrab, ~Droll, ~FireWeed, ~GiantMoth, ~Grizzly, ~IceMan, ~LizardMan, ~MadHornet, ~Orc, ~Phoenix, ~Shadow, ~SlimeBorg, ~WindMerge, ~Wyvern
 
 POOL 39–58 | Avg: 13–19
-Blizzardy, CurseLamp, DeadNite, Dragon, EvilBeast, EvilWand, Gismo, KingCobra, LandOwl, LavaMan, Lipsy, MadSpirit, Metaly, Phoenix, RogueNite, WildApe
+~Blizzardy, ~CurseLamp, ~DeadNite, ~Dragon, ~EvilBeast, ~EvilWand, ~Gismo, ~KingCobra, ~LandOwl, ~LavaMan, ~Lipsy, ~MadSpirit, ~Metaly, ~Phoenix, ~RogueNite, ~WildApe
 
 POOL 59–78 | Avg: 20–26
-CopyCat, DanceVegi, DarkCrab, FaceTree, Goategon, Grendal, IronTurt, JewelBag, Lionex, ManEater, Ogre, Phoenix, Rayburn, RotRaven, Swordgon, WingSnake
+~Copycat, ~DanceVegi, ~DarkCrab, ~FaceTree, ~Goategon, ~Grendal, ~IronTurt, ~JewelBag, ~Lionex, ~ManEater, ~Ogre, ~Phoenix, ~Rayburn, ~RotRaven, ~Swordgon, ~WingSnake
 
 POOL 79–98 | Avg: 27–32
-BigEye, Blizzardy, Centasaur, EvilArmor, Gasgon, Gigantes, Golem, LavaMan, MadCat, MadMirror, Metaly, Skullgon, StoneMan, SuperTen, Voodoll, Yeti
+~BigEye, ~Blizzardy, ~Centasaur, ~EvilArmor, ~Gasgon, ~Gigantes, ~Golem, ~LavaMan, ~MadCat, ~MadMirror, ~Metaly, ~Skullgon, ~StoneMan, ~SuperTen, ~Voodoll, ~Yeti
 
 POOL 99–118 | Avg: 33–39
-BattleRex, BombCrag, BombCrag, Centasaur, FangSlime, FunkyBird, KingSlime, LavaMan, MadPecker, Phoenix, Skeletor, SkyDragon, Snapper, Spikerous, StoneMan, ZapBird
+~BattleRex, ~BombCrag, ~BombCrag, ~Centasaur, ~FangSlime, ~FunkyBird, ~KingSlime, ~LavaMan, ~MadPecker, ~Phoenix, ~Skeletor, ~SkyDragon, ~Snapper, ~Spikerous, ~StoneMan, ~ZapBird
 
 POOL 119–138 | Avg: 40–46
-Andreal, Balzak, CopyCat, DeadNoble, Digster, GoatHorn, GreatDrak, GulpBeast, MadDragon, Metabble, MetalDrak, Roboster, Trumpeter, Unicorn, WhipBird, ZapBird
+~Andreal, ~Balzak, ~Copycat, ~DeadNoble, ~Digster, ~GoatHorn, ~GreatDrak, ~GulpBeast, ~MadDragon, ~Metabble, ~MetalDrak, ~Roboster, ~Trumpeter, ~Unicorn, ~WhipBird, ~ZapBird
 
 POOL 139+ | Avg: 47+
-Balzak, BombCrag, ChopClown, DeadNoble, GateGuard, GreatDrak, HornBeet, MetalDrak, MetalKing, Orochi, Roboster, Servant, Snapper, StoneMan, Trumpeter, WhipBird
+~Balzak, ~BombCrag, ~ChopClown, ~DeadNoble, ~GateGuard, ~GreatDrak, ~HornBeet, ~MetalDrak, ~MetalKing, ~Orochi, ~Roboster, ~Servant, ~Snapper, ~StoneMan, ~Trumpeter, ~WhipBird
 
 
 ==========================================================================
@@ -356,7 +360,7 @@ Growth Val: | HP   16 | MP   11 | ATK  18 | DEF  12 | AGL  16 | INT  19 |
 |              Skill             |          ML 33-37         |
 |                                |     100%    |     80%     |
 --------------------------------------------------------------
-|             Beserker           |      *      |      *      |
+|             Berserker          |      *      |      *      |
 |             StrongD            |      *      |      *      |
 |            Sacrifice           |      6      |      6      |
 |             SleepAir           |      16     |      17     |
@@ -477,7 +481,7 @@ Growth Val: | HP   17 | MP   15 | ATK  13 | DEF  11 | AGL   7 | INT  18 |
 ----------------------------------------------------------
 |            Dodge           |      *      |      *      |
 |          Sacrifice         |      7      |      7      |
-|           Beserker         |      23     |      24     |
+|           Berserker        |      23     |      24     |
 |           Farewell         |      36     |      36     |
 |  Heal > HealMore > HealAll | * > 17 > 21 | * > 18 > 22 |
 ----------------------------------------------------------
@@ -501,7 +505,7 @@ Growth Val: | HP   19 | MP    9 | ATK  17 | DEF  13 | AGL  17 | INT   3 |
 |              Skill             |          ML 38-42         |
 |                                |     100%    |     80%     |
 --------------------------------------------------------------
-|             Beserker           |      *      |      *      |
+|             Berserker          |      *      |      *      |
 |             Ramming            |      *      |      *      |
 |            TwinSlash           |      *      |      *      |
 |             SleepAir           |      13     |      14     |
@@ -2807,7 +2811,7 @@ Growth Val: | HP   17 | MP   15 | ATK  13 | DEF  11 | AGL   7 | INT  18 |
 |       SuckAll       |   *    |   *    |   *    |   *    |   *    |   *    |
 |       YellHelp      |   *    |   *    |   *    |   *    |   *    |   *    |
 |      Sacrifice      |   35   |   35   |   35   |   35   |   35   |   35   |
-|       Beserker      |   38   |   40   |   38   |   40   |   38   |   40   |
+|       Berserker     |   38   |   40   |   38   |   40   |   38   |   40   |
 |       Farewell      |   -    |   -    |   51   |  51?   |   51   |   52   |
 |  HealMore > HealAll | * > 38 | * > 39 | * > 38 | * > 39 | * > 38 | * > 39 |
 -----------------------------------------------------------------------------
@@ -3698,7 +3702,7 @@ Growth Val: | HP   20 | MP    8 | ATK  19 | DEF  24 | AGL   1 | INT   2 |
 |    Bounce  |   *   |  *   |
 |  PoisonHit |   *   |  *   |
 |   ThickFog |   *   |  *   |
-|   Beserker |   29  |  29  |
+|   Berserker|   29  |  29  |
 |   Kamikaze |   29  |  29  |
 |  RockThrow |   29  |  29  |
 -----------------------------
@@ -4223,7 +4227,7 @@ Growth Val: | HP   17 | MP    8 | ATK  21 | DEF  17 | AGL  14 | INT  13 |
 |  Blazemost |   *   |  *   |
 |  BoltSlash |   *   |  *   |
 |   DevilCut |   *   |  *   |
-|   Beserker |   46  |  46  |
+|   Berserker|   46  |  46  |
 |  SandStorm |   46  |  46  |
 |    WarCry  |   46  |  46  |
 -----------------------------
@@ -4821,7 +4825,7 @@ Growth Val: | HP   17 | MP    8 | ATK  21 | DEF  17 | AGL  14 | INT  13 |
 |  DanceShut |   *   |  *   |
 |   Explodet |   *   |  *   |
 |    WarCry  |   *   |  *   |
-|   Beserker |   49  |  49  |
+|   Berserker|   49  |  49  |
 |  SandStorm |   49  |  49  |
 -----------------------------
 
@@ -4926,219 +4930,219 @@ HP – INT  : Minimum stat threshold(s) required
 +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
       | Skill         | Lv |  HP |  MP | ATK | DEF | AGL | INT |
       +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
-      | Ahhh          | 10 |   – |   – |  60 |   – |  60 |   – |
-      | Antidote      |  5 |   – |  21 |   – |   – |   – |  20 |
+      | ~Ahhh         | 10 |   – |   – |  60 |   – |  60 |   – |
+      | ~Antidote     |  5 |   – |  21 |   – |   – |   – |  20 |
       +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
-      | Bang          |  4 |   – |  13 |   – |   – |   – |  26 |
-      | → Boom        | 14 |   – |  50 |   – |   – |   – |  68 |
-      | → Explodet    | 29 |   – | 120 |   – |   – |   – | 158 |
+      | ~Bang         |  4 |   – |  13 |   – |   – |   – |  26 |
+      | → ~Boom       | 14 |   – |  50 |   – |   – |   – |  68 |
+      | → ~Explodet   | 29 |   – | 120 |   – |   – |   – | 158 |
       +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
-      | Barrier       | 18 |   – |  76 |   – |   – |   – |  70 |
-      | BeastCut      | 12 |  62 |   – |  68 |   – |  72 |   – |
+      | ~Barrier      | 18 |   – |  76 |   – |   – |   – |  70 |
+      | ~BeastCut     | 12 |  62 |   – |  68 |   – |  72 |   – |
       +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
-      | Beat          | 16 |   – |  58 |   – |   – |   – |  76 |
-      | → Defeat      | 24 |   – |  80 |   – |   – |   – |  98 |
+      | ~Beat         | 16 |   – |  58 |   – |   – |   – |  76 |
+      | → ~Defeat     | 24 |   – |  80 |   – |   – |   – |  98 |
       +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
-      | BeDragon      | 28 |   – | 124 |   – |   – |   – | 160 |
-      | Berserker     | 14 |  98 |   – |  84 |  84 |   – |   – |
+      | ~BeDragon     | 28 |   – | 124 |   – |   – |   – | 160 |
+      | ~Berserker    | 14 |  98 |   – |  84 |  84 |   – |   – |
       +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
-      | BiAttack      | 19 |  88 |   – |  98 |   – | 112 |   – |
-      | → QuadHits    | 24 | 124 |   – | 112 |   – | 136 |   – |
+      | ~BiAttack     | 19 |  88 |   – |  98 |   – | 112 |   – |
+      | → ~QuadHits   | 24 | 124 |   – | 112 |   – | 136 |   – |
       +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
-      | BigBang       | 36 | 196 | 196 |   – |   – |   – | 208 |
-      | BirdBlow      | 12 |  62 |   – |  68 |   – |  72 |   – |
-      | BladeD        | 14 |  98 |   – |  84 |  84 |  84 |   – |
+      | ~BigBang      | 36 | 196 | 196 |   – |   – |   – | 208 |
+      | ~BirdBlow     | 12 |  62 |   – |  68 |   – |  72 |   – |
+      | ~BladeD       | 14 |  98 |   – |  84 |  84 |  84 |   – |
       +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
-      | Blaze         |  1 |   – |   7 |   – |   – |   – |  20 |
-      | → Blazemore   | 13 |   – |  46 |   – |   – |   – |  64 |
-      | → Blazemost   | 28 |   – | 112 |   – |   – |   – | 146 |
+      | ~Blaze        |  1 |   – |   7 |   – |   – |   – |  20 |
+      | → ~Blazemore  | 13 |   – |  46 |   – |   – |   – |  64 |
+      | → ~Blazemost  | 28 |   – | 112 |   – |   – |   – | 146 |
       +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
-      | Bolt          |  6 |   – |  20 |   – |   – |   – |  35 |
-      | → Zap         | 15 |   – |  54 |   – |   – |   – |  72 |
-      | → Thordain    | 30 |   – | 128 |   – |   – |   – | 174 |
+      | ~Bolt         |  6 |   – |  20 |   – |   – |   – |  35 |
+      | → ~Zap        | 15 |   – |  54 |   – |   – |   – |  72 |
+      | → ~Thordain   | 30 |   – | 128 |   – |   – |   – | 174 |
       +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
-      | BoltSlash     | 11 |  77 |  34 |  66 |   – |   – |  42 |
-      | Bounce        | 20 |   – |  84 |   – |   – |   – |  78 |
-      | Branching     | 12 |  62 |   – |  68 |   – |  72 |   – |
-      +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
-      | Skill         | Lv |  HP |  MP | ATK | DEF | AGL | INT |
-      +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
-      | CallHelp      | 17 |  84 |  42 |   – |   – |  68 |  54 |
-      | → YellHelp    | 23 | 128 |  64 |   – |   – |  82 |  74 |
-      +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
-      | Chance        | 40 |   – | 224 |   – |   – |   – | 236 |
-      | ChargeUP      | 14 |  98 |   – |   – |  84 |   – |   – |
-      | CleanCut      | 12 |  62 |   – |  68 |   – |  72 |   – |
-      +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
-      | Cover         |  5 |  35 |   – |   – |  30 |  30 |   – |
-      | → Guardian    | 12 |  84 |   – |   – |  72 |  72 |   – |
-      +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
-      | Curse         | 15 |   – |  65 |   – |   – |  82 |  82 |
-      | CurseOff      |  7 |   – |  27 |   – |   – |   – |  24 |
-      | DanceShut     | 16 | 100 |   – |   – |   – | 120 |   – |
-      | DeChaos       |  6 |   – |  24 |   – |   – |   – |  22 |
-      | DeMagic       | 20 |   – | 100 |   – |   – |   – | 140 |
-      | DevilCut      | 12 |  64 |   – |  58 |   – |  62 |  48 |
-      | Dodge         | 18 | 126 |   – | 108 | 108 | 108 |   – |
-      | DrakSlash     | 12 |  68 |   – |  72 |   – |  62 |   – |
-      | EerieLite     | 14 |   – |  65 |   – |   – |  84 |  84 |
-      | EvilSlash     | 15 | 106 |   – |  90 |   – |   – |   – |
-      | Farewell      | 32 |   – | 188 |   – |   – |   – | 176 |
-      +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
-      | FireAir       |  3 |  21 |   – |   – |   – |   – |   – |
-      | → BlazeAir    | 10 |  70 |   – |   – |   – |   – |   – |
-      | → Scorching   | 20 | 140 |   – |   – |   – |   – |   – |
-      | → WhiteFire   | 30 | 210 |   – |   – |   – |   – |   – |
-      +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
-      | Firebal       |  3 |   – |  11 |   – |   – |   – |  23 |
-      | → Firebane    | 10 |   – |  34 |   – |   – |   – |  52 |
-      | → Firebolt    | 26 |   – |  96 |   – |   – |   – | 122 |
-      +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
-      | FireSlash     | 11 |  77 |  34 |  66 |   – |   – |  42 |
-      | Focus         | 18 | 126 |   – |   – | 108 | 108 | 108 |
+      | ~BoltSlash    | 11 |  77 |  34 |  66 |   – |   – |  42 |
+      | ~Bounce       | 20 |   – |  84 |   – |   – |   – |  78 |
+      | ~Branching    | 12 |  62 |   – |  68 |   – |  72 |   – |
       +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
       | Skill         | Lv |  HP |  MP | ATK | DEF | AGL | INT |
       +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
-      | FrigidAir     |  3 |  21 |   – |   – |   – |   – |   – |
-      | → IceAir      | 10 |  70 |   – |   – |   – |   – |   – |
-      | → IceStorm    | 20 | 140 |   – |   – |   – |   – |   – |
-      | → WhiteAir    | 30 | 210 |   – |   – |   – |   – |   – |
+      | ~CallHelp     | 17 |  84 |  42 |   – |   – |  68 |  54 |
+      | → ~YellHelp   | 23 | 128 |  64 |   – |   – |  82 |  74 |
       +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
-      | GigaSlash     | 33 | 231 | 164 | 198 |   – | 198 | 198 |
+      | ~Chance       | 40 |   – | 224 |   – |   – |   – | 236 |
+      | ~ChargeUP     | 14 |  98 |   – |   – |  84 |   – |   – |
+      | ~CleanCut     | 12 |  62 |   – |  68 |   – |  72 |   – |
       +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
-      | Heal          |  1 |   – |   7 |   – |   – |   – |   6 |
-      | → HealMore    | 10 |   – |  52 |   – |   – |   – |  48 |
-      | → HealAll     | 16 |   – |  82 |   – |   – |   – |  80 |
+      | ~Cover        |  5 |  35 |   – |   – |  30 |  30 |   – |
+      | → ~Guardian   | 12 |  84 |   – |   – |  72 |  72 |   – |
       +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
-      | HealUs        | 20 |   – | 140 |   – |   – |   – | 120 |
-      | → HealUsAll   | 28 |   – | 196 |   – |   – |   – | 160 |
+      | ~Curse        | 15 |   – |  65 |   – |   – |  82 |  82 |
+      | ~CurseOff     |  7 |   – |  27 |   – |   – |   – |  24 |
+      | ~DanceShut    | 16 | 100 |   – |   – |   – | 120 |   – |
+      | ~DeChaos      |  6 |   – |  24 |   – |   – |   – |  22 |
+      | ~DeMagic      | 20 |   – | 100 |   – |   – |   – | 140 |
+      | ~DevilCut     | 12 |  64 |   – |  58 |   – |  62 |  48 |
+      | ~Dodge        | 18 | 126 |   – | 108 | 108 | 108 |   – |
+      | ~DrakSlash    | 12 |  68 |   – |  72 |   – |  62 |   – |
+      | ~EerieLite    | 14 |   – |  65 |   – |   – |  84 |  84 |
+      | ~EvilSlash    | 15 | 106 |   – |  90 |   – |   – |   – |
+      | ~Farewell     | 32 |   – | 188 |   – |   – |   – | 176 |
       +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
-      | Hellblast     | 34 | 184 | 184 |   – |   – |   – | 196 |
-      | HighJump      | 20 | 140 |   – | 120 |   – | 120 |   – |
-      | Hustle        | 18 | 114 |   – |   – |   – | 130 |  96 |
+      | ~FireAir      |  3 |  21 |   – |   – |   – |   – |   – |
+      | → ~BlazeAir   | 10 |  70 |   – |   – |   – |   – |   – |
+      | → ~Scorching  | 20 | 140 |   – |   – |   – |   – |   – |
+      | → ~WhiteFire  | 30 | 210 |   – |   – |   – |   – |   – |
       +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
-      | IceBolt       |  5 |   – |  16 |   – |   – |   – |  30 |
-      | → SnowStorm   | 12 |   – |  42 |   – |   – |   – |  60 |
-      | → Blizzard    | 25 |   – |  88 |   – |   – |   – | 110 |
+      | ~Firebal      |  3 |   – |  11 |   – |   – |   – |  23 |
+      | → ~Firebane   | 10 |   – |  34 |   – |   – |   – |  52 |
+      | → ~Firebolt   | 26 |   – |  96 |   – |   – |   – | 122 |
       +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
-      | IceSlash      | 11 |  77 |  34 |  66 |   – |  60 |  42 |
-      | Imitate       | 21 | 147 | 147 | 126 | 126 | 126 | 126 |
-      +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
-      | Infernos      |  2 |   – |  10 |   – |   – |   – |  21 |
-      | → Infermore   | 11 |   – |  38 |   – |   – |   – |  56 |
-      | → Infermost   | 27 |   – | 104 |   – |   – |   – | 134 |
-      +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
-      | Ironize       | 15 |   – |  62 |   – |   – |   – |  58 |
-      | K.O.Dance     | 20 | 140 |  72 |   – |   – | 120 | 120 |
-      | Kamikaze      | 18 | 126 |   – | 108 | 108 |   – |   – |
-      +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
-      | Skill         | Lv |  HP |  MP | ATK | DEF | AGL | INT |
-      +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
-      | LegSweep      |  6 |  32 |   – |  31 |   – |  48 |   – |
-      | → BigTrip     | 12 |  66 |   – |  63 |   – |  48 |   – |
-      +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
-      | LifeDance     | 30 | 210 |   – |   – |   – | 180 | 180 |
-      | LifeSong      | 27 | 198 |  94 |   – |   – | 145 | 162 |
-      | Lightning     | 10 |  65 |   – |  90 |   – |  52 |   – |
-      | LureDance     | 14 |  84 |   – |   – |   – |  98 |   – |
-      +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
-      | LushLicks     |  7 |  55 |   – |   – |   – |  67 |   – |
-      | → SickLick    | 13 |  81 |   – |   – |   – |  94 |   – |
-      +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
-      | MagicBack     | 16 |   – |  68 |   – |   – |   – |  62 |
-      | MagicWall     | 19 |   – |  80 |   – |   – |   – |  74 |
-      | MapMagic      | 10 |   – |  40 |   – |   – |   – |  34 |
-      | Massacre      | 12 |  84 |   – |  72 |   – |  72 |   – |
-      | Meditate      | 26 | 182 |   – |   – | 156 |   – | 156 |
-      | MegaMagic     | 38 |   – | 210 |   – |   – |   – | 224 |
-      | MetalCut      | 12 |  68 |   – |  72 |   – |  62 |   – |
-      | MouthShut     | 17 | 120 |   – | 100 |   – | 140 |   – |
-      | MultiCut      | 28 | 154 | 140 | 168 |   – | 168 | 148 |
-      | NapAttack     |  7 |  49 |   – |  42 |   – |   – |  42 |
-      | NumbOff       |  8 |   – |  30 |   – |   – |   – |  26 |
-      +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
-      | OddDance      | 10 |  54 |  27 |   – |   – |  63 |  49 |
-      | → RobDance    | 12 |  68 |  39 |   – |   – |  85 |  56 |
-      +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
-      | PalsyAir      | 16 | 112 |   – |   – |   – |   – |  96 |
-      | PanicAll      | 12 |   – |  56 |   – |   – |   – |  49 |
-      | PaniDance     | 13 |  74 |   – |   – |   – |  78 |  78 |
-      | Paralyze      |  9 |  63 |   – |  54 |   – |   – |  54 |
-      +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
-      | PoisonGas     |  9 |  63 |   – |   – |   – |   – |  54 |
-      | → PoisonAir   | 14 |  98 |   – |   – |   – |   – |  84 |
-      +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
-      | PoisonHit     |  5 |  35 |   – |  30 |   – |   – |  30 |
-      | PsycheUp      | 12 |  72 |   – |  82 |  68 |   – |   – |
-      | Radiant       | 12 |   – |  42 |   – |   – |  72 |  72 |
-      | RainSlash     | 15 |  92 |   – |  90 |   – |  96 |   – |
-      | Ramming       | 12 |  70 |   – |   – |   – |  70 |   – |
+      | ~FireSlash    | 11 |  77 |  34 |  66 |   – |   – |  42 |
+      | ~Focus        | 18 | 126 |   – |   – | 108 | 108 | 108 |
       +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
       | Skill         | Lv |  HP |  MP | ATK | DEF | AGL | INT |
       +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
-      | RobMagic      |  7 |   – |  32 |   – |   – |   – |  28 |
-      | → TakeMagic   | 13 |   – |  58 |   – |   – |   – |  52 |
+      | ~FrigidAir    |  3 |  21 |   – |   – |   – |   – |   – |
+      | → ~IceAir     | 10 |  70 |   – |   – |   – |   – |   – |
+      | → ~IceStorm   | 20 | 140 |   – |   – |   – |   – |   – |
+      | → ~WhiteAir   | 30 | 210 |   – |   – |   – |   – |   – |
       +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
-      | RockThrow     | 16 | 124 |   – | 102 |   – |   – |   – |
-      | Sacrifice     |  1 |   – |   7 |   – |   – |   – |   6 |
-      | SandStorm     | 10 |  70 |   – |   – |   – |  70 |   – |
+      | ~GigaSlash    | 33 | 231 | 164 | 198 |   – | 198 | 198 |
       +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
-      | Sap           |  4 |   – |  18 |   – |   – |   – |  15 |
-      | → Defence     |  8 |   – |  36 |   – |   – |   – |  32 |
+      | ~Heal         |  1 |   – |   7 |   – |   – |   – |   6 |
+      | → ~HealMore   | 10 |   – |  52 |   – |   – |   – |  48 |
+      | → ~HealAll    | 16 |   – |  82 |   – |   – |   – |  80 |
       +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
-      | Sheldodge     |  5 |   – |  21 |   – |   – |   – |  20 |
-      | SideStep      |  9 |  63 |   – |   – |   – |  54 |   – |
+      | ~HealUs       | 20 |   – | 140 |   – |   – |   – | 120 |
+      | → ~HealUsAll  | 28 |   – | 196 |   – |   – |   – | 160 |
       +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
-      | Sleep         |  4 |   – |  24 |   – |   – |   – |  16 |
-      | → SleepAll    | 11 |   – |  52 |   – |   – |   – |  46 |
+      | ~Hellblast    | 34 | 184 | 184 |   – |   – |   – | 196 |
+      | ~HighJump     | 20 | 140 |   – | 120 |   – | 120 |   – |
+      | ~Hustle       | 18 | 114 |   – |   – |   – | 130 |  96 |
       +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
-      | SleepAir      | 10 |  70 |   – |   – |   – |   – |  60 |
-      | Slow          |  3 |   – |  16 |   – |   – |   – |  14 |
-      | → SlowAll     |  7 |   – |  32 |   – |   – |   – |  28 |
+      | ~IceBolt      |  5 |   – |  16 |   – |   – |   – |  30 |
+      | → ~SnowStorm  | 12 |   – |  42 |   – |   – |   – |  60 |
+      | → ~Blizzard   | 25 |   – |  88 |   – |   – |   – | 110 |
       +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
-      | Smashlime     | 12 |  62 |   – |  68 |   – |  72 |   – |
+      | ~IceSlash     | 11 |  77 |  34 |  66 |   – |  60 |  42 |
+      | ~Imitate      | 21 | 147 | 147 | 126 | 126 | 126 | 126 |
       +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
-      | Speed         |  1 |   – |  10 |   – |   – |   – |   – |
-      | → SpeedUp     |  5 |   – |  24 |   – |   – |   – |  20 |
+      | ~Infernos     |  2 |   – |  10 |   – |   – |   – |  21 |
+      | → ~Infermore  | 11 |   – |  38 |   – |   – |   – |  56 |
+      | → ~Infermost  | 27 |   – | 104 |   – |   – |   – | 134 |
       +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
-      | SquallHit     | 12 |  72 |   – |  68 |   – |  82 |   – |
-      | StepGuard     | 10 |   – |  40 |   – |   – |   – |  34 |
-      | StopSpell     |  9 |   – |  44 |   – |   – |   – |  38 |
-      | StrongD       | 14 |  98 |   – |   – |  84 |   – |   – |
-      | SuckAir       | 17 | 119 |   – |   – | 102 |   – |   – |
-      | SuckAll       | 13 |  91 |   – |   – |  78 |   – |   – |
-      | Surge         | 23 |   – | 130 |   – |   – |   – | 170 |
-      | Surround      | 10 |   – |  47 |   – |   – |   – |  41 |
-      +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
-      | TailWind      | 11 |  75 |   – |   – |  84 |  70 |   – |
-      | → StormWind   | 19 | 140 |   – |   – | 126 | 140 |   – |
+      | ~Ironize      | 15 |   – |  62 |   – |   – |   – |  58 |
+      | ~K.O.Dance    | 20 | 140 |  72 |   – |   – | 120 | 120 |
+      | ~Kamikaze     | 18 | 126 |   – | 108 | 108 |   – |   – |
       +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
       | Skill         | Lv |  HP |  MP | ATK | DEF | AGL | INT |
       +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
-      | TatsuCall     | 20 |   – |  70 |   – |   – |   – |  90 |
-      | → DiagoCall   | 25 |   – | 100 |   – |   – |   – | 120 |
-      | → SamsiCall   | 30 |   – | 130 |   – |   – |   – | 150 |
-      | → BazooCall   | 35 |   – | 160 |   – |   – |   – | 180 |
+      | ~LegSweep     |  6 |  32 |   – |  31 |   – |  48 |   – |
+      | → ~BigTrip    | 12 |  66 |   – |  63 |   – |  48 |   – |
       +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
-      | ThickFog      | 22 | 120 |   – |  60 |   – |   – | 160 |
-      | Transform     | 21 |   – |  92 |   – |   – |   – |  88 |
-      | TwinHits      | 17 |   – |  72 |   – |   – |   – |  66 |
-      | TwinSlash     |  8 |  80 |   – |  80 |   – |   – |   – |
-      | UltraDown     | 21 |   – | 110 |   – |   – |   – | 150 |
+      | ~LifeDance    | 30 | 210 |   – |   – |   – | 180 | 180 |
+      | ~LifeSong     | 27 | 198 |  94 |   – |   – | 145 | 162 |
+      | ~Lightning    | 10 |  65 |   – |  90 |   – |  52 |   – |
+      | ~LureDance    | 14 |  84 |   – |   – |   – |  98 |   – |
       +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
-      | Upper         |  2 |   – |  14 |   – |   – |   – |  12 |
-      | → Increase    |  6 |   – |  27 |   – |   – |   – |  12 |
+      | ~LushLicks    |  7 |  55 |   – |   – |   – |  67 |   – |
+      | → ~SickLick   | 13 |  81 |   – |   – |   – |  94 |   – |
       +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
-      | VacuSlash     | 11 |  77 |  34 |  66 |   – |   – |  42 |
-      | Vacuum        | 19 | 112 |   – | 114 |   – | 132 |   – |
+      | ~MagicBack    | 16 |   – |  68 |   – |   – |   – |  62 |
+      | ~MagicWall    | 19 |   – |  80 |   – |   – |   – |  74 |
+      | ~MapMagic     | 10 |   – |  40 |   – |   – |   – |  34 |
+      | ~Massacre     | 12 |  84 |   – |  72 |   – |  72 |   – |
+      | ~Meditate     | 26 | 182 |   – |   – | 156 |   – | 156 |
+      | ~MegaMagic    | 38 |   – | 210 |   – |   – |   – | 224 |
+      | ~MetalCut     | 12 |  68 |   – |  72 |   – |  62 |   – |
+      | ~MouthShut    | 17 | 120 |   – | 100 |   – | 140 |   – |
+      | ~MultiCut     | 28 | 154 | 140 | 168 |   – | 168 | 148 |
+      | ~NapAttack    |  7 |  49 |   – |  42 |   – |   – |  42 |
+      | ~Numboff      |  8 |   – |  30 |   – |   – |   – |  26 |
       +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
-      | Vivify        | 14 |   – |  63 |   – |   – |   – |  54 |
-      | → Revive      | 27 |   – | 174 |   – |   – |   – | 152 |
+      | ~OddDance     | 10 |  54 |  27 |   – |   – |  63 |  49 |
+      | → ~RobDance   | 12 |  68 |  39 |   – |   – |  85 |  56 |
       +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
-      | WarCry        | 14 | 120 |   – |   – |   – |   – |   – |
-      | Whistle       |  4 |   – |  28 |   – |   – |   – |  24 |
-      | WindBeast     | 13 |  74 |   – |  60 |   – |  84 |   – |
-      | ZombieCut     | 12 |  64 |   – |  58 |   – |  62 |  48 |
+      | ~PalsyAir     | 16 | 112 |   – |   – |   – |   – |  96 |
+      | ~PanicAll     | 12 |   – |  56 |   – |   – |   – |  49 |
+      | ~PaniDance    | 13 |  74 |   – |   – |   – |  78 |  78 |
+      | ~Paralyze     |  9 |  63 |   – |  54 |   – |   – |  54 |
+      +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
+      | ~PoisonGas    |  9 |  63 |   – |   – |   – |   – |  54 |
+      | → ~PoisonAir  | 14 |  98 |   – |   – |   – |   – |  84 |
+      +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
+      | ~PoisonHit    |  5 |  35 |   – |  30 |   – |   – |  30 |
+      | ~PsycheUp     | 12 |  72 |   – |  82 |  68 |   – |   – |
+      | ~Radiant      | 12 |   – |  42 |   – |   – |  72 |  72 |
+      | ~RainSlash    | 15 |  92 |   – |  90 |   – |  96 |   – |
+      | ~Ramming      | 12 |  70 |   – |   – |   – |  70 |   – |
+      +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
+      | Skill         | Lv |  HP |  MP | ATK | DEF | AGL | INT |
+      +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
+      | ~RobMagic     |  7 |   – |  32 |   – |   – |   – |  28 |
+      | → ~TakeMagic  | 13 |   – |  58 |   – |   – |   – |  52 |
+      +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
+      | ~RockThrow    | 16 | 124 |   – | 102 |   – |   – |   – |
+      | ~Sacrifice    |  1 |   – |   7 |   – |   – |   – |   6 |
+      | ~SandStorm    | 10 |  70 |   – |   – |   – |  70 |   – |
+      +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
+      | ~Sap          |  4 |   – |  18 |   – |   – |   – |  15 |
+      | → ~Defence    |  8 |   – |  36 |   – |   – |   – |  32 |
+      +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
+      | ~Sheldodge    |  5 |   – |  21 |   – |   – |   – |  20 |
+      | ~SideStep     |  9 |  63 |   – |   – |   – |  54 |   – |
+      +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
+      | ~Sleep        |  4 |   – |  24 |   – |   – |   – |  16 |
+      | → ~SleepAll   | 11 |   – |  52 |   – |   – |   – |  46 |
+      +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
+      | ~SleepAir     | 10 |  70 |   – |   – |   – |   – |  60 |
+      | ~Slow         |  3 |   – |  16 |   – |   – |   – |  14 |
+      | → ~SlowAll    |  7 |   – |  32 |   – |   – |   – |  28 |
+      +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
+      | ~Smashlime    | 12 |  62 |   – |  68 |   – |  72 |   – |
+      +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
+      | ~Speed        |  1 |   – |  10 |   – |   – |   – |   – |
+      | → ~SpeedUp    |  5 |   – |  24 |   – |   – |   – |  20 |
+      +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
+      | ~SquallHit    | 12 |  72 |   – |  68 |   – |  82 |   – |
+      | ~StepGuard    | 10 |   – |  40 |   – |   – |   – |  34 |
+      | ~StopSpell    |  9 |   – |  44 |   – |   – |   – |  38 |
+      | ~StrongD      | 14 |  98 |   – |   – |  84 |   – |   – |
+      | ~SuckAir      | 17 | 119 |   – |   – | 102 |   – |   – |
+      | ~SuckAll      | 13 |  91 |   – |   – |  78 |   – |   – |
+      | ~Surge        | 23 |   – | 130 |   – |   – |   – | 170 |
+      | ~Surround     | 10 |   – |  47 |   – |   – |   – |  41 |
+      +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
+      | ~TailWind     | 11 |  75 |   – |   – |  84 |  70 |   – |
+      | → ~StormWind  | 19 | 140 |   – |   – | 126 | 140 |   – |
+      +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
+      | Skill         | Lv |  HP |  MP | ATK | DEF | AGL | INT |
+      +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
+      | ~TatsuCall    | 20 |   – |  70 |   – |   – |   – |  90 |
+      | → ~DiagoCall  | 25 |   – | 100 |   – |   – |   – | 120 |
+      | → ~SamsiCall  | 30 |   – | 130 |   – |   – |   – | 150 |
+      | → ~BazooCall  | 35 |   – | 160 |   – |   – |   – | 180 |
+      +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
+      | ~ThickFog     | 22 | 120 |   – |  60 |   – |   – | 160 |
+      | ~Transform    | 21 |   – |  92 |   – |   – |   – |  88 |
+      | ~TwinHits     | 17 |   – |  72 |   – |   – |   – |  66 |
+      | ~TwinSlash    |  8 |  80 |   – |  80 |   – |   – |   – |
+      | ~UltraDown    | 21 |   – | 110 |   – |   – |   – | 150 |
+      +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
+      | ~Upper        |  2 |   – |  14 |   – |   – |   – |  12 |
+      | → ~Increase   |  6 |   – |  27 |   – |   – |   – |  12 |
+      +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
+      | ~VacuSlash    | 11 |  77 |  34 |  66 |   – |   – |  42 |
+      | ~Vacuum       | 19 | 112 |   – | 114 |   – | 132 |   – |
+      +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
+      | ~Vivify       | 14 |   – |  63 |   – |   – |   – |  54 |
+      | → ~Revive     | 27 |   – | 174 |   – |   – |   – | 152 |
+      +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
+      | ~WarCry       | 14 | 120 |   – |   – |   – |   – |   – |
+      | ~Whistle      |  4 |   – |  28 |   – |   – |   – |  24 |
+      | ~WindBeast    | 13 |  74 |   – |  60 |   – |  84 |   – |
+      | ~ZombieCut    | 12 |  64 |   – |  58 |   – |  62 |  48 |
       +–––––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
 
 
@@ -5156,79 +5160,79 @@ Combo     : Available skill combination
         +––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
         | Skill      | Lv |  HP |  MP | ATK | DEF | AGL | INT |
         +––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
-        | BigBang    | 36 | 196 | 196 |   – |   – |   – | 208 |
-        |  Combo: Explodet + WhiteFire + WhiteAir             |
+        | ~BigBang   | 36 | 196 | 196 |   – |   – |   – | 208 |
+        |  Combo: ~Explodet + ~WhiteFire + ~WhiteAir          |
         +––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
-        | BoltSlash  | 11 |  77 |  34 |  66 |   – |   – |  42 |
-        |  Combo: ChargeUP + Lightning                        |
+        | ~BoltSlash | 11 |  77 |  34 |  66 |   – |   – |  42 |
+        |  Combo: ~ChargeUP + ~Lightning                      |
         +––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
-        | DeMagic    | 20 |   – | 100 |   – |   – |   – | 140 |
-        |  Combo: Surge + UltraDown                           |
+        | ~DeMagic   | 20 |   – | 100 |   – |   – |   – | 140 |
+        |  Combo: ~Surge + ~UltraDown                         |
         +––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
-        | EerieLite  | 14 |   – |  65 |   – |   – |  84 |  84 |
-        |  Combo: Curse + Radiant                             |
+        | ~EerieLite | 14 |   – |  65 |   – |   – |  84 |  84 |
+        |  Combo: ~Curse + ~Radiant                           |
         +––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
-        | Farewell   | 32 |   – | 188 |   – |   – |   – | 176 |
-        |  Combo: Sacrifice + Revive                          |
+        | ~Farewell  | 32 |   – | 188 |   – |   – |   – | 176 |
+        |  Combo: ~Sacrifice + ~Revive                        |
         +––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
-        | FireSlash  | 11 |  77 |  34 |  66 |   – |   – |  42 |
-        |  Combo: Blazemore + ChargeUP                        |
+        | ~FireSlash | 11 |  77 |  34 |  66 |   – |   – |  42 |
+        |  Combo: ~Blazemore + ~ChargeUP                      |
         +––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
-        | Focus      | 18 | 126 |   – |   – | 108 | 108 | 108 |
-        |  Combo: ChargeUP + SuckAir + Meditate               |
+        | ~Focus     | 18 | 126 |   – |   – | 108 | 108 | 108 |
+        |  Combo: ~ChargeUP + ~SuckAir + ~Meditate            |
         +––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
-        | GigaSlash  | 33 | 231 | 164 | 198 |   – | 198 | 198 |
-        |  Combo: FireSlash + BoltSlash + VacuSlash +         |
-        |         IceSlash                                    |
+        | ~GigaSlash | 33 | 231 | 164 | 198 |   – | 198 | 198 |
+        |  Combo: ~FireSlash + ~BoltSlash + ~VacuSlash +      |
+        |         ~IceSlash                                   |
         +––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
-        | Hellblast  | 34 | 184 | 184 |   – |   – |   – | 196 |
-        |  Combo: Thordain + Lightning                        |
+        | ~Hellblast | 34 | 184 | 184 |   – |   – |   – | 196 |
+        |  Combo: ~Thordain + ~Lightning                      |
         +––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
-        | Hustle     | 18 | 114 |   – |   – |   – | 130 |  96 |
-        |  Combo: HealAll + SideStep                          |
+        | ~Hustle    | 18 | 114 |   – |   – |   – | 130 |  96 |
+        |  Combo: ~HealAll + ~SideStep                        |
         +––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
-        | IceSlash   | 11 |  77 |  34 |  66 |   – |  60 |  42 |
-        |  Combo: ChargeUP + SnowStorm                        |
+        | ~IceSlash  | 11 |  77 |  34 |  66 |   – |  60 |  42 |
+        |  Combo: ~ChargeUP + ~SnowStorm                      |
         +––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
-        | Imitate    | 21 | 147 | 147 | 126 | 126 | 126 | 126 |
-        |  Combo: Transform + Focus                           |
+        | ~Imitate   | 21 | 147 | 147 | 126 | 126 | 126 | 126 |
+        |  Combo: ~Transform + ~Focus                         |
         +––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
-        | Kamikaze   | 18 | 126 |   – | 108 | 108 |   – |   – |
-        |  Combo: ChargeUP + Ramming                          |
+        | ~Kamikaze  | 18 | 126 |   – | 108 | 108 |   – |   – |
+        |  Combo: ~ChargeUP + ~Ramming                        |
         +––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
         | Skill      | Lv |  HP |  MP | ATK | DEF | AGL | INT |
         +––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
-        | LifeDance  | 30 | 210 |   – |   – |   – | 180 | 180 |
-        |  Combo: Hustle + Sacrifice                          |
+        | ~LifeDance | 30 | 210 |   – |   – |   – | 180 | 180 |
+        |  Combo: ~Hustle + ~Sacrifice                        |
         +––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
-        | LifeSong   | 27 | 198 |  94 |   – |   – | 145 | 162 |
-        |  Combo: Revive + WarCry                             |
+        | ~LifeSong  | 27 | 198 |  94 |   – |   – | 145 | 162 |
+        |  Combo: ~Revive + ~WarCry                           |
         +––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
-        | Meditate   | 26 | 182 |   – |   – | 156 |   – | 156 |
-        |  Combo: Guardian + StrongD                          |
+        | ~Meditate  | 26 | 182 |   – |   – | 156 |   – | 156 |
+        |  Combo: ~Guardian + ~StrongD                        |
         +––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
-        | MegaMagic  | 38 |   – | 210 |   – |   – |   – | 224 |
-        |  Combo: Blazemost + Blizzard + Explodet +           |
+        | ~MegaMagic | 38 |   – | 210 |   – |   – |   – | 224 |
+        |  Combo: ~Blazemost + ~Blizzard + ~Explodet +        |
         |         Firebolt + Infermost                        |
         +––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
-        | MultiCut   | 28 | 154 | 140 | 168 |   – | 168 | 148 |
-        |  Combo: ZombieCut + Vacuum                          |
+        | ~MultiCut  | 28 | 154 | 140 | 168 |   – | 168 | 148 |
+        |  Combo: ~ZombieCut + ~Vacuum                        |
         +––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
-        | PalsyAir   | 16 | 112 |   – |   – |   – |   – |  96 |
-        |  Combo: SleepAir + PoisonAir                        |
+        | ~PalsyAir  | 16 | 112 |   – |   – |   – |   – |  96 |
+        |  Combo: ~SleepAir + ~PoisonAir                      |
         +––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
-        | Paralyze   |  9 |  63 |   – |  54 |   – |   – |  54 |
-        |  Combo: PoisonHit + NapAttack                       |
+        | ~Paralyze  |  9 |  63 |   – |  54 |   – |   – |  54 |
+        |  Combo: ~PoisonHit + ~NapAttack                     |
         +––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
-        | RainSlash  | 15 |  92 |   – |  90 |   – |  96 |   – |
-        |  Combo: BiAttack + SquallHit                        |
+        | ~RainSlash | 15 |  92 |   – |  90 |   – |  96 |   – |
+        |  Combo: ~BiAttack + ~SquallHit                      |
         +––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
-        | Surge      | 23 |   – | 130 |   – |   – |   – | 170 |
-        |  Combo: Antidote + NumbOff + DeChaos + CurseOff     |
+        | ~Surge     | 23 |   – | 130 |   – |   – |   – | 170 |
+        |  Combo: ~Antidote + ~Numboff + ~DeChaos + ~CurseOff |
         +––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
-        | UltraDown  | 21 |   – | 110 |   – |   – |   – | 150 |
-        |  Combo: Surround + Defence + SlowAll                |
+        | ~UltraDown | 21 |   – | 110 |   – |   – |   – | 150 |
+        |  Combo: ~Surround + ~Defence + ~SlowAll             |
         +––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
-        | VacuSlash  | 11 |  77 |  34 |  66 |   – |   – |  42 |
-        |  Combo: ChargeUP + WindBeast                        |
+        | ~VacuSlash | 11 |  77 |  34 |  66 |   – |   – |  42 |
+        |  Combo: ~ChargeUP + ~WindBeast                      |
         +––––––––––––+––––+–––––+–––––+–––––+–––––+–––––+–––––+
