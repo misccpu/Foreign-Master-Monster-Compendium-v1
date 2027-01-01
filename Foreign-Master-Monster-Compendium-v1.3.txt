@@ -261,7 +261,7 @@ You can recruit Gremlin in Gate of Villager and BoneSlave in Gate of Peace. If y
 - PREP: the monster's level when the Bard preparation session is performed, before continuing the level-ups needed for the targeted skills.
 - SIGN: the direction of the recruitment-stat boundary. `>=` means the listed stat must be at least the displayed value; `<=` means it must be no greater than the displayed value. A blank sign means no explicit boundary is needed for the row.
 - HP, MP, ATK, DEF, AGL, INT: recruitment-stat thresholds. `--` means that stat has no additional threshold in that row. All listed stat conditions in one row apply together.
-- Explain the `+` notation in PREP: it represents a continuing range of valid preparation levels, bounded by the monster's applicable level/ML scenario.
+- A trailing `+` in PREP means the listed level or any higher valid preparation level for that ML scenario. For example, `PREP 33+` across ML 35–37 covers PREP 33 at ML 35, PREP 33–34 at ML 36, and PREP 33–35 at ML 37.
 
 [How to use the table]
 1. Check the monster's actual ML with the Trumpeter.
