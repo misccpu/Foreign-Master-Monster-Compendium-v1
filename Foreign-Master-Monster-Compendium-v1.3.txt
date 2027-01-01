@@ -43,43 +43,27 @@
         ~3.5.2 BARD HUNTING
         ~3.5.3 BARD BOOSTS
 
-[Opening: explain when targeted Bard preparation is useful and how it differs from ordinary Bard hunting for general stat padding.]
+  ~4. FOREIGN MASTER MONSTER REFERENCE
+    ~4.1 READING MONSTER BLOCKS
+    ~4.2 FOREIGN MASTER POOLS
+        ~4.2.1 POOL 1–18
+        ~4.2.2 POOL 19–38
+        ~4.2.3 POOL 39–58
+        ~4.2.4 POOL 59–78
+        ~4.2.5 POOL 79–98
+        ~4.2.6 POOL 99–118
+        ~4.2.7 POOL 119–138
+        ~4.2.8 POOL 139+
 
-[How Bard boosts work]
-- Each Bard visit permanently adds 20 points to the monster's lowest weighted stat.
-- Stat weights: HP, MP, ATK, and DEF ×1; AGL ×2; INT ×4.
-- Explain tie-breaking order and the effect of level-ups or stat seeds only to the extent needed to understand the preparation process.
+  ~5. ACKNOWLEDGEMENTS AND SOURCES
 
-[What the generated Bard section covers]
-- The skill names above the table identify the targeted skills and upgrade chains covered by the analysis.
-- The table gives preparation and visit conditions for the monster's actual maximum-level (ML) scenarios.
-- A monster may have more than one row for an ML because different preparation levels or recruitment-stat profiles can provide valid ways to complete the same targeted chains.
+  ~6. COPYRIGHT AND DISTRIBUTION
 
-[Reading the Bard table]
-- ML: the monster's actual maximum level; use the Trumpeter guidance in Section 4.1 to identify the correct scenario.
-- VISITS: the number of Bard encounters required for that preparation option.
-- PREP: the monster's level when the Bard preparation session is performed, before continuing the level-ups needed for the targeted skills.
-- SIGN: the direction of the recruitment-stat boundary. `>=` means the listed stat must be at least the displayed value; `<=` means it must be no greater than the displayed value. A blank sign means no explicit boundary is needed for the row.
-- HP, MP, ATK, DEF, AGL, INT: recruitment-stat thresholds. `--` means that stat has no additional threshold in that row. All listed stat conditions in one row apply together.
-- Explain the `+` notation in PREP: it represents a continuing range of valid preparation levels, bounded by the monster's applicable level/ML scenario.
+  ~7. CONTACT
 
-[How to use the table]
-1. Check the monster's actual ML with the Trumpeter.
-2. Find the row or rows for that ML.
-3. Compare the monster's recruitment stats with the listed thresholds. Treat each row as one complete option; all stat conditions within that row must be satisfied.
-4. Perform the indicated number of Bard visits at the listed preparation level, before continuing the required level-ups.
-5. Resume leveling and explain how the targeted chains are acquired within the remaining levels.
+  ~8. APPENDIX A: SKILL REQUIREMENTS AND UPGRADES CHART
 
-[Worked example]
-[Add one compact example from an actual monster block. Show how two rows for the same ML represent alternative PREP/stat combinations, and how to choose the row matching the recruit.]
-
-[Limits and assumptions]
-- Bard visits improve stats but do not grant level-ups or directly teach skills.
-- The calculations cover the listed targeted chains; incidental skills acquired from the boosts are not the basis of the visit count.
-- Explain the scope of the analyzed recruitment-stat boundaries and the 80%/100% growth endpoints without implying that every possible growth history or Bard schedule was exhaustively searched.
-- Explain when Bard preparation is unlikely to be practical or when an entry is omitted from the monster block.
-
-[Close with a brief player-facing reminder: use the table as a preparation guide, not as a guarantee that every possible Bard schedule has been optimized.]
+  ~9. APPENDIX B: SKILL COMBINATIONS CHART
 
 
 ==========================================================================
@@ -259,29 +243,43 @@ You can recruit Gremlin in Gate of Villager and BoneSlave in Gate of Peace. If y
 
 ~3.5.3 BARD BOOSTS
 
-While hunting the Bard for general stat padding is always helpful, targeted Bard visits can also help a monster meet the stat requirements for skills and upgrades that would otherwise remain out of reach. Each Bard reward permanently adds 20 points to the monster's lowest weighted stat: HP, MP, ATK, and DEF count at face value, AGL counts twice, and INT counts four times. This weighting reflects their lower stat caps (511 for AGL and 255 for INT, compared with 999 for the other four stats). If two or more stats are tied for the lowest weighted value, the game follows this priority order: HP → MP → ATK → DEF → AGL → INT.
+[Opening: explain when targeted Bard preparation is useful and how it differs from ordinary Bard hunting for general stat padding.]
 
-The stat selected for a boost is determined after the battle. Consequently, a level-up during the fight can change which stat is lowest by the time the reward is given. Acquired stat seeds can also influence which stat receives the increase.
+[How Bard boosts work]
+- Each Bard visit permanently adds 20 points to the monster's lowest weighted stat.
+- Stat weights: HP, MP, ATK, and DEF ×1; AGL ×2; INT ×4.
+- Explain tie-breaking order and the effect of level-ups or stat seeds only to the extent needed to understand the preparation process.
 
-It is technically possible to cap all stats through Bard visits alone, although doing so would require an impractical number of visits. The targeted calculations in Section 4 instead determine the Bard preparation needed to acquire the listed skill or upgrade chains within the monster's available level-ups.
+[What the generated Bard section covers]
+- The skill names above the table identify the targeted skills and upgrade chains covered by the analysis.
+- The table gives preparation and visit conditions for the monster's actual maximum-level (ML) scenarios.
+- A monster may have more than one row for an ML because different preparation levels or recruitment-stat profiles can provide valid ways to complete the same targeted chains.
 
-When a monster entry includes a "Bard Boosts:" line, the skill or skills listed identify the targeted chains covered by the calculation. The visit counts are shown as "80% / 100%". These are endpoint scenarios: the first assumes the monster begins with 80% of its variable recruitment stats, and the second assumes 100%. AGL is always 100% at recruitment in both scenarios. The actual starting values of HP, MP, ATK, DEF, and INT can fall anywhere between their endpoints, so a recruited monster may require a number of visits between the two estimates.
+[Reading the Bard table]
+- ML: the monster's actual maximum level; use the Trumpeter guidance in Section 4.1 to identify the correct scenario.
+- VISITS: the number of Bard encounters required for that preparation option.
+- PREP: the monster's level when the Bard preparation session is performed, before continuing the level-ups needed for the targeted skills.
+- SIGN: the direction of the recruitment-stat boundary. `>=` means the listed stat must be at least the displayed value; `<=` means it must be no greater than the displayed value. A blank sign means no explicit boundary is needed for the row.
+- HP, MP, ATK, DEF, AGL, INT: recruitment-stat thresholds. `--` means that stat has no additional threshold in that row. All listed stat conditions in one row apply together.
+- Explain the `+` notation in PREP: it represents a continuing range of valid preparation levels, bounded by the monster's applicable level/ML scenario.
 
-The Bard preparation is calculated for the remaining targeted skill and upgrade chains as a whole, not only for the first skill that is missed. For each chain, the analysis accounts for the highest remaining link that must be acquired and the stat requirements along the way. It then calculates the Bard visits needed to satisfy the combined stat thresholds for the targeted chains. The intended procedure is one Bard preparation session: after the monster reaches the point where the preparation is needed, complete the indicated visits, then continue leveling with the permanent Bard bonuses in place.
+[How to use the table]
+1. Check the monster's actual ML with the Trumpeter.
+2. Find the row or rows for that ML.
+3. Compare the monster's recruitment stats with the listed thresholds. Treat each row as one complete option; all stat conditions within that row must be satisfied.
+4. Perform the indicated number of Bard visits at the listed preparation level, before continuing the required level-ups.
+5. Resume leveling and explain how the targeted chains are acquired within the remaining levels.
 
-The number of level-ups needed after preparation is determined by the longest remaining targeted chain. This value is the chain's remaining length, Y. Shorter chains finish during those same level-ups; after Y level-ups, every skill and upgrade in the targeted chains should have been acquired, provided the stat requirements have been met and the chain fits within the monster's applicable maximum-level scenario. Bard visits do not grant experience or create additional level-ups, so they cannot solve a chain that lacks enough remaining levels.
+[Worked example]
+[Add one compact example from an actual monster block. Show how two rows for the same ML represent alternative PREP/stat combinations, and how to choose the row matching the recruit.]
 
-Some entries also include minimum recruitment-stat benchmarks for individual stats, such as "(min. 118 INT)." A benchmark gives the minimum recruitment value for that stat that allows the monster to achieve the lower of the two listed Bard visit counts, assuming the other variable starting stats are at their 100% values. These benchmarks show how favorable a recruit's starting stats need to be to reach the more efficient visit count. Each benchmark is calculated for its stat and then checked alongside the other benchmarks to establish the recorded combinations of starting stats.
+[Limits and assumptions]
+- Bard visits improve stats but do not grant level-ups or directly teach skills.
+- The calculations cover the listed targeted chains; incidental skills acquired from the boosts are not the basis of the visit count.
+- Explain the scope of the analyzed recruitment-stat boundaries and the 80%/100% growth endpoints without implying that every possible growth history or Bard schedule was exhaustively searched.
+- Explain when Bard preparation is unlikely to be practical or when an entry is omitted from the monster block.
 
-The exact stat that receives each Bard boost depends on the monster's actual recruitment stats and its natural growth before the Bard session. The 80% and 100% figures therefore provide useful endpoint estimates rather than a guaranteed visit count for every individual recruit. The minimum-stat benchmarks provide additional guidance for recruits whose starting stats fall between those endpoints.
-
-Key assumptions behind these numbers:
- - Natural stat growth from earlier level-ups is applied before Bard preparation. The analysis identifies the point at which the targeted skill requirements are first missed, then calculates the Bard preparation needed for the remaining targeted chains. Natural growth from the retried level-up and subsequent level-ups is included when evaluating whether the targeted skills and upgrades can be acquired.
- - Bard visits address stat deficits only. They do not add extra level-ups or directly teach skills, so an upgrade blocked by a lack of remaining level-ups cannot be obtained through Bard visits.
- - The preparation targets the listed skill and upgrade chains. Other skills that become available as a side effect of the resulting stat increases are not the basis for the visit count.
- - The visit count is the number of Bard visits required by the calculated one-session preparation, not a claim that every possible Bard-visit schedule has been exhaustively searched for a lower count.
-
-To keep the monster entries practical, "Bard Boosts:" lines are included only when a monster needs eight or fewer visits in at least one endpoint scenario. Monsters that require more than eight visits in both scenarios are omitted. Other monsters may still be able to overcome stat-based Unavailable entries with enough Bard visits, but many would require an impractical number of hunts.
+[Close with a brief player-facing reminder: use the table as a preparation guide, not as a guarantee that every possible Bard schedule has been optimized.]
 
 
 ==========================================================================
