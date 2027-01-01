@@ -43,27 +43,43 @@
         ~3.5.2 BARD HUNTING
         ~3.5.3 BARD BOOSTS
 
-  ~4. FOREIGN MASTER MONSTER REFERENCE
-    ~4.1 READING MONSTER BLOCKS
-    ~4.2 FOREIGN MASTER POOLS
-        ~4.2.1 POOL 1–18
-        ~4.2.2 POOL 19–38
-        ~4.2.3 POOL 39–58
-        ~4.2.4 POOL 59–78
-        ~4.2.5 POOL 79–98
-        ~4.2.6 POOL 99–118
-        ~4.2.7 POOL 119–138
-        ~4.2.8 POOL 139+
+[Opening: explain when targeted Bard preparation is useful and how it differs from ordinary Bard hunting for general stat padding.]
 
-  ~5. ACKNOWLEDGEMENTS AND SOURCES
+[How Bard boosts work]
+- Each Bard visit permanently adds 20 points to the monster's lowest weighted stat.
+- Stat weights: HP, MP, ATK, and DEF ×1; AGL ×2; INT ×4.
+- Explain tie-breaking order and the effect of level-ups or stat seeds only to the extent needed to understand the preparation process.
 
-  ~6. COPYRIGHT AND DISTRIBUTION
+[What the generated Bard section covers]
+- The skill names above the table identify the targeted skills and upgrade chains covered by the analysis.
+- The table gives preparation and visit conditions for the monster's actual maximum-level (ML) scenarios.
+- A monster may have more than one row for an ML because different preparation levels or recruitment-stat profiles can provide valid ways to complete the same targeted chains.
 
-  ~7. CONTACT
+[Reading the Bard table]
+- ML: the monster's actual maximum level; use the Trumpeter guidance in Section 4.1 to identify the correct scenario.
+- VISITS: the number of Bard encounters required for that preparation option.
+- PREP: the monster's level when the Bard preparation session is performed, before continuing the level-ups needed for the targeted skills.
+- SIGN: the direction of the recruitment-stat boundary. `>=` means the listed stat must be at least the displayed value; `<=` means it must be no greater than the displayed value. A blank sign means no explicit boundary is needed for the row.
+- HP, MP, ATK, DEF, AGL, INT: recruitment-stat thresholds. `--` means that stat has no additional threshold in that row. All listed stat conditions in one row apply together.
+- Explain the `+` notation in PREP: it represents a continuing range of valid preparation levels, bounded by the monster's applicable level/ML scenario.
 
-  ~8. APPENDIX A: SKILL REQUIREMENTS AND UPGRADES CHART
+[How to use the table]
+1. Check the monster's actual ML with the Trumpeter.
+2. Find the row or rows for that ML.
+3. Compare the monster's recruitment stats with the listed thresholds. Treat each row as one complete option; all stat conditions within that row must be satisfied.
+4. Perform the indicated number of Bard visits at the listed preparation level, before continuing the required level-ups.
+5. Resume leveling and explain how the targeted chains are acquired within the remaining levels.
 
-  ~9. APPENDIX B: SKILL COMBINATIONS CHART
+[Worked example]
+[Add one compact example from an actual monster block. Show how two rows for the same ML represent alternative PREP/stat combinations, and how to choose the row matching the recruit.]
+
+[Limits and assumptions]
+- Bard visits improve stats but do not grant level-ups or directly teach skills.
+- The calculations cover the listed targeted chains; incidental skills acquired from the boosts are not the basis of the visit count.
+- Explain the scope of the analyzed recruitment-stat boundaries and the 80%/100% growth endpoints without implying that every possible growth history or Bard schedule was exhaustively searched.
+- Explain when Bard preparation is unlikely to be practical or when an entry is omitted from the monster block.
+
+[Close with a brief player-facing reminder: use the table as a preparation guide, not as a guarantee that every possible Bard schedule has been optimized.]
 
 
 ==========================================================================
@@ -157,7 +173,7 @@ Combo: These skills become available when the required combination of skills is 
 
 Skill tables: Each table covers one maximum-level scenario or a range of maximum levels. The two columns show the results for the 100% and 80% recruitment-stat scenarios. A monster may have more than one table when its skill results differ across maximum levels. Skill chains are shown from the base skill through each available upgrade, with the acquisition level for each step separated by an arrow (>). An asterisk (*) means that step is already known when the monster is recruited. A dash (–) means that the skill or upgrade cannot be acquired within that maximum-level scenario.
 
-A question mark (?) after an acquisition level marks a calculated recruitment-stat minimum. The level is the calculated level at which the skill is acquired; the question mark indicates that the 80% scenario needs to meet the corresponding recruitment-stat threshold listed in the ?Minimums section below the table. Each ?Minimums entry identifies the skill, the stat and minimum value required at recruitment, and the level by which the skill is guaranteed for the listed maximum-level scenario. These thresholds refer to the monster's stats when recruited, not a stat value it must reach later through leveling. Match each entry to the question-marked level in the 80% column. The 100% column does not need this marker because it already represents the higher starting-stat scenario.
+A question mark (?) after an acquisition level marks a calculated recruitment-stat minimum. The level is the calculated level at which the skill is acquired; the question mark indicates that the 80% scenario needs to meet the corresponding recruitment-stat threshold listed in the ?Minimums section below the table. Each ?Minimums entry identifies the skill, the recruitment stat or stats, and the minimum value required for each listed stat. When an entry lists more than one stat, all of those recruitment-stat thresholds must be met together. It also shows the level by which the skill is guaranteed for the listed maximum-level scenario. These thresholds refer to the monster's stats when recruited, not stat values it must reach later through leveling. Match each entry to the question-marked level in the 80% column. The 100% column does not need this marker because it already represents the higher starting-stat scenario.
 
 Unavailable: These are skills the monster cannot acquire through natural stat growth and ordinary level-ups for its listed maximum level. This can happen because the required stat thresholds cannot be met, or because there are not enough level-ups remaining to learn the skill and complete its upgrades. Learning a base skill requires one level-up, and each subsequent upgrade requires another. Bard Boosts may help with a stat-threshold limitation, but they cannot create additional level-ups. Where relevant, the entry identifies unavailable skills, and unavailable combination skills are marked with “(combo)”.
 
@@ -308,7 +324,7 @@ Skill tables: Each table shows the monster's skills for one maximum-level scenar
 
 Actual maximum level: The maximum level shown in the monster heading is its base value. A monster's actual maximum level can vary by up to two levels. Once the monster is in your party, visit the Trumpeter at the Monster Farm, beside Pulio. The Trumpeter reports each party monster's actual maximum level, including its random ±2 adjustment. Use that value to choose the matching ML chart in the monster's entry.
 
-?Minimums section: This appears when a skill can be guaranteed by meeting a calculated recruitment-stat threshold. Each entry identifies the skill, the stat and minimum value required at recruitment, and the level by which the skill is guaranteed for the listed maximum level or range. Match these entries to the question-marked levels in the 80% column. The threshold is a recruitment stat, not a stat that must be reached later through leveling.
+?Minimums section: This appears when a skill can be guaranteed by meeting calculated recruitment-stat thresholds. Each entry identifies the skill, the recruitment stat or stats, the required value for each listed stat, and the level by which the skill is guaranteed for the listed maximum level or range. If an entry lists multiple stats, every listed threshold must be met at recruitment; they are simultaneous requirements, not alternatives. Match these entries to the question-marked levels in the 80% column. These are recruitment-stat requirements, not values that must be reached later through leveling.
 
 Unavailable: These are skills that cannot be acquired through natural stat growth and ordinary level-ups for the monster's listed maximum level. Some may still be obtainable with targeted Bard Boosts; others may be blocked by the number of level-ups remaining. See Section 3.1.3 for the full explanation.
 
