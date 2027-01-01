@@ -21,10 +21,14 @@ These items are the remaining player-facing work. Generated output is a review b
 - [ ] Generate final Section 4 from the current Monster Block Generator and compare it against v1.2; investigate any remaining discrepancies.
 - [ ] Review generated monster blocks for correctness, consistency, and player usefulness.
 - [ ] Decide whether complete Bard data belongs in a proposed **Appendix C** or should remain outside the player-facing guide.
-- [ ] **Ctrl+F indicators:** Prefix every monster name in Section 4 and every skill name in the appendixes with a tilde (`~`) so readers can quickly find monster and skill entries using Find/Search.
-- [ ] **Monster Farm Trumpeter:** Explain that the Trumpeter beside Pulio reports each party monster's actual maximum level, including its random ±2 modifier, and how to use that information to identify the applicable ML scenario.
-- [ ] **Pool-frequency statement:** Correct the v1.2 roster summary: 19 monsters appear in multiple pools—14 appear twice, 4 appear three times, and 1 appears four times.
-- [ ] **Monster-name capitalization:** Resolve the generator's `Copycat` versus v1.2's `CopyCat` spelling using canonical project data.
+- [x] **Ctrl+F indicators:** Prefixed the Section 4 pool index and monster headings, plus skill names and combo ingredients in Appendices A and B, with a tilde (`~`) for Find/Search.
+- [x] **Monster Farm Trumpeter:** Added guidance in Section 4.1 explaining that the Trumpeter beside Pulio reports each party monster's actual maximum level, including its random ±2 modifier, and how to use it to select the applicable ML scenario.
+- [x] **Pool-frequency statement:** Verified against the current 128-record dataset: 19 monsters appear in multiple pools—15 appear twice, 3 appear three times, and 1 appears four times. The existing v1.3 figures are correct.
+- [x] **Monster-name capitalization:** Standardized the v1.3 pool index to `Copycat`, matching the DWM1 Library transcription and canonical monster data.
+- [x] **DWM1 skill spellings:** Corrected `Beserker` to `Berserker` in the DWM1 skill and monster data copies, and corrected `NumbOff` to `Numboff` in the guide, using the DWM1 Library skill-name transcription.
+- [ ] **Section 3.1.3:** Clarify that a `?Minimums` entry can require more than one recruitment stat simultaneously.
+- [ ] **Section 3.5.3:** Define the Bard Boost table columns (`ML`, `VISITS`, `PREP`, `SIGN`, and the stat columns); verify `PREP` and `SIGN` semantics against `bard_analysis.py` before writing.
+- [ ] **Section 4.1:** Explain the plus notation used in overlevel maximum-level entries.
 - [ ] Review prose, formatting, section numbering, cross-references, and table of contents.
 - [ ] Update the v1.3 version history and changelog.
 - [ ] Perform a final consistency and proofreading pass on the complete guide.
