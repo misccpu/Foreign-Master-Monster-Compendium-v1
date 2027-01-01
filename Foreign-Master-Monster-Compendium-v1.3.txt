@@ -360,7 +360,7 @@ Growth Val: | HP   16 | MP   11 | ATK  18 | DEF  12 | AGL  16 | INT  19 |
 |              Skill             |          ML 33-37         |
 |                                |     100%    |     80%     |
 --------------------------------------------------------------
-|             Berserker          |      *      |      *      |
+|            Berserker           |      *      |      *      |
 |             StrongD            |      *      |      *      |
 |            Sacrifice           |      6      |      6      |
 |             SleepAir           |      16     |      17     |
@@ -481,7 +481,7 @@ Growth Val: | HP   17 | MP   15 | ATK  13 | DEF  11 | AGL   7 | INT  18 |
 ----------------------------------------------------------
 |            Dodge           |      *      |      *      |
 |          Sacrifice         |      7      |      7      |
-|           Berserker        |      23     |      24     |
+|          Berserker         |      23     |      24     |
 |           Farewell         |      36     |      36     |
 |  Heal > HealMore > HealAll | * > 17 > 21 | * > 18 > 22 |
 ----------------------------------------------------------
@@ -505,7 +505,7 @@ Growth Val: | HP   19 | MP    9 | ATK  17 | DEF  13 | AGL  17 | INT   3 |
 |              Skill             |          ML 38-42         |
 |                                |     100%    |     80%     |
 --------------------------------------------------------------
-|             Berserker          |      *      |      *      |
+|            Berserker           |      *      |      *      |
 |             Ramming            |      *      |      *      |
 |            TwinSlash           |      *      |      *      |
 |             SleepAir           |      13     |      14     |
@@ -2811,7 +2811,7 @@ Growth Val: | HP   17 | MP   15 | ATK  13 | DEF  11 | AGL   7 | INT  18 |
 |       SuckAll       |   *    |   *    |   *    |   *    |   *    |   *    |
 |       YellHelp      |   *    |   *    |   *    |   *    |   *    |   *    |
 |      Sacrifice      |   35   |   35   |   35   |   35   |   35   |   35   |
-|       Berserker     |   38   |   40   |   38   |   40   |   38   |   40   |
+|      Berserker      |   38   |   40   |   38   |   40   |   38   |   40   |
 |       Farewell      |   -    |   -    |   51   |  51?   |   51   |   52   |
 |  HealMore > HealAll | * > 38 | * > 39 | * > 38 | * > 39 | * > 38 | * > 39 |
 -----------------------------------------------------------------------------
@@ -3702,7 +3702,7 @@ Growth Val: | HP   20 | MP    8 | ATK  19 | DEF  24 | AGL   1 | INT   2 |
 |    Bounce  |   *   |  *   |
 |  PoisonHit |   *   |  *   |
 |   ThickFog |   *   |  *   |
-|   Berserker|   29  |  29  |
+|  Berserker |   29  |  29  |
 |   Kamikaze |   29  |  29  |
 |  RockThrow |   29  |  29  |
 -----------------------------
@@ -4227,7 +4227,7 @@ Growth Val: | HP   17 | MP    8 | ATK  21 | DEF  17 | AGL  14 | INT  13 |
 |  Blazemost |   *   |  *   |
 |  BoltSlash |   *   |  *   |
 |   DevilCut |   *   |  *   |
-|   Berserker|   46  |  46  |
+|  Berserker |   46  |  46  |
 |  SandStorm |   46  |  46  |
 |    WarCry  |   46  |  46  |
 -----------------------------
@@ -4825,7 +4825,7 @@ Growth Val: | HP   17 | MP    8 | ATK  21 | DEF  17 | AGL  14 | INT  13 |
 |  DanceShut |   *   |  *   |
 |   Explodet |   *   |  *   |
 |    WarCry  |   *   |  *   |
-|   Berserker|   49  |  49  |
+|  Berserker |   49  |  49  |
 |  SandStorm |   49  |  49  |
 -----------------------------
 
