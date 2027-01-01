@@ -243,9 +243,9 @@ You can recruit Gremlin in Gate of Villager and BoneSlave in Gate of Peace. If y
 
 ~3.5.3 BARD BOOSTS
 
-Bard hunting is useful even when you are not chasing a particular skill. Every visit permanently improves your party's stats, so a few extra visits can make a noticeable difference over the course of a run. But sometimes you have a more specific goal: a monster has a skill or upgrade just out of reach, and you want to know whether a little preparation with the Bard can make it possible.
+Bard hunting can be useful even when you are not chasing a particular skill. Every visit permanently improves your party's stats, so a few extra visits can make a noticeable difference over the course of a run. But sometimes you have a more specific goal: a monster has a skill or upgrade just out of reach, and you want to know whether a little preparation with the Bard can make it possible.
 
-That's what the Bard Boost tables are for. Rather than asking you to guess which stats to improve, they show preparation routes for the targeted skills listed above each table. The goal is to get the monster ready with as few Bard visits as practical, then finish the level-ups needed to acquire those skills.
+That's where Bard Boosts come in. The tables in the monster blocks show targeted preparation routes for the skills listed above each table. Instead of guessing which stats to improve, you can use the listed requirements to prepare your monster with as few Bard visits as practical, then finish the level-ups needed to acquire those skills.
 
 HOW BARD BOOSTS WORK
 
@@ -253,17 +253,17 @@ Each time you meet a Bard, every monster in your current party permanently gains
 
   HP ×1 | MP ×1 | ATK ×1 | DEF ×1 | AGL ×2 | INT ×4
 
-In other words, the game compares each stat after multiplying it by its weight. AGL counts twice as much as its displayed value, and INT counts four times as much. The Bard boosts whichever weighted value is currently lowest.
+The game compares each stat after multiplying it by its weight. AGL counts twice as much as its displayed value, and INT counts four times as much. The Bard boosts whichever weighted value is currently lowest.
 
-Ties are resolved in a fixed order: HP, MP, ATK, DEF, AGL, then INT. If two or more stats share the lowest weighted value, the first one in that order receives the boost. So a tie between HP and MP goes to HP; a tie between DEF and AGL goes to DEF.
+Ties are resolved in a fixed order: HP, MP, ATK, DEF, AGL, then INT. If two or more stats share the lowest weighted value, the first one in that order receives the boost. For example, a tie between HP and MP goes to HP, while a tie between DEF and AGL goes to DEF.
 
 The choice is made again after every visit. Previous Bard boosts change the comparison, and natural stat gains from leveling can change it too. That is why the order and timing of your preparation matter: the Bard is not simply adding 20 to the same stat every time.
 
 WHAT THE BARD BOOST TABLES COVER
 
-The skill names immediately above a Bard table identify the skills and upgrade chains being targeted. A chain is considered together with the prerequisites needed to reach its listed target. The table then gives preparation options for the monster's actual maximum-level (ML) scenario.
+The skill names immediately above a Bard table identify the skills and upgrade chains being targeted. The analysis considers the prerequisites needed to reach each listed target and provides preparation options for the monster's actual maximum-level (ML) scenarios.
 
-A monster can have several rows for the same ML. These are alternative ways to prepare for the same target: one recruit might qualify for a route with a lower PREP level but stricter recruitment stats, while another might need to level a little further before visiting the Bard. Each row is a complete option, not a collection of independent stat suggestions.
+A monster can have several rows for the same ML. These are alternative ways to prepare for the same targets. One recruit might qualify for a route with a lower PREP level but stricter recruitment-stat requirements, while another might need to level a little further before visiting the Bard. Each row is a complete option, not a collection of independent stat suggestions.
 
 READING THE BARD TABLE
 
@@ -285,8 +285,21 @@ HOW TO USE THE TABLE
 
 The table is meant to make the decision straightforward: identify your ML, find a row your recruit qualifies for, prepare at the listed level, and then finish leveling.
 
-[WORKED EXAMPLE TO ADD]
-Choose a monster block that clearly demonstrates alternative preparation rows and combined recruitment-stat requirements. IronTurt and JewelBag are current candidates; see the candidate comparison before choosing the final example.
+WORKED EXAMPLE
+
+Let's use AgDevil's Meditate table as an example. AgDevil can have an actual maximum level from 33 to 37, and the Bard table gives us a few different ways to prepare for Meditate:
+
+  ML     VISITS  PREP  SIGN  HP  MP  ATK DEF AGL INT
+  33          7     30  >=    28  --  --  --  --  --
+  33          7     31  >=    26  --  --  --  --  --
+  34          6     32  >=    --  29  --  --  --  --
+  35-37       5    33+        --  --  --  --  --  --
+
+Suppose you recruit an AgDevil with an actual ML of 33. You have two options, and both require seven Bard visits. If its recruitment HP is at least 28, either row works: you can prepare at level 30 or wait until level 31. If its HP is only 26 or 27, the first row won't work, but the second one still does. In either case, once you've completed the Bard visits at the listed PREP level, continue leveling to acquire Meditate.
+
+If the AgDevil's actual ML is 34, the table gives a different route: prepare at level 32, with at least 29 MP at recruitment, and make six Bard visits. At ML 35–37, the requirement is simpler still: five visits, with preparation beginning at level 33 or later, as long as the PREP level is valid for that ML.
+
+Notice that the recruitment-stat requirements are checked against the stats the monster had when you recruited it. They are not asking you to reach those values through ordinary leveling before the Bard session.
 
 SCOPE AND LIMITS
 
